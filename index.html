@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Plan Redukcja" />
+  <meta name="theme-color" content="#070d19" />
+  <title>Plan Redukcja — Centrum Dowodzenia</title>
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M72 22L36 72h26l-6 34 36-50H66l6-34z' fill='%2306121c'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-card: #0f172a;
+      --bg-card-2: #162033;
+      --bg-input: #111b2e;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: calc(var(--safe-bottom) + 92px);
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: #06121c;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-status {
+      font-size: 12px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 1px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .streak-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-sub {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 3px;
+      color: var(--accent);
+    }
+
+    .section-sub.over {
+      color: var(--danger);
+    }
+
+    .btn-pill {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Date bar */
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .date-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .date-btn:active { background: #1e293b; }
+
+    .date-center {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .date-label {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .date-full {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Macro boxes */
+    .macro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .macro-box {
+      background: #0a1020;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .macro-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .macro-pct {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .macro-pct.over { color: var(--danger); }
+
+    .macro-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .macro-val span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 9px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.protein { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+    .progress-fill.carbs { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .progress-fill.fat { background: linear-gradient(90deg, #a855f7, #ec4899); }
+    .progress-fill.over { background: var(--danger); }
+
+    .mini-macros {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .mini-macro-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-macro-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Segmented control */
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #090f1d;
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+    }
+
+    .seg-control.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--accent), #0d9488);
+      color: #041311;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Inputs & Buttons */
+    textarea, input[type="text"], input[type="number"], input[type="date"], input[type="password"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 76px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041518;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.24);
+    }
+
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:active { background: #1e293b; }
+
+    .btn-danger-ghost {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 18px;
+      padding: 4px 8px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .btn-danger-ghost:active { color: var(--danger); background: rgba(239,68,68,0.1); }
+
+    /* Quick add grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quick-item {
+      background: #0a1120;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 11px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .quick-item:active {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+      transform: scale(0.98);
+    }
+
+    .quick-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .quick-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .quick-meta span {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* Manual form grid */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    /* Habits grid */
+    .habits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .habit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .habit-card.done {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.95));
+    }
+
+    .habit-info {
+      min-width: 0;
+    }
+
+    .habit-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .habit-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .habit-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      color: transparent;
+    }
+
+    .habit-card.done .habit-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #041518;
+      font-weight: 800;
+    }
+
+    .water-reset {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 14px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    /* Steps mini bar */
+    .steps-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .steps-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:active { border-color: var(--accent); color: var(--accent); }
+
+    /* Meals list */
+    .meal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meal-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .meal-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .meal-macros {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .meal-kcal {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    /* Workout styles */
+    .ex-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ex-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .ex-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ex-last {
+      font-size: 11px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 32px 1fr 1fr 40px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .set-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      background: var(--bg-card-2);
+      border-radius: 8px;
+      padding: 8px 0;
+    }
+
+    .set-input {
+      padding: 8px 10px !important;
+      font-size: 14px !important;
+      text-align: center;
+    }
+
+    .set-check {
+      width: 38px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-2);
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .set-check.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #041518;
+    }
+
+    .set-labels {
+      display: grid;
+      grid-template-columns: 32px 1fr 1fr 40px;
+      gap: 8px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    /* Floating Rest Timer */
+    .rest-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--safe-bottom) + 74px);
+      width: calc(100% - 28px);
+      max-width: 492px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      z-index: 90;
+    }
+
+    .rest-bar.visible { display: flex; }
+
+    .rest-time {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    /* Progress & Charts */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: #0a1020;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stat-num {
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 180px;
+      display: block;
+    }
+
+    /* Checklist & cheatsheet */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .check-item:last-child { border-bottom: none; }
+
+    .check-item input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    .tip-pill {
+      background: #0a1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .tip-pill strong {
+      color: #34d399;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(9, 15, 29, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 100;
+    }
+
+    .bottom-nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 8px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #10b981;
+      color: #041518;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error { background: var(--danger); color: #fff; }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .hint-text a { color: #34d399; text-decoration: underline; cursor: pointer; }
+
+    .badge-info {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-2 8 9-12h-7l2-8z"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Plan Redukcja</div>
+          <div class="brand-status"><span class="status-dot"></span><span id="saveStatus">Zapisano na telefonie</span></div>
+        </div>
+      </div>
+      <div class="streak-pill" title="Seria aktywnych dni">
+        <span>🔥</span><span id="streakCount">0 dni</span>
+      </div>
+    </header>
+
+    <!-- ================= VIEW 1: DZIŚ ================= -->
+    <section id="view-today" class="view active">
+      <div class="date-nav">
+        <button class="date-btn" id="prevDayBtn" aria-label="Poprzedni dzień">‹</button>
+        <div class="date-center" id="todayResetBtn" title="Wróć do dzisiaj">
+          <div class="date-label" id="dateTitle">Dziś</div>
+          <div class="date-full" id="dateFull"></div>
+        </div>
+        <button class="date-btn" id="nextDayBtn" aria-label="Następny dzień">›</button>
+      </div>
+
+      <!-- Bilans dnia -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="section-kicker">Bilans dnia</div>
+            <div class="section-sub" id="kcalRemainingText">Zostało 2200 kcal</div>
+          </div>
+          <button class="btn-pill" id="openGoalsBtn">Edytuj cele</button>
+        </div>
+
+        <div class="macro-grid">
+          <div class="macro-box">
+            <div class="macro-top">
+              <span>Kalorie</span>
+              <span class="macro-pct" id="kcalPct">0%</span>
+            </div>
+            <div class="macro-val"><span id="kcalCur" style="font-size:22px;color:#f1f5f9;font-weight:800;">0</span> <span id="kcalGoal">/ 2200</span></div>
+            <div class="progress-track"><div class="progress-fill" id="kcalBar" style="width:0%"></div></div>
+          </div>
+          <div class="macro-box">
+            <div class="macro-top">
+              <span>Białko</span>
+              <span class="macro-pct" id="proPct">0%</span>
+            </div>
+            <div class="macro-val"><span id="proCur" style="font-size:22px;color:#f1f5f9;font-weight:800;">0</span> <span id="proGoal">/ 150 g</span></div>
+            <div class="progress-track"><div class="progress-fill protein" id="proBar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="mini-macros">
+          <div>
+            <div class="mini-macro-row"><span>Węglowodany</span><strong id="carbText">0 / 230 g</strong></div>
+            <div class="progress-track" style="margin-top:4px;"><div class="progress-fill carbs" id="carbBar" style="width:0%"></div></div>
+          </div>
+          <div>
+            <div class="mini-macro-row"><span>Tłuszcze</span><strong id="fatText">0 / 65 g</strong></div>
+            <div class="progress-track" style="margin-top:4px;"><div class="progress-fill fat" id="fatBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dodawanie posiłków -->
+      <div class="card">
+        <div class="seg-control">
+          <button class="seg-btn active" data-addtab="ai">✨ AI Wpis</button>
+          <button class="seg-btn" data-addtab="quick">⚡ 1-klik</button>
+          <button class="seg-btn" data-addtab="manual">✍️ Ręcznie</button>
+        </div>
+
+        <!-- Tab AI -->
+        <div id="addPanel-ai">
+          <textarea id="aiFoodInput" placeholder="Np. bułka kajzerka, 4 plastry szynki z indyka, skyr waniliowy, kawa z mlekiem..."></textarea>
+          <button class="btn-primary" id="aiCalcBtn">✨ Policz kalorie z AI</button>
+          <div class="hint-text" id="aiModeHint"></div>
+        </div>
+
+        <!-- Tab 1-klik -->
+        <div id="addPanel-quick" style="display:none;">
+          <div class="quick-grid" id="quickMealsGrid"></div>
+          <div class="hint-text">Chcesz dodać własny pewniak? Użyj zakładki <strong>✍️ Ręcznie</strong> albo edytuj listę w <strong>Baza</strong>.</div>
+        </div>
+
+        <!-- Tab Ręcznie -->
+        <div id="addPanel-manual" style="display:none;">
+          <label class="field-label">Nazwa posiłku lub produktu</label>
+          <input type="text" id="manName" placeholder="Np. Batonik proteinowy / Obiad z pudełka" />
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Kalorie (kcal)</label>
+              <input type="number" id="manKcal" inputmode="numeric" placeholder="np. 350" />
+            </div>
+            <div>
+              <label class="field-label">Białko (g)</label>
+              <input type="number" id="manPro" inputmode="decimal" placeholder="np. 25" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Węglowodany (g) – opcj.</label>
+              <input type="number" id="manCarb" inputmode="decimal" placeholder="0" />
+            </div>
+            <div>
+              <label class="field-label">Tłuszcze (g) – opcj.</label>
+              <input type="number" id="manFat" inputmode="decimal" placeholder="0" />
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="manSaveQuick" />
+            <span>Zapisz też w „⚡ 1-klik” na przyszłość</span>
+          </label>
+          <button class="btn-primary" id="manAddBtn">+ Dodaj do dzisiejszego bilansu</button>
+        </div>
+      </div>
+
+      <!-- Nawyki dnia -->
+      <div style="margin-bottom: 12px;">
+        <div class="section-kicker" style="padding: 4px 4px 2px;">Nawyki dnia</div>
+        <div class="habits-grid">
+          <div class="habit-card" id="habitTreadmill">
+            <div class="habit-info">
+              <div class="habit-title">🏃 Mini bieżnia</div>
+              <div class="habit-sub">30–40 min marszu</div>
+            </div>
+            <div class="habit-check">✓</div>
+          </div>
+
+          <div class="habit-card" id="habitWater">
+            <div class="habit-info">
+              <div class="habit-title">💧 Woda</div>
+              <div class="habit-sub" id="waterSub">0.0 / 2.5 L (+0.25)</div>
+            </div>
+            <button class="water-reset" id="waterResetBtn" title="Resetuj wodę">↺</button>
+          </div>
+
+          <div class="habit-card" id="habitProtein">
+            <div class="habit-info">
+              <div class="habit-title">🥩 Białko OK</div>
+              <div class="habit-sub" id="habitProSub">Auto przy 150 g</div>
+            </div>
+            <div class="habit-check">✓</div>
+          </div>
+
+          <div class="habit-card" id="habitWorkout">
+            <div class="habit-info">
+              <div class="habit-title">🏋️ Siłownia</div>
+              <div class="habit-sub">Plan A lub B</div>
+            </div>
+            <div class="habit-check">✓</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:10px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:13px; font-weight:700;">👟 Kroki dzisiaj</div>
+              <div style="font-size:12px; color:var(--text-muted);" id="stepsSub">0 / 7 500 kroków</div>
+            </div>
+            <div class="steps-btns">
+              <button class="chip-btn" data-addsteps="1000">+1k</button>
+              <button class="chip-btn" data-addsteps="3500">+3.5k</button>
+              <button class="chip-btn" id="stepsCustomBtn">Wpisz</button>
+            </div>
+          </div>
+          <div class="progress-track" style="margin-top:8px;"><div class="progress-fill" id="stepsBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Lista posiłków -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:6px;">
+          <div class="section-kicker">Zjedzone tego dnia</div>
+          <span class="badge-info" id="mealCountBadge">0 pozycji</span>
+        </div>
+        <div id="todayMealsList"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: TRENING ================= -->
+    <section id="view-workout" class="view">
+      <div class="card" style="padding:14px;">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <div class="section-kicker">Plan FBW (3x w tygodniu)</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:2px;" id="suggestedPlanText">Sugerowany na dziś: Trening A</div>
+          </div>
+          <button class="btn-pill" id="manualTimerBtn">⏱ Stoper 90s</button>
+        </div>
+
+        <div class="seg-control two-col" style="margin-bottom:0;">
+          <button class="seg-btn active" data-plan="A">Trening A</button>
+          <button class="seg-btn" data-plan="B">Trening B</button>
+        </div>
+      </div>
+
+      <div id="workoutExercisesContainer"></div>
+
+      <button class="btn-primary" id="finishWorkoutBtn" style="margin-bottom:14px;">✅ Zakończ i zapisz trening</button>
+
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:8px;">Ostatnie treningi</div>
+        <div id="workoutHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: POSTĘPY ================= -->
+    <section id="view-progress" class="view">
+      <!-- Kamień milowy -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <div class="section-kicker" id="milestoneKicker">Kamień milowy #1</div>
+            <div style="font-size:17px; font-weight:800; margin-top:2px;" id="milestoneTitle">Złamanie 100 kg (cel: 99.9 kg)</div>
+          </div>
+          <span class="badge-info" id="milestonePctBadge">0%</span>
+        </div>
+        <div class="progress-track" style="height:10px;"><div class="progress-fill" id="milestoneBar" style="width:0%"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-top:7px;">
+          <span id="milestoneStartLbl">Start: 103.0 kg</span>
+          <span id="milestoneLeftLbl">Do złamania: 3.1 kg</span>
+        </div>
+      </div>
+
+      <!-- Statystyki -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Aktualna waga</div>
+          <div class="stat-num" id="statCurrentWeight">103.0 kg</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Średnia z 7 dni</div>
+          <div class="stat-num" style="color:var(--accent);" id="statAvgWeight">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Zmiana od startu</div>
+          <div class="stat-num" id="statDiffWeight">0.0 kg</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pas / Klatka</div>
+          <div class="stat-num" style="font-size:17px;" id="statMeasures">— / —</div>
+        </div>
+      </div>
+
+      <!-- Dodaj pomiar -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:10px;">Nowy pomiar (rano na czczo)</div>
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label">Data</label>
+            <input type="date" id="measDate" />
+          </div>
+          <div>
+            <label class="field-label">Waga (kg)</label>
+            <input type="number" step="0.1" inputmode="decimal" id="measWeight" placeholder="np. 102.4" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label">Pas (wys. pępka, cm)</label>
+            <input type="number" step="0.5" inputmode="decimal" id="measWaist" placeholder="opcjonalnie" />
+          </div>
+          <div>
+            <label class="field-label">Klatka piersiowa (cm)</label>
+            <input type="number" step="0.5" inputmode="decimal" id="measChest" placeholder="opcjonalnie" />
+          </div>
+        </div>
+        <button class="btn-primary" id="saveMeasBtn">📏 Zapisz pomiar</button>
+      </div>
+
+      <!-- Wykres Wagi -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:4px;">
+          <div class="section-kicker">Wykres wagi (kg)</div>
+          <span style="font-size:11px; color:#38bdf8;">— średnia 7 dni</span>
+        </div>
+        <div class="chart-wrap" id="weightChartBox"></div>
+      </div>
+
+      <!-- Wykres Obwodów -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:4px;">
+          <div class="section-kicker">Obwody: Pas & Klatka (cm)</div>
+          <span style="font-size:11px; color:var(--text-muted);"><span style="color:#f59e0b;">● Pas</span> &nbsp;<span style="color:#a855f7;">● Klatka</span></span>
+        </div>
+        <div class="chart-wrap" id="measureChartBox"></div>
+      </div>
+
+      <!-- Historia pomiarów -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:8px;">Historia pomiarów</div>
+        <div id="measHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: BAZA & USTAWIENIA ================= -->
+    <section id="view-base" class="view">
+      <!-- Gemini API Key -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:6px;">✨ Klucz Gemini API (opcjonalny)</div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+          Wklej darmowy klucz z <strong>aistudio.google.com</strong>, aby pole „AI Wpis” rozpoznawało dowolne zdania i potrawy. Bez klucza działa wbudowany kalkulator offline (ok. 90 polskich produktów).
+        </p>
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="btn-primary" id="saveApiKeyBtn" style="margin-top:0; flex:1;">Zapisz klucz</button>
+          <button class="btn-secondary" id="clearApiKeyBtn">Usuń</button>
+        </div>
+        <div class="hint-text" id="apiKeyStatus"></div>
+      </div>
+
+      <!-- Kopia zapasowa -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:6px;">💾 Kopia zapasowa danych</div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+          Twoje dane zapisują się bezpośrednio w pamięci iPhone'a. Raz na jakiś czas warto pobrać plik kopii zapasowej (JSON).
+        </p>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" id="exportDataBtn" style="flex:1;">⬇ Eksportuj kopię</button>
+          <button class="btn-secondary" id="importDataBtn" style="flex:1;">⬆ Wczytaj kopię</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+        </div>
+      </div>
+
+      <!-- Ulubione posiłki (1-klik) -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div class="section-kicker">⚡ Moje posiłki (1-klik)</div>
+          <button class="btn-pill" id="openNewQuickBtn">+ Nowy</button>
+        </div>
+        <div id="manageQuickList"></div>
+      </div>
+
+      <!-- Ściągawka do pracy -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:10px;">🥪 Zestaw przetrwania na 12h w pracy</div>
+        <div class="tip-pill"><strong>Zasada 80/20</strong>80% odżywczego jedzenia + 20% na przyjemność (batonik, lody, bułka) wliczone w 2200 kcal. Zero wyrzutów sumienia.</div>
+        <div class="tip-pill"><strong>Białko bez gotowania (Biedronka / Lidl / Żabka)</strong>Skyr naturalny lub pitny • Pudding proteinowy (20g B / 150 kcal) • Serek wiejski wysokobiałkowy • Szejk WPC (30g = 24g B) • Tortilla na zimno z kurczakiem.</div>
+        <div class="tip-pill"><strong>Zasada dużego gara (2x w tygodniu)</strong>Gotujesz raz na 3 dni np. chili con carne, kurczaka curry z ryżem albo makaron z mięsem i dzielisz na 3 pudełka.</div>
+      </div>
+
+      <!-- Checklista badań krwi -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:6px;">🩺 Checklista badań krwi (na czczo)</div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Warto wykonać dla pewności, jeśli po 3-dniowym audycie waga będzie stała mimo niskich kalorii:</p>
+        <div id="bloodTestsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Rest Timer -->
+  <div id="restBar" class="rest-bar">
+    <div>
+      <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Przerwa między seriami</div>
+      <div class="rest-time" id="restTimeDisplay">01:30</div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button class="chip-btn" id="restAdd15">+15s</button>
+      <button class="chip-btn" id="restSet120">2:00</button>
+      <button class="chip-btn" id="restStop" style="color:#f87171;">Stop</button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-view="today">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>Dziś</span>
+      </button>
+      <button class="nav-btn" data-view="workout">
+        <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11M4 12h16M6.5 17.5h11M7 4v16M17 4v16"/></svg>
+        <span>Trening</span>
+      </button>
+      <button class="nav-btn" data-view="progress">
+        <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Postępy</span>
+      </button>
+      <button class="nav-btn" data-view="base">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Baza</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Edytuj Cele -->
+  <div class="modal-backdrop" id="goalsModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>Edytuj cele dzienne</span>
+        <button class="btn-danger-ghost" id="closeGoalsModal">✕</button>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">Kalorie (kcal)</label>
+          <input type="number" id="goalKcalIn" inputmode="numeric" />
+        </div>
+        <div>
+          <label class="field-label">Białko (g)</label>
+          <input type="number" id="goalProIn" inputmode="numeric" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">Węglowodany (g)</label>
+          <input type="number" id="goalCarbIn" inputmode="numeric" />
+        </div>
+        <div>
+          <label class="field-label">Tłuszcze (g)</label>
+          <input type="number" id="goalFatIn" inputmode="numeric" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">Cel wody (L)</label>
+          <input type="number" step="0.1" id="goalWaterIn" inputmode="decimal" />
+        </div>
+        <div>
+          <label class="field-label">Cel kroków</label>
+          <input type="number" step="500" id="goalStepsIn" inputmode="numeric" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">Waga startowa (kg)</label>
+          <input type="number" step="0.1" id="goalStartWIn" inputmode="decimal" />
+        </div>
+        <div>
+          <label class="field-label">Waga docelowa (kg)</label>
+          <input type="number" step="0.1" id="goalTargetWIn" inputmode="decimal" />
+        </div>
+      </div>
+      <button class="btn-primary" id="saveGoalsBtn">Zapisz cele</button>
+    </div>
+  </div>
+
+  <!-- Modal: Nowy posiłek 1-klik -->
+  <div class="modal-backdrop" id="newQuickModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>Dodaj do „⚡ 1-klik”</span>
+        <button class="btn-danger-ghost" id="closeNewQuickModal">✕</button>
+      </div>
+      <label class="field-label">Nazwa</label>
+      <input type="text" id="nqName" placeholder="Np. Owsianka białkowa" />
+      <div class="form-grid-2">
+        <div><label class="field-label">Kalorie (kcal)</label><input type="number" id="nqKcal" inputmode="numeric" /></div>
+        <div><label class="field-label">Białko (g)</label><input type="number" id="nqPro" inputmode="decimal" /></div>
+      </div>
+      <div class="form-grid-2">
+        <div><label class="field-label">Węgle (g)</label><input type="number" id="nqCarb" inputmode="decimal" value="0" /></div>
+        <div><label class="field-label">Tłuszcze (g)</label><input type="number" id="nqFat" inputmode="decimal" value="0" /></div>
+      </div>
+      <button class="btn-primary" id="saveNewQuickBtn">Zapisz posiłek</button>
+    </div>
+  </div>
+
+  <script>
+    // ========= 1. GENERATE CRISP APPLE TOUCH ICON (PNG) =========
+    (function generateAppleIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180; c.height = 180;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 180, 180);
+        g.addColorStop(0, '#10b981');
+        g.addColorStop(1, '#06b6d4');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = '#06121c';
+        ctx.beginPath();
+        ctx.moveTo(102, 28);
+        ctx.lineTo(48, 102);
+        ctx.lineTo(86, 102);
+        ctx.lineTo(78, 152);
+        ctx.lineTo(132, 78);
+        ctx.lineTo(94, 78);
+        ctx.closePath();
+        ctx.fill();
+        document.getElementById('apple-touch-icon').href = c.toDataURL('image/png');
+      } catch (e) {}
+    })();
+
+    // ========= 2. DEFAULT DATA & PLANS =========
+    const STORAGE_KEY = 'plan_redukcja_v1';
+
+    const WORKOUT_PLANS = {
+      A: [
+        { id: 'a1', name: 'Wypychanie nóg na suwnicy (Leg Press)', target: '3 × 10–12', note: 'Nogi' },
+        { id: 'a2', name: 'Wyciskanie hantli na ławce skośnej (30°)', target: '3 × 10–12', note: 'Góra klatki' },
+        { id: 'a3', name: 'Ściąganie drążka wyciągu górnego szeroko', target: '3 × 10–12', note: 'Szerokość pleców' },
+        { id: 'a4', name: 'Wznosy hantli na boki stojąc', target: '3 × 12–15', note: 'Barki' },
+        { id: 'a5', name: 'Uginanie ramion z hantlami (biceps)', target: '3 × 10–12', note: 'Ramiona' },
+        { id: 'a6', name: 'Unoszenie nóg/kolan w zwisie lub na poręczach', target: '3 × max', note: 'Dół brzucha / V-ka' }
+      ],
+      B: [
+        { id: 'b1', name: 'Rumuński martwy ciąg z hantlami (RDL)', target: '3 × 10–12', note: 'Tył nóg + lędźwie' },
+        { id: 'b2', name: 'Wyciskanie na maszynie siedząc (klatka)', target: '3 × 10–12', note: 'Klatka piersiowa' },
+        { id: 'b3', name: 'Przyciąganie wyciągu dolnego (wiosłowanie)', target: '3 × 10–12', note: 'Plecy / postawa' },
+        { id: 'b4', name: 'Wyciskanie hantli nad głowę siedząc', target: '3 × 10–12', note: 'Barki' },
+        { id: 'b5', name: 'Prostowanie ramion na wyciągu ze sznurem', target: '3 × 12–15', note: 'Triceps' },
+        { id: 'b6', name: 'Allahy na wyciągu lub Deska (Plank)', target: '3 × 12–15 / 60s', note: 'Brzuch' }
+      ]
+    };
+
+    const DEFAULT_QUICK_MEALS = [
+      { id: 'q1', name: 'Pudding proteinowy (200g)', kcal: 155, pro: 20, carb: 12, fat: 3 },
+      { id: 'q2', name: 'Skyr naturalny (150g)', kcal: 96, pro: 18, carb: 6, fat: 0 },
+      { id: 'q3', name: 'Skyr pitny owocowy (330g)', kcal: 215, pro: 25, carb: 27, fat: 0 },
+      { id: 'q4', name: 'Szejk białkowy WPC (30g + woda)', kcal: 118, pro: 24, carb: 2, fat: 2 },
+      { id: 'q5', name: 'Serek wiejski wysokobiałkowy (200g)', kcal: 190, pro: 30, carb: 4, fat: 6 },
+      { id: 'q6', name: 'Tortilla z kurczakiem i warzywami', kcal: 420, pro: 34, carb: 42, fat: 12 },
+      { id: 'q7', name: 'Obiad pudełkowy (kurczak + ryż)', kcal: 560, pro: 45, carb: 62, fat: 13 },
+      { id: 'q8', name: 'Chili con carne z ryżem (porcja)', kcal: 590, pro: 40, carb: 58, fat: 20 },
+      { id: 'q9', name: 'Kajzerka + 4 plastry szynki z indyka', kcal: 245, pro: 18, carb: 36, fat: 3 },
+      { id: 'q10', name: 'Kawa z mlekiem (100ml)', kcal: 52, pro: 3, carb: 5, fat: 2 }
+    ];
+
+    const DEFAULT_BLOOD_TESTS = [
+      { id: 'bt1', label: 'Morfologia krwi (pełna)', done: false },
+      { id: 'bt2', label: 'TSH (tarczyca) + opcjonalnie FT3 i FT4', done: false },
+      { id: 'bt3', label: 'Glukoza na czczo', done: false },
+      { id: 'bt4', label: 'Insulina na czczo (do wskaźnika HOMA-IR)', done: false },
+      { id: 'bt5', label: 'Lipidogram (cholesterol całkowity, HDL, LDL, TG)', done: false },
+      { id: 'bt6', label: 'Próby wątrobowe (ALT, AST)', done: false }
+    ];
+
+    // Offline Polish food dictionary for instant estimation without API key (values per typical unit or 100g)
+    const OFFLINE_FOOD_DB = [
+      { keys: ['kajzerk', 'bułk', 'bulk'], name: 'Bułka pszenna', unit: 'szt', kcal: 150, pro: 5, carb: 30, fat: 1 },
+      { keys: ['grahamk'], name: 'Bułka grahamka', unit: 'szt', kcal: 165, pro: 6, carb: 32, fat: 1.5 },
+      { keys: ['chleb', 'kromk', 'tost'], name: 'Kromka chleba', unit: 'szt', kcal: 85, pro: 3, carb: 16, fat: 1 },
+      { keys: ['szynk', 'polędwic', 'poledwic', 'wędlin', 'wedlin'], name: 'Plaster szynki/wędliny', unit: 'szt', kcal: 22, pro: 4, carb: 0.5, fat: 0.6 },
+      { keys: ['kabanos'], name: 'Kabanos (1 szt)', unit: 'szt', kcal: 110, pro: 6, carb: 1, fat: 9 },
+      { keys: ['parówk', 'parowk'], name: 'Parówka (1 szt)', unit: 'szt', kcal: 130, pro: 6, carb: 1, fat: 11 },
+      { keys: ['jajecznic'], name: 'Jajecznica (porcja ~3 jajka)', unit: 'porcja', kcal: 310, pro: 21, carb: 2, fat: 24 },
+      { keys: ['jajk', 'jajo', 'jaj'], name: 'Jajko', unit: 'szt', kcal: 78, pro: 6.5, carb: 0.5, fat: 5.5 },
+      { keys: ['skyr pitny'], name: 'Skyr pitny (330g)', unit: 'szt', kcal: 215, pro: 25, carb: 27, fat: 0 },
+      { keys: ['skyr'], name: 'Skyr (150g)', unit: 'szt', kcal: 105, pro: 17, carb: 8, fat: 0 },
+      { keys: ['pudding'], name: 'Pudding proteinowy', unit: 'szt', kcal: 155, pro: 20, carb: 12, fat: 3 },
+      { keys: ['serek wiejski', 'wiejski'], name: 'Serek wiejski (200g)', unit: 'szt', kcal: 195, pro: 24, carb: 5, fat: 9 },
+      { keys: ['twaróg', 'twarog'], name: 'Twaróg chudy (100g)', unit: '100g', kcal: 98, pro: 19, carb: 3.5, fat: 0.5 },
+      { keys: ['jogurt'], name: 'Jogurt naturalny (150g)', unit: 'szt', kcal: 95, pro: 6, carb: 7, fat: 4.5 },
+      { keys: ['ser żółt', 'ser zolt', 'cheddar', 'gouda', 'plaster sera', 'sera'], name: 'Ser żółty (plaster)', unit: 'szt', kcal: 70, pro: 5, carb: 0, fat: 5.5 },
+      { keys: ['mozzarell'], name: 'Mozzarella (kulka 125g)', unit: 'szt', kcal: 300, pro: 22, carb: 2, fat: 22 },
+      { keys: ['kawa z mlekiem', 'latte', 'cappuccino', 'flat white'], name: 'Kawa z mlekiem', unit: 'szt', kcal: 65, pro: 3.5, carb: 5, fat: 3 },
+      { keys: ['kaw'], name: 'Czarna kawa', unit: 'szt', kcal: 5, pro: 0, carb: 0, fat: 0 },
+      { keys: ['mleko', 'mleka'], name: 'Mleko (100ml)', unit: '100g', kcal: 50, pro: 3.3, carb: 4.8, fat: 2 },
+      { keys: ['kurczak', 'pierś', 'piers', 'indyk'], name: 'Pierś z kurczaka/indyka (100g)', unit: '100g', kcal: 115, pro: 23, carb: 0, fat: 2 },
+      { keys: ['wołowin', 'wolowin', 'stek', 'antykot', 'antrykot'], name: 'Wołowina / stek (100g)', unit: '100g', kcal: 210, pro: 24, carb: 0, fat: 12 },
+      { keys: ['wieprzow', 'schab', 'karkówk', 'kotlet'], name: 'Mięso wieprzowe / kotlet (100g)', unit: '100g', kcal: 220, pro: 20, carb: 4, fat: 14 },
+      { keys: ['łosoś', 'losos'], name: 'Łosoś (100g)', unit: '100g', kcal: 205, pro: 20, carb: 0, fat: 13 },
+      { keys: ['tuńczyk', 'tunczyk'], name: 'Tuńczyk (puszka)', unit: 'szt', kcal: 130, pro: 29, carb: 0, fat: 1 },
+      { keys: ['ryż', 'ryz'], name: 'Ryż (100g suchy / woreczek)', unit: '100g', kcal: 350, pro: 7, carb: 78, fat: 1 },
+      { keys: ['makaron'], name: 'Makaron (100g suchy)', unit: '100g', kcal: 355, pro: 12, carb: 72, fat: 2 },
+      { keys: ['ziemniak', 'frytk'], name: 'Ziemniaki (100g)', unit: '100g', kcal: 80, pro: 2, carb: 18, fat: 0.2 },
+      { keys: ['kasz'], name: 'Kasza (100g sucha)', unit: '100g', kcal: 345, pro: 11, carb: 70, fat: 2 },
+      { keys: ['owsiank', 'płatki owsiane', 'platki'], name: 'Płatki owsiane (50g)', unit: 'porcja', kcal: 190, pro: 6.5, carb: 32, fat: 3.5 },
+      { keys: ['tortill'], name: 'Placek tortilla', unit: 'szt', kcal: 190, pro: 5, carb: 32, fat: 4.5 },
+      { keys: ['chili'], name: 'Chili con carne (porcja)', unit: 'porcja', kcal: 480, pro: 36, carb: 38, fat: 18 },
+      { keys: ['carbonar'], name: 'Carbonara (porcja)', unit: 'porcja', kcal: 680, pro: 28, carb: 68, fat: 32 },
+      { keys: ['pierog'], name: 'Pierogi (1 szt)', unit: 'szt', kcal: 65, pro: 2.5, carb: 10, fat: 1.5 },
+      { keys: ['kebab'], name: 'Kebab (porcja)', unit: 'szt', kcal: 780, pro: 42, carb: 68, fat: 38 },
+      { keys: ['pizz'], name: 'Pizza (kawałek)', unit: 'szt', kcal: 270, pro: 11, carb: 32, fat: 10 },
+      { keys: ['burger', 'hamburger', 'cheeseburger'], name: 'Burger', unit: 'szt', kcal: 540, pro: 28, carb: 42, fat: 28 },
+      { keys: ['hot dog', 'hotdog'], name: 'Hot-dog (Żabka)', unit: 'szt', kcal: 380, pro: 14, carb: 38, fat: 18 },
+      { keys: ['zup', 'rosół', 'rosol', 'pomidorow'], name: 'Zupa (talerz)', unit: 'porcja', kcal: 190, pro: 8, carb: 20, fat: 8 },
+      { keys: ['banan'], name: 'Banan', unit: 'szt', kcal: 105, pro: 1.3, carb: 27, fat: 0.3 },
+      { keys: ['jabłk', 'jablk'], name: 'Jabłko', unit: 'szt', kcal: 85, pro: 0.4, carb: 22, fat: 0.3 },
+      { keys: ['pomarańcz', 'mandarynk'], name: 'Cytrus', unit: 'szt', kcal: 55, pro: 1, carb: 13, fat: 0.2 },
+      { keys: ['borówk', 'truskawk', 'malin', 'owoc'], name: 'Owoce (garść 100g)', unit: '100g', kcal: 50, pro: 1, carb: 12, fat: 0.3 },
+      { keys: ['pomidor', 'ogórek', 'ogorek', 'papryk', 'sałat', 'salat', 'warzyw', 'brokuł'], name: 'Warzywa (porcja)', unit: 'porcja', kcal: 35, pro: 1.5, carb: 7, fat: 0.3 },
+      { keys: ['awokado'], name: 'Awokado (pół)', unit: 'szt', kcal: 130, pro: 1.5, carb: 7, fat: 12 },
+      { keys: ['masło orzech', 'maslo orzech'], name: 'Masło orzechowe (łyżka)', unit: 'szt', kcal: 95, pro: 4, carb: 3, fat: 8 },
+      { keys: ['masł', 'masl'], name: 'Masło (łyżeczka / smarowanie)', unit: 'szt', kcal: 55, pro: 0, carb: 0, fat: 6 },
+      { keys: ['olej', 'oliw'], name: 'Olej / oliwa (łyżka)', unit: 'szt', kcal: 90, pro: 0, carb: 0, fat: 10 },
+      { keys: ['majonez'], name: 'Majonez (łyżka)', unit: 'szt', kcal: 105, pro: 0.2, carb: 0.5, fat: 11 },
+      { keys: ['ketchup', 'sos'], name: 'Sos / ketchup (porcja)', unit: 'szt', kcal: 40, pro: 0.5, carb: 8, fat: 0.5 },
+      { keys: ['białk', 'bialk', 'wpc', 'odżywk', 'odzywk', 'szejk', 'shake'], name: 'Odżywka białkowa (miarka 30g)', unit: 'szt', kcal: 118, pro: 24, carb: 2, fat: 2 },
+      { keys: ['baton protein', 'batonik protein'], name: 'Baton proteinowy', unit: 'szt', kcal: 210, pro: 20, carb: 18, fat: 7 },
+      { keys: ['baton', 'snickers', 'mars', 'twix', 'prince polo', 'knoppers', 'wafelek'], name: 'Batonik', unit: 'szt', kcal: 230, pro: 3, carb: 28, fat: 12 },
+      { keys: ['czekolad'], name: 'Czekolada (pasek / 25g)', unit: 'szt', kcal: 135, pro: 2, carb: 14, fat: 8 },
+      { keys: ['lody', 'lód', 'lod'], name: 'Lody (porcja)', unit: 'szt', kcal: 210, pro: 3, carb: 24, fat: 11 },
+      { keys: ['pączek', 'paczek', 'drożdżówk', 'drozdzowk', 'ciast'], name: 'Wypiek / drożdżówka', unit: 'szt', kcal: 340, pro: 6, carb: 46, fat: 14 },
+      { keys: ['chips'], name: 'Chipsy (garść / 50g)', unit: 'porcja', kcal: 270, pro: 3, carb: 26, fat: 17 },
+      { keys: ['orzech', 'migdał'], name: 'Orzechy (garść 30g)', unit: 'porcja', kcal: 185, pro: 5, carb: 5, fat: 16 },
+      { keys: ['cola zero', 'pepsi max', 'woda', 'herbat'], name: 'Napój zero / herbata', unit: 'szt', kcal: 0, pro: 0, carb: 0, fat: 0 },
+      { keys: ['cola', 'pepsi', 'sok', 'energetyk', 'red bull', 'monster'], name: 'Napój słodzony (330ml)', unit: 'szt', kcal: 145, pro: 0, carb: 36, fat: 0 },
+      { keys: ['piwo', 'piw'], name: 'Piwo (500ml)', unit: 'szt', kcal: 225, pro: 2, carb: 18, fat: 0 },
+      { keys: ['wino', 'prosecco'], name: 'Kieliszek wina / prosecco', unit: 'szt', kcal: 115, pro: 0, carb: 3, fat: 0 }
+    ];
+
+    // ========= 3. STATE MANAGEMENT =========
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function loadState() {
+      const defaults = {
+        goals: { kcal: 2200, pro: 150, carb: 230, fat: 65, water: 2.5, steps: 7500, startWeight: 103.0, targetWeight: 73.0 },
+        days: {}, // { 'YYYY-MM-DD': { meals: [], treadmill: false, water: 0, workoutManual: false, steps: 0 } }
+        quickMeals: DEFAULT_QUICK_MEALS,
+        workouts: [], // [{ id, date, plan: 'A', exercises: [{ id, name, sets: [{ kg, reps, done }] }] }]
+        activeDraft: { A: {}, B: {} },
+        measurements: [
+          { id: 'm0', date: getTodayStr(), weight: 103.0, waist: null, chest: null }
+        ],
+        bloodTests: DEFAULT_BLOOD_TESTS,
+        apiKey: ''
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaults,
+          ...parsed,
+          goals: { ...defaults.goals, ...(parsed.goals || {}) },
+          activeDraft: { A: {}, B: {}, ...(parsed.activeDraft || {}) },
+          bloodTests: parsed.bloodTests && parsed.bloodTests.length ? parsed.bloodTests : defaults.bloodTests,
+          quickMeals: parsed.quickMeals && parsed.quickMeals.length ? parsed.quickMeals : defaults.quickMeals
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    let state = loadState();
+    let currentDate = getTodayStr();
+    let currentPlan = 'A';
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const st = document.getElementById('saveStatus');
+        st.textContent = 'Zapisano na telefonie';
+      } catch (e) {
+        showToast('Błąd zapisu w pamięci przeglądarki', true);
+      }
+    }
+
+    function getDayData(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = { meals: [], treadmill: false, water: 0, workoutManual: false, steps: 0 };
+      }
+      return state.days[dateStr];
+    }
+
+    // ========= 4. UTILITIES =========
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (isError ? ' error' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = 'toast'; }, 2600);
+    }
+
+    function formatDatePL(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const months = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+      return `${d} ${months[m - 1]} ${y}`;
+    }
+
+    function shiftDate(dateStr, delta) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    }
+
+    function calcStreak() {
+      let streak = 0;
+      let d = getTodayStr();
+      // Check today; if today has no activity yet, start checking from yesterday
+      const hasActivity = (ds) => {
+        const day = state.days[ds];
+        const hasW = state.workouts.some(w => w.date === ds);
+        if (hasW) return true;
+        if (!day) return false;
+        return (day.meals && day.meals.length > 0) || day.treadmill || day.water >= 1 || day.steps >= 3000;
+      };
+      if (!hasActivity(d)) d = shiftDate(d, -1);
+      while (hasActivity(d) && streak < 3650) {
+        streak++;
+        d = shiftDate(d, -1);
+      }
+      return streak;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    // ========= 5. RENDER: TODAY VIEW =========
+    function renderToday() {
+      const day = getDayData(currentDate);
+      const g = state.goals;
+      const todayStr = getTodayStr();
+
+      // Date header
+      let label = formatDatePL(currentDate);
+      if (currentDate === todayStr) label = 'Dziś';
+      else if (currentDate === shiftDate(todayStr, -1)) label = 'Wczoraj';
+      else if (currentDate === shiftDate(todayStr, 1)) label = 'Jutro';
+      document.getElementById('dateTitle').textContent = label;
+      document.getElementById('dateFull').textContent = formatDatePL(currentDate);
+
+      // Totals
+      const totals = day.meals.reduce((acc, m) => {
+        acc.kcal += Number(m.kcal) || 0;
+        acc.pro += Number(m.pro) || 0;
+        acc.carb += Number(m.carb) || 0;
+        acc.fat += Number(m.fat) || 0;
+        return acc;
+      }, { kcal: 0, pro: 0, carb: 0, fat: 0 });
+
+      const kcalRem = Math.round(g.kcal - totals.kcal);
+      const remEl = document.getElementById('kcalRemainingText');
+      if (kcalRem >= 0) {
+        remEl.textContent = `Zostało ${kcalRem} kcal`;
+        remEl.classList.remove('over');
+      } else {
+        remEl.textContent = `Przekroczono o ${Math.abs(kcalRem)} kcal`;
+        remEl.classList.add('over');
+      }
+
+      const kcalPct = Math.round((totals.kcal / Math.max(1, g.kcal)) * 100);
+      const proPct = Math.round((totals.pro / Math.max(1, g.pro)) * 100);
+      const carbPct = Math.min(100, Math.round((totals.carb / Math.max(1, g.carb)) * 100));
+      const fatPct = Math.min(100, Math.round((totals.fat / Math.max(1, g.fat)) * 100));
+
+      document.getElementById('kcalCur').textContent = Math.round(totals.kcal);
+      document.getElementById('kcalGoal').textContent = `/ ${g.kcal}`;
+      const kcalPctEl = document.getElementById('kcalPct');
+      kcalPctEl.textContent = `${kcalPct}%`;
+      kcalPctEl.classList.toggle('over', kcalPct > 105);
+      const kcalBar = document.getElementById('kcalBar');
+      kcalBar.style.width = `${Math.min(100, kcalPct)}%`;
+      kcalBar.classList.toggle('over', kcalPct > 105);
+
+      document.getElementById('proCur').textContent = Math.round(totals.pro);
+      document.getElementById('proGoal').textContent = `/ ${g.pro} g`;
+      document.getElementById('proPct').textContent = `${proPct}%`;
+      document.getElementById('proBar').style.width = `${Math.min(100, proPct)}%`;
+
+      document.getElementById('carbText').textContent = `${Math.round(totals.carb)} / ${g.carb} g`;
+      document.getElementById('carbBar').style.width = `${carbPct}%`;
+      document.getElementById('fatText').textContent = `${Math.round(totals.fat)} / ${g.fat} g`;
+      document.getElementById('fatBar').style.width = `${fatPct}%`;
+
+      // AI mode hint
+      const hint = document.getElementById('aiModeHint');
+      if (state.apiKey) {
+        hint.innerHTML = 'Tryb: <strong style="color:#34d399;">Gemini AI aktywne</strong> (rozpoznaje dowolne posiłki).';
+      } else {
+        hint.innerHTML = 'Tryb: <strong>Kalkulator offline</strong> (działa bez klucza). Aby włączyć pełne AI, wklej darmowy klucz w zakładce <a id="goToApiLink">Baza</a>.';
+        const lnk = document.getElementById('goToApiLink');
+        if (lnk) lnk.onclick = () => switchView('base');
+      }
+
+      // Quick meals grid
+      const qGrid = document.getElementById('quickMealsGrid');
+      qGrid.innerHTML = state.quickMeals.map(q => `
+        <button class="quick-item" data-qid="${escapeHtml(q.id)}">
+          <div class="quick-name">${escapeHtml(q.name)}</div>
+          <div class="quick-meta">${q.kcal} kcal • <span>${q.pro}g B</span></div>
+        </button>
+      `).join('');
+
+      qGrid.querySelectorAll('.quick-item').forEach(btn => {
+        btn.onclick = () => {
+          const item = state.quickMeals.find(x => x.id === btn.dataset.qid);
+          if (!item) return;
+          addMealToCurrentDay({ name: item.name, kcal: item.kcal, pro: item.pro, carb: item.carb, fat: item.fat });
+          showToast(`Dodano: ${item.name}`);
+        };
+      });
+
+      // Habits
+      document.getElementById('habitTreadmill').classList.toggle('done', !!day.treadmill);
+      const waterVal = Number(day.water || 0);
+      document.getElementById('waterSub').textContent = `${waterVal.toFixed(2).replace(/\.00$/, '.0')} / ${g.water} L (+0.25)`;
+      document.getElementById('habitWater').classList.toggle('done', waterVal >= g.water);
+
+      const proDone = totals.pro >= g.pro * 0.95;
+      document.getElementById('habitProtein').classList.toggle('done', proDone);
+      document.getElementById('habitProSub').textContent = proDone ? `Zaliczone (${Math.round(totals.pro)} g)` : `Auto przy ${g.pro} g`;
+
+      const hasWorkoutToday = day.workoutManual || state.workouts.some(w => w.date === currentDate);
+      document.getElementById('habitWorkout').classList.toggle('done', hasWorkoutToday);
+
+      // Steps
+      const steps = Number(day.steps || 0);
+      document.getElementById('stepsSub').textContent = `${steps.toLocaleString('pl-PL')} / ${g.steps.toLocaleString('pl-PL')} kroków`;
+      document.getElementById('stepsBar').style.width = `${Math.min(100, Math.round((steps / Math.max(1, g.steps)) * 100))}%`;
+
+      // Meals list
+      document.getElementById('mealCountBadge').textContent = `${day.meals.length} poz.`;
+      const listEl = document.getElementById('todayMealsList');
+      if (!day.meals.length) {
+        listEl.innerHTML = '<div class="empty-state">Brak wpisanych posiłków tego dnia. Dodaj pierwszy powyżej!</div>';
+      } else {
+        listEl.innerHTML = day.meals.map((m, idx) => `
+          <div class="meal-row">
+            <div style="min-width:0;">
+              <div class="meal-name">${escapeHtml(m.name)}</div>
+              <div class="meal-macros">B: ${Math.round(m.pro)}g • W: ${Math.round(m.carb)}g • T: ${Math.round(m.fat)}g</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <div class="meal-kcal">${Math.round(m.kcal)} kcal</div>
+              <button class="btn-danger-ghost" data-delmeal="${idx}" aria-label="Usuń">✕</button>
+            </div>
+          </div>
+        `).join('');
+        listEl.querySelectorAll('[data-delmeal]').forEach(btn => {
+          btn.onclick = () => {
+            day.meals.splice(Number(btn.dataset.delmeal), 1);
+            saveState();
+            renderAll();
+          };
+        });
+      }
+
+      // Streak
+      const st = calcStreak();
+      document.getElementById('streakCount').textContent = `${st} ${st === 1 ? 'dzień' : 'dni'}`;
+    }
+
+    function addMealToCurrentDay(meal) {
+      const day = getDayData(currentDate);
+      day.meals.push({
+        id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+        name: meal.name,
+        kcal: Math.round(Number(meal.kcal) || 0),
+        pro: Math.round(Number(meal.pro) || 0),
+        carb: Math.round(Number(meal.carb) || 0),
+        fat: Math.round(Number(meal.fat) || 0)
+      });
+      saveState();
+      renderAll();
+    }
+
+    // ========= 6. AI & OFFLINE FOOD ESTIMATOR =========
+    function parseFoodOffline(text) {
+      const parts = text.split(/[,;\n+]+|\s+i\s+|\s+oraz\s+/i).map(s => s.trim()).filter(Boolean);
+      const results = [];
+      for (const part of parts) {
+        const low = part.toLowerCase();
+        // Check grams e.g. 200g / 150 g / 250ml
+        const gramMatch = low.match(/(\d+(?:[.,]\d+)?)\s*(g|gr|ml)\b/);
+        // Check leading or trailing count e.g. "4 plastry", "2 jajka", "0.5 bułki"
+        const countMatch = low.match(/(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?:x|szt|plastr|kromk|łyż|lyz|szkl|miark|porcj|kawałk|kawalk|jaj|buł|bul)?/);
+        let found = null;
+        for (const item of OFFLINE_FOOD_DB) {
+          if (item.keys.some(k => low.includes(k))) {
+            found = item;
+            break;
+          }
+        }
+        if (found) {
+          let mult = 1;
+          if (gramMatch) {
+            const gVal = parseFloat(gramMatch[1].replace(',', '.'));
+            mult = found.unit === '100g' ? gVal / 100 : gVal / 100;
+          } else if (countMatch) {
+            const cVal = parseFloat(countMatch[1].replace(',', '.'));
+            if (cVal > 0 && cVal <= 20) mult = cVal;
+          }
+          results.push({
+            name: part.charAt(0).toUpperCase() + part.slice(1),
+            kcal: Math.round(found.kcal * mult),
+            pro: Math.round(found.pro * mult),
+            carb: Math.round(found.carb * mult),
+            fat: Math.round(found.fat * mult)
+          });
+        }
+      }
+      return results;
+    }
+
+    async function callGeminiFoodAI(text) {
+      const prompt = `Jesteś precyzyjnym polskim dietetykiem. Oszacuj kalorie i makroskładniki dla podanego posiłku lub listy produktów: "${text}".
+Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tablicą obiektów w formacie:
+[{"name": "Krótka nazwa po polsku z ilością", "kcal": 250, "pro": 20, "carb": 30, "fat": 6}]`;
+
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+      let lastErr = null;
+      for (const model of models) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+            })
+          });
+          if (!resp.ok) {
+            lastErr = new Error(`HTTP ${resp.status}`);
+            continue;
+          }
+          const data = await resp.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const cleaned = rawText.replace(/```json|```/g, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+      throw lastErr || new Error('Nie udało się odczytać odpowiedzi AI');
+    }
+
+    document.getElementById('aiCalcBtn').onclick = async () => {
+      const input = document.getElementById('aiFoodInput');
+      const text = input.value.trim();
+      if (!text) return showToast('Wpisz co zjadłeś!', true);
+
+      const btn = document.getElementById('aiCalcBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Liczę makro...';
+
+      try {
+        let items = [];
+        if (state.apiKey) {
+          try {
+            items = await callGeminiFoodAI(text);
+          } catch (e) {
+            items = parseFoodOffline(text);
+            if (!items.length) throw new Error('Błąd klucza API lub brak sieci. Sprawdź klucz w zakładce Baza.');
+            showToast('Użyto kalkulatora offline (brak odpowiedzi API)');
+          }
+        } else {
+          items = parseFoodOffline(text);
+          if (!items.length) {
+            showToast('Nie rozpoznano offline – użyj „✍️ Ręcznie” lub dodaj klucz AI w Bazie', true);
+            return;
+          }
+        }
+        items.forEach(it => addMealToCurrentDay(it));
+        const sumKcal = items.reduce((s, x) => s + Math.round(Number(x.kcal)||0), 0);
+        input.value = '';
+        showToast(`Dodano ${items.length} poz. (+${sumKcal} kcal)`);
+      } catch (err) {
+        showToast(err.message || 'Błąd liczenia', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Policz kalorie z AI';
+      }
+    };
+
+    // ========= 7. RENDER: WORKOUT VIEW & REST TIMER =========
+    function getLastExercisePerf(exId) {
+      for (let i = state.workouts.length - 1; i >= 0; i--) {
+        const w = state.workouts[i];
+        const ex = (w.exercises || []).find(e => e.id === exId);
+        if (ex && ex.sets && ex.sets.length) {
+          const valid = ex.sets.filter(s => s.kg || s.reps);
+          if (valid.length) {
+            const best = valid[0];
+            return `${best.kg || 0} kg × ${best.reps || 0}`;
+          }
+        }
+      }
+      return null;
+    }
+
+    function ensureDraft(planKey) {
+      if (!state.activeDraft[planKey]) state.activeDraft[planKey] = {};
+      const exercises = WORKOUT_PLANS[planKey];
+      exercises.forEach(ex => {
+        if (!state.activeDraft[planKey][ex.id]) {
+          // Pre-fill kg from last workout if exists
+          let defKg = '';
+          for (let i = state.workouts.length - 1; i >= 0; i--) {
+            const prev = (state.workouts[i].exercises || []).find(e => e.id === ex.id);
+            if (prev && prev.sets && prev.sets[0] && prev.sets[0].kg) {
+              defKg = prev.sets[0].kg;
+              break;
+            }
+          }
+          state.activeDraft[planKey][ex.id] = [
+            { kg: defKg, reps: '', done: false },
+            { kg: defKg, reps: '', done: false },
+            { kg: defKg, reps: '', done: false }
+          ];
+        }
+      });
+    }
+
+    function renderWorkout() {
+      const lastW = state.workouts[state.workouts.length - 1];
+      const suggested = !lastW ? 'A' : (lastW.plan === 'A' ? 'B' : 'A');
+      document.getElementById('suggestedPlanText').textContent = `Sugerowany na dziś: Trening ${suggested}`;
+
+      document.querySelectorAll('[data-plan]').forEach(b => {
+        b.classList.toggle('active', b.dataset.plan === currentPlan);
+      });
+
+      ensureDraft(currentPlan);
+      const draft = state.activeDraft[currentPlan];
+      const container = document.getElementById('workoutExercisesContainer');
+
+      container.innerHTML = WORKOUT_PLANS[currentPlan].map((ex, eIdx) => {
+        const lastPerf = getLastExercisePerf(ex.id);
+        const sets = draft[ex.id];
+        return `
+          <div class="ex-card">
+            <div class="ex-head">
+              <div>
+                <div class="ex-title">${eIdx + 1}. ${escapeHtml(ex.name)}</div>
+                <div class="ex-meta">Cel: ${ex.target} • ${ex.note}</div>
+              </div>
+              ${lastPerf ? `<div class="ex-last">Ostatnio: ${escapeHtml(lastPerf)}</div>` : ''}
+            </div>
+            <div class="set-labels">
+              <span>Seria</span><span>Ciężar (kg)</span><span>Powt.</span><span>OK</span>
+            </div>
+            ${sets.map((s, sIdx) => `
+              <div class="set-row">
+                <div class="set-num">${sIdx + 1}</div>
+                <input class="set-input" type="number" step="0.5" inputmode="decimal" placeholder="kg" value="${escapeHtml(s.kg)}" data-ex="${ex.id}" data-si="${sIdx}" data-field="kg" />
+                <input class="set-input" type="number" inputmode="numeric" placeholder="powt." value="${escapeHtml(s.reps)}" data-ex="${ex.id}" data-si="${sIdx}" data-field="reps" />
+                <button class="set-check ${s.done ? 'done' : ''}" data-toggle-ex="${ex.id}" data-toggle-si="${sIdx}">✓</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.set-input').forEach(inp => {
+        inp.oninput = () => {
+          const { ex, si, field } = inp.dataset;
+          state.activeDraft[currentPlan][ex][Number(si)][field] = inp.value;
+          saveState();
+        };
+      });
+
+      container.querySelectorAll('.set-check').forEach(btn => {
+        btn.onclick = () => {
+          const ex = btn.dataset.toggleEx;
+          const si = Number(btn.dataset.toggleSi);
+          const cur = state.activeDraft[currentPlan][ex][si];
+          cur.done = !cur.done;
+          saveState();
+          btn.classList.toggle('done', cur.done);
+          if (cur.done) startRestTimer(90);
+        };
+      });
+
+      // Workout history
+      const histEl = document.getElementById('workoutHistoryList');
+      if (!state.workouts.length) {
+        histEl.innerHTML = '<div class="empty-state">Jeszcze brak zapisanych treningów. Czas na pierwszy Trening A! 💪</div>';
+      } else {
+        const rev = [...state.workouts].reverse().slice(0, 12);
+        histEl.innerHTML = rev.map(w => {
+          const doneSets = (w.exercises || []).reduce((acc, e) => acc + (e.sets || []).filter(s => s.done).length, 0);
+          return `
+            <div class="meal-row">
+              <div>
+                <div class="meal-name">Trening ${w.plan} — FBW</div>
+                <div class="meal-macros">${formatDatePL(w.date)} • ${doneSets} zaliczonych serii</div>
+              </div>
+              <button class="btn-danger-ghost" data-delwork="${w.id}" aria-label="Usuń">✕</button>
+            </div>
+          `;
+        }).join('');
+        histEl.querySelectorAll('[data-delwork]').forEach(b => {
+          b.onclick = () => {
+            state.workouts = state.workouts.filter(x => x.id !== b.dataset.delwork);
+            saveState();
+            renderAll();
+          };
+        });
+      }
+    }
+
+    document.getElementById('finishWorkoutBtn').onclick = () => {
+      ensureDraft(currentPlan);
+      const draft = state.activeDraft[currentPlan];
+      const exercises = WORKOUT_PLANS[currentPlan].map(ex => ({
+        id: ex.id,
+        name: ex.name,
+        sets: (draft[ex.id] || []).map(s => ({ ...s }))
+      }));
+      const anyDone = exercises.some(e => e.sets.some(s => s.done || s.reps));
+      if (!anyDone) return showToast('Odhacz chociaż jedną serię przed zapisem!', true);
+
+      state.workouts.push({
+        id: 'w_' + Date.now(),
+        date: getTodayStr(),
+        plan: currentPlan,
+        exercises
+      });
+      // Reset checkmarks in draft, keep weights for convenience
+      WORKOUT_PLANS[currentPlan].forEach(ex => {
+        state.activeDraft[currentPlan][ex.id] = state.activeDraft[currentPlan][ex.id].map(s => ({ kg: s.kg, reps: '', done: false }));
+      });
+      stopRestTimer();
+      saveState();
+      renderAll();
+      showToast(`Brawo! Trening ${currentPlan} zapisany 💪`);
+    };
+
+    // Rest Timer with Web Audio Beep
+    let restInterval = null;
+    let restSeconds = 0;
+
+    function playBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        [0, 0.22].forEach(delay => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + 0.18);
+        });
+      } catch (e) {}
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    }
+
+    function updateRestDisplay() {
+      const m = String(Math.floor(restSeconds / 60)).padStart(2, '0');
+      const s = String(restSeconds % 60).padStart(2, '0');
+      document.getElementById('restTimeDisplay').textContent = `${m}:${s}`;
+    }
+
+    function startRestTimer(sec) {
+      clearInterval(restInterval);
+      restSeconds = sec;
+      document.getElementById('restBar').classList.add('visible');
+      updateRestDisplay();
+      restInterval = setInterval(() => {
+        restSeconds--;
+        if (restSeconds <= 0) {
+          clearInterval(restInterval);
+          restSeconds = 0;
+          updateRestDisplay();
+          playBeep();
+          showToast('Koniec przerwy! Czas na kolejną serię 🔥');
+          setTimeout(() => document.getElementById('restBar').classList.remove('visible'), 2500);
+        } else {
+          updateRestDisplay();
+        }
+      }, 1000);
+    }
+
+    function stopRestTimer() {
+      clearInterval(restInterval);
+      document.getElementById('restBar').classList.remove('visible');
+    }
+
+    document.getElementById('manualTimerBtn').onclick = () => startRestTimer(90);
+    document.getElementById('restAdd15').onclick = () => { restSeconds += 15; updateRestDisplay(); };
+    document.getElementById('restSet120').onclick = () => startRestTimer(120);
+    document.getElementById('restStop').onclick = stopRestTimer;
+
+    // ========= 8. RENDER: PROGRESS & NATIVE SVG CHARTS =========
+    function renderProgress() {
+      const g = state.goals;
+      const sorted = [...state.measurements].sort((a, b) => a.date.localeCompare(b.date));
+      const weights = sorted.filter(m => m.weight != null);
+      const latestW = weights.length ? Number(weights[weights.length - 1].weight) : g.startWeight;
+
+      // 7-day rolling average from latest date
+      let avg7 = null;
+      if (weights.length) {
+        const lastDate = weights[weights.length - 1].date;
+        const cutDate = shiftDate(lastDate, -6);
+        const recent = weights.filter(w => w.date >= cutDate);
+        avg7 = recent.reduce((s, x) => s + Number(x.weight), 0) / recent.length;
+      }
+
+      // Milestone logic (100 kg first, then every 5 kg down to target)
+      let msStart = g.startWeight;
+      let msTarget = 99.9;
+      let msTitle = 'Złamanie 100 kg (cel: 99.9 kg)';
+      let msKicker = 'Kamień milowy #1';
+      if (latestW < 100) {
+        msStart = 100;
+        msTarget = Math.max(g.targetWeight, Math.floor(latestW / 5) * 5);
+        if (msTarget === latestW) msTarget = Math.max(g.targetWeight, msTarget - 5);
+        msTitle = `Kolejny próg: ${msTarget.toFixed(1)} kg`;
+        msKicker = 'Kolejny kamień milowy';
+      }
+      const msTotal = Math.max(0.1, msStart - msTarget);
+      const msDone = Math.max(0, msStart - latestW);
+      const msPct = Math.min(100, Math.round((msDone / msTotal) * 100));
+      const msLeft = Math.max(0, latestW - msTarget);
+
+      document.getElementById('milestoneKicker').textContent = msKicker;
+      document.getElementById('milestoneTitle').textContent = msTitle;
+      document.getElementById('milestonePctBadge').textContent = `${msPct}%`;
+      document.getElementById('milestoneBar').style.width = `${msPct}%`;
+      document.getElementById('milestoneStartLbl').textContent = `Start: ${msStart.toFixed(1)} kg`;
+      document.getElementById('milestoneLeftLbl').textContent = msLeft > 0 ? `Zostało: ${msLeft.toFixed(1)} kg` : 'Cel osiągnięty! 🎉';
+
+      // Stats
+      document.getElementById('statCurrentWeight').textContent = `${latestW.toFixed(1)} kg`;
+      document.getElementById('statAvgWeight').textContent = avg7 ? `${avg7.toFixed(1)} kg` : '—';
+      const diff = latestW - g.startWeight;
+      const diffEl = document.getElementById('statDiffWeight');
+      diffEl.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(1)} kg`;
+      diffEl.style.color = diff <= 0 ? 'var(--accent)' : 'var(--amber)';
+
+      const lastWaist = [...sorted].reverse().find(m => m.waist != null)?.waist;
+      const lastChest = [...sorted].reverse().find(m => m.chest != null)?.chest;
+      document.getElementById('statMeasures').textContent = `${lastWaist ? lastWaist + ' cm' : '—'} / ${lastChest ? lastChest + ' cm' : '—'}`;
+
+      // Default date input
+      const dateIn = document.getElementById('measDate');
+      if (!dateIn.value) dateIn.value = getTodayStr();
+
+      // Charts
+      drawWeightChart(weights);
+      drawMeasureChart(sorted);
+
+      // History list
+      const hist = document.getElementById('measHistoryList');
+      if (!sorted.length) {
+        hist.innerHTML = '<div class="empty-state">Brak zapisanych pomiarów.</div>';
+      } else {
+        hist.innerHTML = [...sorted].reverse().map(m => `
+          <div class="meal-row">
+            <div>
+              <div class="meal-name">${formatDatePL(m.date)}</div>
+              <div class="meal-macros">
+                ${m.weight != null ? `Waga: <strong>${Number(m.weight).toFixed(1)} kg</strong>` : ''}
+                ${m.waist != null ? ` • Pas: ${m.waist} cm` : ''}
+                ${m.chest != null ? ` • Klatka: ${m.chest} cm` : ''}
+              </div>
+            </div>
+            <button class="btn-danger-ghost" data-delmeas="${m.id}" aria-label="Usuń">✕</button>
+          </div>
+        `).join('');
+        hist.querySelectorAll('[data-delmeas]').forEach(b => {
+          b.onclick = () => {
+            state.measurements = state.measurements.filter(x => x.id !== b.dataset.delmeas);
+            saveState();
+            renderProgress();
+          };
+        });
+      }
+    }
+
+    function drawWeightChart(weights) {
+      const box = document.getElementById('weightChartBox');
+      if (weights.length < 2) {
+        box.innerHTML = '<div class="empty-state">Dodaj co najmniej 2 pomiary wagi, aby zobaczyć wykres trendu.</div>';
+        return;
+      }
+      const W = 440, H = 170, padL = 40, padR = 14, padT = 16, padB = 26;
+      const vals = weights.map(w => Number(w.weight));
+      const minV = Math.floor(Math.min(...vals) - 1);
+      const maxV = Math.ceil(Math.max(...vals) + 1);
+      const span = Math.max(1, maxV - minV);
+
+      const xPos = (i) => padL + (i / (weights.length - 1)) * (W - padL - padR);
+      const yPos = (v) => padT + ((maxV - v) / span) * (H - padT - padB);
+
+      // Rolling 7-day avg per point
+      const avgs = weights.map((w, idx) => {
+        const cut = shiftDate(w.date, -6);
+        const slice = weights.slice(0, idx + 1).filter(x => x.date >= cut);
+        return slice.reduce((s, x) => s + Number(x.weight), 0) / slice.length;
+      });
+
+      const pts = weights.map((w, i) => `${xPos(i).toFixed(1)},${yPos(Number(w.weight)).toFixed(1)}`).join(' ');
+      const avgPts = avgs.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+      const areaPts = `${xPos(0).toFixed(1)},${H - padB} ${pts} ${xPos(weights.length - 1).toFixed(1)},${H - padB}`;
+
+      const gridLines = [0, 0.5, 1].map(t => {
+        const y = padT + t * (H - padT - padB);
+        const val = (maxV - t * span).toFixed(1);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3"/>
+                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10">${val}</text>`;
+      }).join('');
+
+      const circles = weights.map((w, i) => `
+        <circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(w.weight)).toFixed(1)}" r="3.5" fill="#10b981" stroke="#070d19" stroke-width="1.5"/>
+      `).join('');
+
+      const firstLbl = weights[0].date.slice(5).split('-').reverse().join('.');
+      const lastLbl = weights[weights.length - 1].date.slice(5).split('-').reverse().join('.');
+
+      box.innerHTML = `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+          <defs>
+            <linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <polygon points="${areaPts}" fill="url(#wGrad)"/>
+          <polyline points="${pts}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="${avgPts}" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" stroke-linejoin="round"/>
+          ${circles}
+          <text x="${padL}" y="${H - 6}" fill="#64748b" font-size="10">${firstLbl}</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#64748b" font-size="10">${lastLbl}</text>
+        </svg>
+      `;
+    }
+
+    function drawMeasureChart(sorted) {
+      const box = document.getElementById('measureChartBox');
+      const items = sorted.filter(m => m.waist != null || m.chest != null);
+      if (items.length < 2) {
+        box.innerHTML = '<div class="empty-state">Dodaj co najmniej 2 pomiary pasa lub klatki, aby zobaczyć wykres.</div>';
+        return;
+      }
+      const W = 440, H = 160, padL = 40, padR = 14, padT = 16, padB = 26;
+      const allVals = [];
+      items.forEach(m => { if (m.waist != null) allVals.push(Number(m.waist)); if (m.chest != null) allVals.push(Number(m.chest)); });
+      const minV = Math.floor(Math.min(...allVals) - 2);
+      const maxV = Math.ceil(Math.max(...allVals) + 2);
+      const span = Math.max(1, maxV - minV);
+
+      const xPos = (i) => padL + (i / (items.length - 1)) * (W - padL - padR);
+      const yPos = (v) => padT + ((maxV - v) / span) * (H - padT - padB);
+
+      const waistPts = items.map((m, i) => m.waist != null ? `${xPos(i).toFixed(1)},${yPos(Number(m.waist)).toFixed(1)}` : null).filter(Boolean).join(' ');
+      const chestPts = items.map((m, i) => m.chest != null ? `${xPos(i).toFixed(1)},${yPos(Number(m.chest)).toFixed(1)}` : null).filter(Boolean).join(' ');
+
+      const gridLines = [0, 0.5, 1].map(t => {
+        const y = padT + t * (H - padT - padB);
+        const val = Math.round(maxV - t * span);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3"/>
+                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10">${val}</text>`;
+      }).join('');
+
+      const dots = items.map((m, i) => {
+        let s = '';
+        if (m.waist != null) s += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(m.waist)).toFixed(1)}" r="3.5" fill="#f59e0b"/>`;
+        if (m.chest != null) s += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(m.chest)).toFixed(1)}" r="3.5" fill="#a855f7"/>`;
+        return s;
+      }).join('');
+
+      const firstLbl = items[0].date.slice(5).split('-').reverse().join('.');
+      const lastLbl = items[items.length - 1].date.slice(5).split('-').reverse().join('.');
+
+      box.innerHTML = `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+          ${gridLines}
+          ${waistPts ? `<polyline points="${waistPts}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
+          ${chestPts ? `<polyline points="${chestPts}" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
+          ${dots}
+          <text x="${padL}" y="${H - 6}" fill="#64748b" font-size="10">${firstLbl}</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#64748b" font-size="10">${lastLbl}</text>
+        </svg>
+      `;
+    }
+
+    document.getElementById('saveMeasBtn').onclick = () => {
+      const date = document.getElementById('measDate').value || getTodayStr();
+      const w = document.getElementById('measWeight').value;
+      const waist = document.getElementById('measWaist').value;
+      const chest = document.getElementById('measChest').value;
+      if (!w && !waist && !chest) return showToast('Wpisz chociaż wagę lub jeden obwód!', true);
+
+      // Update if same date exists or append
+      const existing = state.measurements.find(m => m.date === date);
+      if (existing) {
+        if (w) existing.weight = parseFloat(w);
+        if (waist) existing.waist = parseFloat(waist);
+        if (chest) existing.chest = parseFloat(chest);
+      } else {
+        state.measurements.push({
+          id: 'm_' + Date.now(),
+          date,
+          weight: w ? parseFloat(w) : null,
+          waist: waist ? parseFloat(waist) : null,
+          chest: chest ? parseFloat(chest) : null
+        });
+      }
+      document.getElementById('measWeight').value = '';
+      document.getElementById('measWaist').value = '';
+      document.getElementById('measChest').value = '';
+      saveState();
+      renderProgress();
+      showToast('Pomiar zapisany 📏');
+    };
+
+    // ========= 9. RENDER: BASE & SETTINGS =========
+    function renderBase() {
+      document.getElementById('apiKeyInput').value = state.apiKey || '';
+      document.getElementById('apiKeyStatus').textContent = state.apiKey
+        ? '✅ Klucz jest zapisany lokalnie na Twoim telefonie.'
+        : 'Brak klucza — działa kalkulator offline.';
+
+      // Manage quick meals
+      const mList = document.getElementById('manageQuickList');
+      mList.innerHTML = state.quickMeals.map(q => `
+        <div class="meal-row">
+          <div>
+            <div class="meal-name">${escapeHtml(q.name)}</div>
+            <div class="meal-macros">${q.kcal} kcal • B: ${q.pro}g • W: ${q.carb}g • T: ${q.fat}g</div>
+          </div>
+          <button class="btn-danger-ghost" data-delquick="${escapeHtml(q.id)}">✕</button>
+        </div>
+      `).join('');
+      mList.querySelectorAll('[data-delquick]').forEach(b => {
+        b.onclick = () => {
+          state.quickMeals = state.quickMeals.filter(x => x.id !== b.dataset.delquick);
+          saveState();
+          renderAll();
+        };
+      });
+
+      // Blood tests checklist
+      const btEl = document.getElementById('bloodTestsList');
+      btEl.innerHTML = state.bloodTests.map((t, idx) => `
+        <label class="check-item ${t.done ? 'checked' : ''}">
+          <input type="checkbox" ${t.done ? 'checked' : ''} data-btidx="${idx}" />
+          <span>${escapeHtml(t.label)}</span>
+        </label>
+      `).join('');
+      btEl.querySelectorAll('input').forEach(cb => {
+        cb.onchange = () => {
+          state.bloodTests[Number(cb.dataset.btidx)].done = cb.checked;
+          saveState();
+          renderBase();
+        };
+      });
+    }
+
+    // ========= 10. EVENT WIRING =========
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (viewName === 'progress') renderProgress();
+      if (viewName === 'workout') renderWorkout();
+      if (viewName === 'base') renderBase();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.onclick = () => switchView(b.dataset.view);
+    });
+
+    // Date navigation
+    document.getElementById('prevDayBtn').onclick = () => { currentDate = shiftDate(currentDate, -1); renderToday(); };
+    document.getElementById('nextDayBtn').onclick = () => { currentDate = shiftDate(currentDate, 1); renderToday(); };
+    document.getElementById('todayResetBtn').onclick = () => { currentDate = getTodayStr(); renderToday(); };
+
+    // Add meal sub-tabs
+    document.querySelectorAll('[data-addtab]').forEach(b => {
+      b.onclick = () => {
+        const tab = b.dataset.addtab;
+        document.querySelectorAll('[data-addtab]').forEach(x => x.classList.toggle('active', x.dataset.addtab === tab));
+        ['ai', 'quick', 'manual'].forEach(p => {
+          document.getElementById('addPanel-' + p).style.display = p === tab ? 'block' : 'none';
+        });
+      };
+    });
+
+    // Manual add meal
+    document.getElementById('manAddBtn').onclick = () => {
+      const name = document.getElementById('manName').value.trim();
+      const kcal = parseFloat(document.getElementById('manKcal').value);
+      const pro = parseFloat(document.getElementById('manPro').value) || 0;
+      const carb = parseFloat(document.getElementById('manCarb').value) || 0;
+      const fat = parseFloat(document.getElementById('manFat').value) || 0;
+      if (!name || isNaN(kcal)) return showToast('Podaj nazwę i kalorie!', true);
+
+      addMealToCurrentDay({ name, kcal, pro, carb, fat });
+      if (document.getElementById('manSaveQuick').checked) {
+        state.quickMeals.unshift({ id: 'q_' + Date.now(), name, kcal: Math.round(kcal), pro: Math.round(pro), carb: Math.round(carb), fat: Math.round(fat) });
+        saveState();
+        renderAll();
+      }
+      document.getElementById('manName').value = '';
+      document.getElementById('manKcal').value = '';
+      document.getElementById('manPro').value = '';
+      document.getElementById('manCarb').value = '';
+      document.getElementById('manFat').value = '';
+      document.getElementById('manSaveQuick').checked = false;
+      showToast(`Dodano: ${name}`);
+    };
+
+    // Habits clicks
+    document.getElementById('habitTreadmill').onclick = () => {
+      const day = getDayData(currentDate);
+      day.treadmill = !day.treadmill;
+      if (day.treadmill && day.steps < 3500) day.steps += 3500;
+      saveState();
+      renderToday();
+    };
+
+    document.getElementById('habitWater').onclick = (e) => {
+      if (e.target.id === 'waterResetBtn') return;
+      const day = getDayData(currentDate);
+      day.water = Math.round(((day.water || 0) + 0.25) * 100) / 100;
+      saveState();
+      renderToday();
+    };
+
+    document.getElementById('waterResetBtn').onclick = (e) => {
+      e.stopPropagation();
+      const day = getDayData(currentDate);
+      day.water = 0;
+      saveState();
+      renderToday();
+    };
+
+    document.getElementById('habitWorkout').onclick = () => {
+      const day = getDayData(currentDate);
+      day.workoutManual = !day.workoutManual;
+      saveState();
+      renderToday();
+    };
+
+    document.querySelectorAll('[data-addsteps]').forEach(b => {
+      b.onclick = () => {
+        const day = getDayData(currentDate);
+        day.steps = (day.steps || 0) + Number(b.dataset.addsteps);
+        saveState();
+        renderToday();
+      };
+    });
+
+    document.getElementById('stepsCustomBtn').onclick = () => {
+      const day = getDayData(currentDate);
+      const val = prompt('Wpisz aktualną liczbę kroków na dziś:', String(day.steps || 0));
+      if (val !== null && !isNaN(Number(val))) {
+        day.steps = Math.max(0, Math.round(Number(val)));
+        saveState();
+        renderToday();
+      }
+    };
+
+    // Workout plan switch
+    document.querySelectorAll('[data-plan]').forEach(b => {
+      b.onclick = () => {
+        currentPlan = b.dataset.plan;
+        renderWorkout();
+      };
+    });
+
+    // Goals modal
+    document.getElementById('openGoalsBtn').onclick = () => {
+      const g = state.goals;
+      document.getElementById('goalKcalIn').value = g.kcal;
+      document.getElementById('goalProIn').value = g.pro;
+      document.getElementById('goalCarbIn').value = g.carb;
+      document.getElementById('goalFatIn').value = g.fat;
+      document.getElementById('goalWaterIn').value = g.water;
+      document.getElementById('goalStepsIn').value = g.steps;
+      document.getElementById('goalStartWIn').value = g.startWeight;
+      document.getElementById('goalTargetWIn').value = g.targetWeight;
+      document.getElementById('goalsModal').classList.add('open');
+    };
+    document.getElementById('closeGoalsModal').onclick = () => document.getElementById('goalsModal').classList.remove('open');
+    document.getElementById('saveGoalsBtn').onclick = () => {
+      state.goals.kcal = Number(document.getElementById('goalKcalIn').value) || 2200;
+      state.goals.pro = Number(document.getElementById('goalProIn').value) || 150;
+      state.goals.carb = Number(document.getElementById('goalCarbIn').value) || 230;
+      state.goals.fat = Number(document.getElementById('goalFatIn').value) || 65;
+      state.goals.water = Number(document.getElementById('goalWaterIn').value) || 2.5;
+      state.goals.steps = Number(document.getElementById('goalStepsIn').value) || 7500;
+      state.goals.startWeight = Number(document.getElementById('goalStartWIn').value) || 103;
+      state.goals.targetWeight = Number(document.getElementById('goalTargetWIn').value) || 73;
+      saveState();
+      document.getElementById('goalsModal').classList.remove('open');
+      renderAll();
+      showToast('Zapisano nowe cele ✅');
+    };
+
+    // New quick meal modal
+    document.getElementById('openNewQuickBtn').onclick = () => document.getElementById('newQuickModal').classList.add('open');
+    document.getElementById('closeNewQuickModal').onclick = () => document.getElementById('newQuickModal').classList.remove('open');
+    document.getElementById('saveNewQuickBtn').onclick = () => {
+      const name = document.getElementById('nqName').value.trim();
+      const kcal = parseFloat(document.getElementById('nqKcal').value);
+      const pro = parseFloat(document.getElementById('nqPro').value) || 0;
+      const carb = parseFloat(document.getElementById('nqCarb').value) || 0;
+      const fat = parseFloat(document.getElementById('nqFat').value) || 0;
+      if (!name || isNaN(kcal)) return showToast('Podaj nazwę i kalorie!', true);
+      state.quickMeals.unshift({ id: 'q_' + Date.now(), name, kcal: Math.round(kcal), pro: Math.round(pro), carb: Math.round(carb), fat: Math.round(fat) });
+      document.getElementById('nqName').value = '';
+      document.getElementById('nqKcal').value = '';
+      document.getElementById('nqPro').value = '';
+      document.getElementById('nqCarb').value = '0';
+      document.getElementById('nqFat').value = '0';
+      saveState();
+      document.getElementById('newQuickModal').classList.remove('open');
+      renderAll();
+      showToast('Dodano do 1-klik ⚡');
+    };
+
+    // API Key
+    document.getElementById('saveApiKeyBtn').onclick = () => {
+      state.apiKey = document.getElementById('apiKeyInput').value.trim();
+      saveState();
+      renderAll();
+      showToast(state.apiKey ? 'Klucz Gemini AI zapisany ✨' : 'Wyczyszczono klucz API');
+    };
+    document.getElementById('clearApiKeyBtn').onclick = () => {
+      state.apiKey = '';
+      saveState();
+      renderAll();
+      showToast('Usunięto klucz API');
+    };
+
+    // Backup export / import
+    document.getElementById('exportDataBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `plan-redukcja-kopia-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Pobrano kopię zapasową 💾');
+    };
+    document.getElementById('importDataBtn').onclick = () => document.getElementById('importFileInput').click();
+    document.getElementById('importFileInput').onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.goals || !parsed.days) throw new Error('Nieprawidłowy plik kopii');
+          state = parsed;
+          saveState();
+          renderAll();
+          showToast('Wczytano kopię zapasową ✅');
+        } catch (err) {
+          showToast('Błąd wczytywania pliku JSON', true);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    };
+
+    function renderAll() {
+      renderToday();
+      renderWorkout();
+      renderProgress();
+      renderBase();
+    }
+
+    // Boot
+    renderAll();
+  </script>
+</body>
+</html>
