@@ -491,6 +491,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding-right: 2px;
     }
 
     .quick-item {
@@ -629,13 +632,14 @@
 
     .chip-btn:active { border-color: var(--accent); color: var(--accent); }
 
-    /* Meal Category Blocks */
+    /* Meal Category Blocks (Top of Dziś) */
     .meal-slot-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 9px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s;
     }
 
     .meal-slot-head {
@@ -643,6 +647,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      cursor: pointer;
     }
 
     .meal-slot-title {
@@ -662,13 +667,13 @@
     .meal-slot-sum strong { color: var(--accent); }
 
     .slot-add-mini {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.12);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.15);
       color: #34d399;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
       line-height: 1;
       cursor: pointer;
@@ -676,6 +681,12 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 0.12s, background 0.12s;
+    }
+
+    .slot-add-mini:active {
+      transform: scale(0.92);
+      background: rgba(16, 185, 129, 0.28);
     }
 
     .meal-row {
@@ -683,7 +694,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 0;
+      padding: 9px 0;
       border-top: 1px solid var(--border);
       margin-top: 8px;
     }
@@ -997,14 +1008,15 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(2, 6, 23, 0.82);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 14px;
+      padding: calc(var(--safe-top) + 22px) 14px 20px;
       z-index: 200;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -1016,8 +1028,9 @@
       border: 1px solid var(--border-strong);
       border-radius: 20px;
       padding: 18px;
-      max-height: 88vh;
+      max-height: 86vh;
       overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
     .modal-title {
@@ -1028,6 +1041,13 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     /* Toast */
@@ -1116,6 +1136,15 @@
         <button class="date-btn" id="nextDayBtn" aria-label="Następny dzień">›</button>
       </div>
 
+      <!-- 5 Posiłków dnia — NA SAMEJ GÓRZE -->
+      <div style="margin-bottom: 12px;">
+        <div class="card-header" style="padding: 2px 4px 0; margin-bottom: 8px; align-items:center;">
+          <div class="section-kicker">Posiłki dzisiaj (kliknij + aby dodać)</div>
+          <span class="badge-info" id="mealCountBadge">0 poz.</span>
+        </div>
+        <div id="todayMealsSlotsContainer"></div>
+      </div>
+
       <!-- Bilans dnia -->
       <div class="card">
         <div class="card-header">
@@ -1154,74 +1183,6 @@
             <div class="mini-macro-row"><span>Tłuszcze</span><strong id="fatText">0 / 65 g</strong></div>
             <div class="progress-track" style="margin-top:4px;"><div class="progress-fill fat" id="fatBar" style="width:0%"></div></div>
           </div>
-        </div>
-      </div>
-
-      <!-- Dodawanie posiłków -->
-      <div class="card" id="mealAdderCard">
-        <div class="field-label" style="margin-bottom:6px;">Dodajesz do posiłku:</div>
-        <div class="slot-bar" id="adderSlotBar"></div>
-
-        <div class="seg-control">
-          <button class="seg-btn active" data-addtab="ai">✨ AI</button>
-          <button class="seg-btn" data-addtab="scan">📷 Etykieta</button>
-          <button class="seg-btn" data-addtab="quick">⚡ 1-klik</button>
-          <button class="seg-btn" data-addtab="manual">✍️ Ręcznie</button>
-        </div>
-
-        <!-- Tab AI -->
-        <div id="addPanel-ai">
-          <textarea id="aiFoodInput" placeholder="Np. bułka kajzerka, 4 plastry szynki z indyka, skyr waniliowy, kawa z mlekiem..."></textarea>
-          <button class="btn-primary" id="aiCalcBtn">✨ Policz kalorie z AI</button>
-          <div class="hint-text" id="aiModeHint"></div>
-        </div>
-
-        <!-- Tab Skaner Etykiety -->
-        <div id="addPanel-scan" style="display:none;">
-          <input type="file" id="labelFileInput" accept="image/*" style="display:none;" />
-          <div class="scan-drop" id="scanDropBtn">
-            <div class="scan-icon">📷</div>
-            <div class="scan-title" id="scanBtnTitle">Zrób zdjęcie tabeli kalorycznej</div>
-            <div class="scan-sub">Otworzy aparat lub galerię • AI odczyta makro na 100 g</div>
-          </div>
-          <div class="hint-text">Po odczytaniu wpiszesz ile gramów zjadłeś, a aplikacja sama przeliczy dokładną porcję.</div>
-        </div>
-
-        <!-- Tab 1-klik -->
-        <div id="addPanel-quick" style="display:none;">
-          <div class="quick-grid" id="quickMealsGrid"></div>
-          <div class="hint-text">Dodaj własny pewniak w zakładce <strong>✍️ Ręcznie</strong> albo edytuj listę w <strong>Baza</strong>.</div>
-        </div>
-
-        <!-- Tab Ręcznie -->
-        <div id="addPanel-manual" style="display:none;">
-          <label class="field-label">Nazwa posiłku lub produktu</label>
-          <input type="text" id="manName" placeholder="Np. Batonik proteinowy / Obiad z pudełka" />
-          <div class="form-grid-2">
-            <div>
-              <label class="field-label">Kalorie (kcal)</label>
-              <input type="number" id="manKcal" inputmode="numeric" placeholder="np. 350" />
-            </div>
-            <div>
-              <label class="field-label">Białko (g)</label>
-              <input type="number" id="manPro" inputmode="decimal" placeholder="np. 25" />
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div>
-              <label class="field-label">Węglowodany (g) – opcj.</label>
-              <input type="number" id="manCarb" inputmode="decimal" placeholder="0" />
-            </div>
-            <div>
-              <label class="field-label">Tłuszcze (g) – opcj.</label>
-              <input type="number" id="manFat" inputmode="decimal" placeholder="0" />
-            </div>
-          </div>
-          <label class="checkbox-row">
-            <input type="checkbox" id="manSaveQuick" />
-            <span>Zapisz też w „⚡ 1-klik” na przyszłość</span>
-          </label>
-          <button class="btn-primary" id="manAddBtn">+ Dodaj do posiłku</button>
         </div>
       </div>
 
@@ -1276,15 +1237,6 @@
           </div>
           <div class="progress-track" style="margin-top:8px;"><div class="progress-fill" id="stepsBar" style="width:0%"></div></div>
         </div>
-      </div>
-
-      <!-- 5 Posiłków dnia -->
-      <div style="margin-bottom: 10px;">
-        <div class="card-header" style="padding: 4px 4px 0; margin-bottom: 8px;">
-          <div class="section-kicker">Posiłki dzisiaj</div>
-          <span class="badge-info" id="mealCountBadge">0 poz.</span>
-        </div>
-        <div id="todayMealsSlotsContainer"></div>
       </div>
     </section>
 
@@ -1413,7 +1365,7 @@
         </div>
       </div>
 
-      <!-- Dodaj pomiar (naprawiony układ pod iPhone) -->
+      <!-- Dodaj pomiar -->
       <div class="card">
         <div class="section-kicker" style="margin-bottom:10px;">Nowy pomiar (rano na czczo)</div>
         <div style="margin-bottom:8px;">
@@ -1557,6 +1509,86 @@
   </nav>
 
   <!-- ================= MODALS ================= -->
+
+  <!-- Modal: Interaktywne dodawanie do posiłku (odpalane przez +) -->
+  <div class="modal-backdrop" id="mealAdderModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <div>
+          <div id="adderModalTitle">🍳 Dodaj do: Śniadanie</div>
+          <div class="modal-sub" id="adderModalSub">Aktualnie w tym posiłku: 0 kcal • 0g białka</div>
+        </div>
+        <button class="btn-danger-ghost" id="closeAdderModal">✕</button>
+      </div>
+
+      <!-- Szybka zmiana posiłku w razie potrzeby -->
+      <div class="slot-bar" id="adderSlotBar"></div>
+
+      <!-- 4 opcje dodawania -->
+      <div class="seg-control">
+        <button class="seg-btn active" data-addtab="ai">✨ AI</button>
+        <button class="seg-btn" data-addtab="scan">📷 Etykieta</button>
+        <button class="seg-btn" data-addtab="quick">⚡ 1-klik</button>
+        <button class="seg-btn" data-addtab="manual">✍️ Ręcznie</button>
+      </div>
+
+      <!-- Tab AI -->
+      <div id="addPanel-ai">
+        <textarea id="aiFoodInput" placeholder="Np. bułka kajzerka, 4 plastry szynki z indyka, skyr waniliowy, kawa z mlekiem..."></textarea>
+        <button class="btn-primary" id="aiCalcBtn">✨ Policz kalorie z AI</button>
+        <div class="hint-text" id="aiModeHint"></div>
+      </div>
+
+      <!-- Tab Skaner Etykiety -->
+      <div id="addPanel-scan" style="display:none;">
+        <input type="file" id="labelFileInput" accept="image/*" style="display:none;" />
+        <div class="scan-drop" id="scanDropBtn">
+          <div class="scan-icon">📷</div>
+          <div class="scan-title" id="scanBtnTitle">Zrób zdjęcie tabeli kalorycznej</div>
+          <div class="scan-sub">Otworzy aparat lub galerię • AI odczyta makro na 100 g</div>
+        </div>
+        <div class="hint-text">Po odczytaniu wpiszesz ile gramów zjadłeś, a aplikacja sama przeliczy dokładną porcję.</div>
+      </div>
+
+      <!-- Tab 1-klik -->
+      <div id="addPanel-quick" style="display:none;">
+        <div class="quick-grid" id="quickMealsGrid"></div>
+        <button class="btn-secondary" id="quickDoneBtn" style="width:100%; margin-top:10px;">Gotowe — zamknij okno</button>
+        <div class="hint-text">Możesz kliknąć kilka produktów pod rząd. Własne dodasz w <strong>✍️ Ręcznie</strong> lub w <strong>Baza</strong>.</div>
+      </div>
+
+      <!-- Tab Ręcznie -->
+      <div id="addPanel-manual" style="display:none;">
+        <label class="field-label">Nazwa posiłku lub produktu</label>
+        <input type="text" id="manName" placeholder="Np. Batonik proteinowy / Obiad z pudełka" />
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label">Kalorie (kcal)</label>
+            <input type="number" id="manKcal" inputmode="numeric" placeholder="np. 350" />
+          </div>
+          <div>
+            <label class="field-label">Białko (g)</label>
+            <input type="number" id="manPro" inputmode="decimal" placeholder="np. 25" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label">Węglowodany (g) – opcj.</label>
+            <input type="number" id="manCarb" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label class="field-label">Tłuszcze (g) – opcj.</label>
+            <input type="number" id="manFat" inputmode="decimal" placeholder="0" />
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="manSaveQuick" />
+          <span>Zapisz też w „⚡ 1-klik” na przyszłość</span>
+        </label>
+        <button class="btn-primary" id="manAddBtn">+ Dodaj do posiłku</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: Edytuj Cele -->
   <div class="modal-backdrop" id="goalsModal">
@@ -2396,7 +2428,66 @@
       throw lastErr || new Error('Nie udało się połączyć z Gemini AI.');
     }
 
-    // ========= 7. RENDER: TODAY VIEW =========
+    // ========= 7. INTERACTIVE MEAL ADDER MODAL =========
+    function updateAdderModalHeader() {
+      const slot = getSlotMeta(currentSlot);
+      const day = getDayData(currentDate);
+      const slotMeals = day.meals.filter(m => (m.slot || 'obiad') === currentSlot);
+      const sKcal = slotMeals.reduce((s, x) => s + (Number(x.kcal) || 0), 0);
+      const sPro = slotMeals.reduce((s, x) => s + (Number(x.pro) || 0), 0);
+
+      document.getElementById('adderModalTitle').textContent = `${slot.icon} Dodaj do: ${slot.label}`;
+      document.getElementById('adderModalSub').textContent = slotMeals.length
+        ? `W tym posiłku: ${Math.round(sKcal)} kcal • ${Math.round(sPro)}g białka (${slotMeals.length} poz.)`
+        : 'Brak pozycji w tym posiłku';
+
+      const slotBar = document.getElementById('adderSlotBar');
+      slotBar.innerHTML = MEAL_SLOTS.map(s => `
+        <button class="slot-pill ${s.id === currentSlot ? 'active' : ''}" data-pickslot="${s.id}">${s.icon} ${s.label}</button>
+      `).join('');
+      slotBar.querySelectorAll('[data-pickslot]').forEach(b => {
+        b.onclick = () => {
+          currentSlot = b.dataset.pickslot;
+          updateAdderModalHeader();
+        };
+      });
+    }
+
+    function openMealAdder(slotId) {
+      currentSlot = slotId;
+      updateAdderModalHeader();
+      renderQuickGridInModal();
+      document.getElementById('mealAdderModal').classList.add('open');
+    }
+
+    function closeMealAdder() {
+      document.getElementById('mealAdderModal').classList.remove('open');
+    }
+
+    function renderQuickGridInModal() {
+      const qGrid = document.getElementById('quickMealsGrid');
+      qGrid.innerHTML = state.quickMeals.map(q => `
+        <button class="quick-item" data-qid="${escapeHtml(q.id)}">
+          <div class="quick-name">${escapeHtml(q.name)}</div>
+          <div class="quick-meta">${q.kcal} kcal • <span>${q.pro}g B</span></div>
+        </button>
+      `).join('');
+
+      qGrid.querySelectorAll('.quick-item').forEach(btn => {
+        btn.onclick = () => {
+          const item = state.quickMeals.find(x => x.id === btn.dataset.qid);
+          if (!item) return;
+          addMealToCurrentDay({ name: item.name, kcal: item.kcal, pro: item.pro, carb: item.carb, fat: item.fat, slot: currentSlot });
+          updateAdderModalHeader();
+          showToast(`+ ${item.name} (${getSlotMeta(currentSlot).label})`);
+        };
+      });
+    }
+
+    document.getElementById('closeAdderModal').onclick = closeMealAdder;
+    document.getElementById('quickDoneBtn').onclick = closeMealAdder;
+
+    // ========= 8. RENDER: TODAY VIEW =========
     function renderToday() {
       const day = getDayData(currentDate);
       const g = state.goals;
@@ -2409,19 +2500,60 @@
       document.getElementById('dateTitle').textContent = label;
       document.getElementById('dateFull').textContent = formatDatePL(currentDate);
 
-      // Slot selector bar
-      const slotBar = document.getElementById('adderSlotBar');
-      slotBar.innerHTML = MEAL_SLOTS.map(s => `
-        <button class="slot-pill ${s.id === currentSlot ? 'active' : ''}" data-pickslot="${s.id}">${s.icon} ${s.label}</button>
-      `).join('');
-      slotBar.querySelectorAll('[data-pickslot]').forEach(b => {
-        b.onclick = () => {
-          currentSlot = b.dataset.pickslot;
-          renderToday();
+      // 5 Meal Slots Display (TOP OF VIEW)
+      document.getElementById('mealCountBadge').textContent = `${day.meals.length} poz.`;
+      const slotsBox = document.getElementById('todayMealsSlotsContainer');
+
+      slotsBox.innerHTML = MEAL_SLOTS.map(slot => {
+        const indexedMeals = day.meals
+          .map((m, idx) => ({ m, idx }))
+          .filter(({ m }) => (m.slot || 'obiad') === slot.id);
+
+        const sKcal = indexedMeals.reduce((s, x) => s + (Number(x.m.kcal) || 0), 0);
+        const sPro = indexedMeals.reduce((s, x) => s + (Number(x.m.pro) || 0), 0);
+
+        return `
+          <div class="meal-slot-card">
+            <div class="meal-slot-head" data-openslot="${slot.id}">
+              <div>
+                <div class="meal-slot-title">${slot.icon} ${slot.label}</div>
+                <div class="meal-slot-sum">${indexedMeals.length ? `<strong>${Math.round(sKcal)} kcal</strong> • ${Math.round(sPro)}g białka` : 'Brak pozycji'}</div>
+              </div>
+              <button class="slot-add-mini" data-openslot="${slot.id}" aria-label="Dodaj do ${slot.label}">+</button>
+            </div>
+            ${indexedMeals.map(({ m, idx }) => `
+              <div class="meal-row">
+                <div style="min-width:0;">
+                  <div class="meal-name">${escapeHtml(m.name)}</div>
+                  <div class="meal-macros">B: ${Math.round(m.pro)}g • W: ${Math.round(m.carb)}g • T: ${Math.round(m.fat)}g</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:4px;">
+                  <div class="meal-kcal">${Math.round(m.kcal)} kcal</div>
+                  <button class="btn-danger-ghost" data-delmeal="${idx}" aria-label="Usuń">✕</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      slotsBox.querySelectorAll('[data-openslot]').forEach(el => {
+        el.onclick = (e) => {
+          e.stopPropagation();
+          openMealAdder(el.dataset.openslot);
         };
       });
 
-      // Totals
+      slotsBox.querySelectorAll('[data-delmeal]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          day.meals.splice(Number(btn.dataset.delmeal), 1);
+          saveState();
+          renderAll();
+        };
+      });
+
+      // Totals (Bilans dnia)
       const totals = day.meals.reduce((acc, m) => {
         acc.kcal += Number(m.kcal) || 0;
         acc.pro += Number(m.pro) || 0;
@@ -2464,33 +2596,21 @@
       document.getElementById('fatText').textContent = `${Math.round(totals.fat)} / ${g.fat} g`;
       document.getElementById('fatBar').style.width = `${fatPct}%`;
 
-      // AI mode hint
+      // AI mode hint inside modal
       const hint = document.getElementById('aiModeHint');
       if (state.apiKey) {
         hint.innerHTML = 'Tryb: <strong style="color:#34d399;">Gemini AI aktywne</strong> (wpis tekstowy + skaner etykiet + przepisy).';
       } else {
         hint.innerHTML = 'Tryb: <strong>Kalkulator offline</strong>. Wklej darmowy klucz w zakładce <a id="goToApiLink">Baza</a>, aby odblokować pełne AI i skaner zdjęć.';
         const lnk = document.getElementById('goToApiLink');
-        if (lnk) lnk.onclick = () => switchView('base');
+        if (lnk) lnk.onclick = () => { closeMealAdder(); switchView('base'); };
       }
 
-      // Quick meals grid
-      const qGrid = document.getElementById('quickMealsGrid');
-      qGrid.innerHTML = state.quickMeals.map(q => `
-        <button class="quick-item" data-qid="${escapeHtml(q.id)}">
-          <div class="quick-name">${escapeHtml(q.name)}</div>
-          <div class="quick-meta">${q.kcal} kcal • <span>${q.pro}g B</span></div>
-        </button>
-      `).join('');
-
-      qGrid.querySelectorAll('.quick-item').forEach(btn => {
-        btn.onclick = () => {
-          const item = state.quickMeals.find(x => x.id === btn.dataset.qid);
-          if (!item) return;
-          addMealToCurrentDay({ name: item.name, kcal: item.kcal, pro: item.pro, carb: item.carb, fat: item.fat, slot: currentSlot });
-          showToast(`Dodano do: ${getSlotMeta(currentSlot).label}`);
-        };
-      });
+      // Sync quick grid if modal is open
+      renderQuickGridInModal();
+      if (document.getElementById('mealAdderModal').classList.contains('open')) {
+        updateAdderModalHeader();
+      }
 
       // Habits
       document.getElementById('habitTreadmill').classList.toggle('done', !!day.treadmill);
@@ -2508,61 +2628,6 @@
       const steps = Number(day.steps || 0);
       document.getElementById('stepsSub').textContent = `${steps.toLocaleString('pl-PL')} / ${g.steps.toLocaleString('pl-PL')} kroków`;
       document.getElementById('stepsBar').style.width = `${Math.min(100, Math.round((steps / Math.max(1, g.steps)) * 100))}%`;
-
-      // 5 Meal Slots Display
-      document.getElementById('mealCountBadge').textContent = `${day.meals.length} poz.`;
-      const slotsBox = document.getElementById('todayMealsSlotsContainer');
-
-      slotsBox.innerHTML = MEAL_SLOTS.map(slot => {
-        // Legacy meals without slot field appear in 'obiad'
-        const indexedMeals = day.meals
-          .map((m, idx) => ({ m, idx }))
-          .filter(({ m }) => (m.slot || 'obiad') === slot.id);
-
-        const sKcal = indexedMeals.reduce((s, x) => s + (Number(x.m.kcal) || 0), 0);
-        const sPro = indexedMeals.reduce((s, x) => s + (Number(x.m.pro) || 0), 0);
-
-        return `
-          <div class="meal-slot-card">
-            <div class="meal-slot-head">
-              <div>
-                <div class="meal-slot-title">${slot.icon} ${slot.label}</div>
-                <div class="meal-slot-sum">${indexedMeals.length ? `<strong>${Math.round(sKcal)} kcal</strong> • ${Math.round(sPro)}g białka` : 'Brak pozycji'}</div>
-              </div>
-              <button class="slot-add-mini" data-jumpslot="${slot.id}" title="Dodaj do ${slot.label}">+</button>
-            </div>
-            ${indexedMeals.map(({ m, idx }) => `
-              <div class="meal-row">
-                <div style="min-width:0;">
-                  <div class="meal-name">${escapeHtml(m.name)}</div>
-                  <div class="meal-macros">B: ${Math.round(m.pro)}g • W: ${Math.round(m.carb)}g • T: ${Math.round(m.fat)}g</div>
-                </div>
-                <div style="display:flex; align-items:center; gap:4px;">
-                  <div class="meal-kcal">${Math.round(m.kcal)} kcal</div>
-                  <button class="btn-danger-ghost" data-delmeal="${idx}" aria-label="Usuń">✕</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }).join('');
-
-      slotsBox.querySelectorAll('[data-jumpslot]').forEach(btn => {
-        btn.onclick = () => {
-          currentSlot = btn.dataset.jumpslot;
-          renderToday();
-          document.getElementById('mealAdderCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
-          showToast(`Wybrano: ${getSlotMeta(currentSlot).label}`);
-        };
-      });
-
-      slotsBox.querySelectorAll('[data-delmeal]').forEach(btn => {
-        btn.onclick = () => {
-          day.meals.splice(Number(btn.dataset.delmeal), 1);
-          saveState();
-          renderAll();
-        };
-      });
 
       const st = calcStreak();
       document.getElementById('streakCount').textContent = `${st} ${st === 1 ? 'dzień' : 'dni'}`;
@@ -2583,7 +2648,7 @@
       renderAll();
     }
 
-    // ========= 8. AI TEXT & NUTRITION LABEL PHOTO SCANNER =========
+    // ========= 9. AI TEXT & NUTRITION LABEL PHOTO SCANNER =========
     function parseFoodOffline(text) {
       const parts = text.split(/[,;\n+]+|\s+i\s+|\s+oraz\s+/i).map(s => s.trim()).filter(Boolean);
       const results = [];
@@ -2649,6 +2714,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (tablicę obiektów):
         items.forEach(it => addMealToCurrentDay({ ...it, slot: currentSlot }));
         const sumKcal = items.reduce((s, x) => s + Math.round(Number(x.kcal) || 0), 0);
         input.value = '';
+        closeMealAdder();
         showToast(`Dodano do ${getSlotMeta(currentSlot).label} (+${sumKcal} kcal)`);
       } catch (err) {
         showToast(err.message || 'Błąd liczenia', true);
@@ -2704,6 +2770,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (tablicę obiektów):
 
     document.getElementById('scanDropBtn').onclick = () => {
       if (!state.apiKey) {
+        closeMealAdder();
         showToast('Najpierw wklej darmowy klucz AI w zakładce Baza!', true);
         switchView('base');
         return;
@@ -2762,6 +2829,7 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
         });
 
         updateLabelLiveCalc();
+        closeMealAdder();
         document.getElementById('labelResultModal').classList.add('open');
       } catch (err) {
         showToast(err.message || 'Nie udało się odczytać etykiety', true);
@@ -2793,7 +2861,7 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
       showToast(`Dodano: ${fullName} (+${kcal} kcal)`);
     };
 
-    // ========= 9. RENDER: RECIPES VIEW (ROTATING DAILY + PINNED + AI FRIDGE) =========
+    // ========= 10. RENDER: RECIPES VIEW (ROTATING DAILY + PINNED + AI FRIDGE) =========
     function hashString(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
@@ -2915,7 +2983,6 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
         b.classList.toggle('active', b.dataset.rcat === currentRecipeCat);
       });
 
-      // Pinned / custom
       const pinned = state.customRecipes.filter(r => r.cat === currentRecipeCat);
       const pinBox = document.getElementById('pinnedRecipesList');
       if (!pinned.length) {
@@ -2924,7 +2991,6 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
         pinBox.innerHTML = pinned.map(r => renderRecipeCardHTML(r, true)).join('');
       }
 
-      // Daily rotated
       const { picked, all } = getDailyRotatedRecipes(currentRecipeCat, 3);
       const toShow = showAllRecipesInCat ? all : picked;
       document.getElementById('dailyRecipesHeader').textContent = showAllRecipesInCat
@@ -2939,7 +3005,6 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
         ? 'Zwiń do 3 propozycji na dziś'
         : `Pokaż całą bazę (${all.length} przepisów)`;
 
-      // Wire clicks
       document.querySelectorAll('[data-openrecipe]').forEach(card => {
         card.onclick = () => {
           const id = card.dataset.openrecipe;
@@ -3063,7 +3128,7 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       showToast('Dodano do Twoich stałych przepisów ⭐');
     };
 
-    // ========= 10. RENDER: WORKOUT VIEW + TECHNIQUE MODAL + TIMER =========
+    // ========= 11. RENDER: WORKOUT VIEW + TECHNIQUE MODAL + TIMER =========
     function getLastExercisePerf(exId) {
       for (let i = state.workouts.length - 1; i >= 0; i--) {
         const w = state.workouts[i];
@@ -3297,7 +3362,7 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
     document.getElementById('restSet120').onclick = () => startRestTimer(120);
     document.getElementById('restStop').onclick = stopRestTimer;
 
-    // ========= 11. RENDER: PROGRESS & CHARTS =========
+    // ========= 12. RENDER: PROGRESS & CHARTS =========
     function renderProgress() {
       const g = state.goals;
       const sorted = [...state.measurements].sort((a, b) => a.date.localeCompare(b.date));
@@ -3503,7 +3568,7 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       showToast('Pomiar zapisany 📏');
     };
 
-    // ========= 12. RENDER: BASE & SETTINGS =========
+    // ========= 13. RENDER: BASE & SETTINGS =========
     function renderBase() {
       document.getElementById('apiKeyInput').value = state.apiKey || '';
       document.getElementById('apiKeyStatus').textContent = state.apiKey
@@ -3544,7 +3609,7 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       });
     }
 
-    // ========= 13. NAVIGATION & GLOBAL EVENTS =========
+    // ========= 14. NAVIGATION & GLOBAL EVENTS =========
     function switchView(viewName) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + viewName).classList.add('active');
@@ -3564,7 +3629,7 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
     document.getElementById('nextDayBtn').onclick = () => { currentDate = shiftDate(currentDate, 1); renderToday(); };
     document.getElementById('todayResetBtn').onclick = () => { currentDate = getTodayStr(); renderToday(); };
 
-    // Add meal sub-tabs
+    // Add meal sub-tabs inside modal
     document.querySelectorAll('[data-addtab]').forEach(b => {
       b.onclick = () => {
         const tab = b.dataset.addtab;
@@ -3592,6 +3657,7 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       }
       ['manName','manKcal','manPro','manCarb','manFat'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('manSaveQuick').checked = false;
+      closeMealAdder();
       showToast(`Dodano do ${getSlotMeta(currentSlot).label}`);
     };
 
