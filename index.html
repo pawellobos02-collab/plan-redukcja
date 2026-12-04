@@ -178,9 +178,21 @@
       white-space: nowrap;
     }
 
-    .btn-pill:active {
-      transform: scale(0.97);
+    .btn-pill:active { transform: scale(0.97); }
+
+    .btn-pill-blue {
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
+
+    .btn-pill-blue:active { transform: scale(0.97); }
 
     /* Date bar */
     .date-nav {
@@ -210,21 +222,9 @@
 
     .date-btn:active { background: #1e293b; }
 
-    .date-center {
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .date-label {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .date-full {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
+    .date-center { text-align: center; cursor: pointer; }
+    .date-label { font-size: 15px; font-weight: 700; }
+    .date-full { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
 
     /* Macro boxes */
     .macro-grid {
@@ -239,6 +239,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
+      min-width: 0;
     }
 
     .macro-top {
@@ -250,24 +251,11 @@
       margin-bottom: 6px;
     }
 
-    .macro-pct {
-      font-weight: 700;
-      color: var(--accent);
-    }
-
+    .macro-pct { font-weight: 700; color: var(--accent); }
     .macro-pct.over { color: var(--danger); }
 
-    .macro-val {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .macro-val span {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
+    .macro-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .macro-val span { font-size: 13px; font-weight: 500; color: var(--text-muted); }
 
     .progress-track {
       height: 6px;
@@ -304,16 +292,13 @@
       margin-bottom: 4px;
     }
 
-    .mini-macro-row strong {
-      color: var(--text);
-      font-weight: 600;
-    }
+    .mini-macro-row strong { color: var(--text); font-weight: 600; }
 
     /* Segmented control */
     .seg-control {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: #090f1d;
       border: 1px solid var(--border);
       padding: 4px;
@@ -321,20 +306,20 @@
       margin-bottom: 12px;
     }
 
-    .seg-control.two-col {
-      grid-template-columns: 1fr 1fr;
-    }
+    .seg-control.two-col { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg-control.four-col { grid-template-columns: repeat(4, 1fr); gap: 4px; }
 
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 9px 6px;
+      padding: 9px 4px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .seg-btn.active {
@@ -344,28 +329,70 @@
       box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
     }
 
+    /* Horizontal scroll pills for meal slots */
+    .slot-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .slot-bar::-webkit-scrollbar { display: none; }
+
+    .slot-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: #0a1120;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .slot-pill.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--accent);
+      color: #34d399;
+    }
+
     /* Inputs & Buttons */
-    textarea, input[type="text"], input[type="number"], input[type="date"], input[type="password"] {
+    textarea, input[type="text"], input[type="number"], input[type="date"], input[type="password"], select {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: var(--bg-input);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       color: var(--text);
       font-family: inherit;
       font-size: 15px;
-      padding: 12px;
+      padding: 11px 12px;
       outline: none;
       transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
-    textarea:focus, input:focus {
-      border-color: var(--accent);
+    input[type="date"] {
+      display: block;
+      height: 45px;
+      line-height: 22px;
     }
 
-    textarea {
-      resize: none;
-      min-height: 76px;
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
     }
+
+    textarea:focus, input:focus, select:focus { border-color: var(--accent); }
+    textarea { resize: none; min-height: 74px; }
 
     .btn-primary {
       width: 100%;
@@ -397,21 +424,67 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .btn-secondary:active { background: #1e293b; }
+
+    .btn-yt {
+      width: 100%;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
 
     .btn-danger-ghost {
       border: none;
       background: transparent;
       color: var(--text-dim);
-      font-size: 18px;
+      font-size: 17px;
       padding: 4px 8px;
       cursor: pointer;
       border-radius: 8px;
     }
 
     .btn-danger-ghost:active { color: var(--danger); background: rgba(239,68,68,0.1); }
+
+    /* Scan box */
+    .scan-drop {
+      border: 1.5px dashed rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.06);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .scan-drop:active { background: rgba(16, 185, 129, 0.14); }
+    .scan-icon { font-size: 32px; margin-bottom: 6px; }
+    .scan-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .scan-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .scan-preview {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
 
     /* Quick add grid */
     .quick-grid {
@@ -432,6 +505,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 4px;
+      min-width: 0;
     }
 
     .quick-item:active {
@@ -440,36 +514,19 @@
       transform: scale(0.98);
     }
 
-    .quick-name {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.25;
-    }
+    .quick-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .quick-meta { font-size: 11px; color: var(--text-muted); }
+    .quick-meta span { color: #38bdf8; font-weight: 600; }
 
-    .quick-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .quick-meta span {
-      color: #38bdf8;
-      font-weight: 600;
-    }
-
-    /* Manual form grid */
+    /* Form grids */
     .form-grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
       margin-top: 8px;
     }
 
-    .form-grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .form-grid-2 > div { min-width: 0; }
 
     .field-label {
       display: block;
@@ -493,6 +550,9 @@
       width: 18px;
       height: 18px;
       accent-color: var(--accent);
+      -webkit-appearance: checkbox;
+      appearance: checkbox;
+      padding: 0;
     }
 
     /* Habits grid */
@@ -521,23 +581,9 @@
       background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.95));
     }
 
-    .habit-info {
-      min-width: 0;
-    }
-
-    .habit-title {
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .habit-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .habit-info { min-width: 0; }
+    .habit-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .habit-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
     .habit-check {
       width: 26px;
@@ -568,28 +614,14 @@
       cursor: pointer;
     }
 
-    /* Steps mini bar */
-    .steps-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .steps-btns {
-      display: flex;
-      gap: 6px;
-    }
+    .steps-btns { display: flex; gap: 6px; }
 
     .chip-btn {
       background: var(--bg-card-2);
       border: 1px solid var(--border-strong);
       color: var(--text);
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -597,42 +629,138 @@
 
     .chip-btn:active { border-color: var(--accent); color: var(--accent); }
 
-    /* Meals list */
+    /* Meal Category Blocks */
+    .meal-slot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+    }
+
+    .meal-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meal-slot-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meal-slot-sum {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .meal-slot-sum strong { color: var(--accent); }
+
+    .slot-add-mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .meal-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 0;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .meal-row.list-mode {
+      border-top: none;
+      margin-top: 0;
       border-bottom: 1px solid var(--border);
     }
+    .meal-row.list-mode:last-child { border-bottom: none; padding-bottom: 2px; }
 
-    .meal-row:last-child { border-bottom: none; padding-bottom: 2px; }
-
-    .meal-name {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .meal-macros {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .meal-kcal {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-    }
+    .meal-name { font-size: 14px; font-weight: 600; }
+    .meal-macros { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .meal-kcal { font-size: 14px; font-weight: 700; color: var(--accent); white-space: nowrap; }
 
     .empty-state {
       text-align: center;
-      padding: 20px 10px;
+      padding: 18px 10px;
       color: var(--text-dim);
       font-size: 13px;
     }
+
+    /* Recipes Cards */
+    .recipe-card {
+      background: #0a1120;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .recipe-card:active { border-color: var(--accent); }
+
+    .recipe-card.pinned {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), #0a1120);
+    }
+
+    .recipe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .recipe-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+
+    .recipe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+      font-size: 11px;
+    }
+
+    .r-tag {
+      background: var(--bg-card-2);
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .r-tag.kcal { color: #34d399; background: rgba(16, 185, 129, 0.12); }
+    .r-tag.pro { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+    .r-tag.prep { color: #fbbf24; background: rgba(245, 158, 11, 0.14); }
+
+    .recipe-list-ul {
+      padding-left: 18px;
+      margin: 8px 0 12px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .recipe-list-ul li { margin-bottom: 5px; }
 
     /* Workout styles */
     .ex-card {
@@ -651,15 +779,15 @@
       margin-bottom: 10px;
     }
 
-    .ex-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
+    .ex-title { font-size: 14px; font-weight: 700; }
+    .ex-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    .ex-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
+    .ex-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .ex-last {
@@ -772,27 +900,10 @@
       padding: 12px;
     }
 
-    .stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .stat-num {
-      font-size: 21px;
-      font-weight: 800;
-      margin-top: 3px;
-    }
-
-    .chart-wrap {
-      width: 100%;
-      margin-top: 8px;
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: 180px;
-      display: block;
-    }
+    .stat-label { font-size: 11px; color: var(--text-muted); }
+    .stat-num { font-size: 21px; font-weight: 800; margin-top: 3px; }
+    .chart-wrap { width: 100%; margin-top: 8px; }
+    .chart-svg { width: 100%; height: 180px; display: block; }
 
     /* Checklist & cheatsheet */
     .check-item {
@@ -811,12 +922,12 @@
       height: 19px;
       accent-color: var(--accent);
       flex-shrink: 0;
+      -webkit-appearance: checkbox;
+      appearance: checkbox;
+      padding: 0;
     }
 
-    .check-item.checked span {
-      text-decoration: line-through;
-      color: var(--text-dim);
-    }
+    .check-item.checked span { text-decoration: line-through; color: var(--text-dim); }
 
     .tip-pill {
       background: #0a1120;
@@ -827,19 +938,16 @@
       font-size: 13px;
     }
 
-    .tip-pill strong {
-      color: #34d399;
-      display: block;
-      margin-bottom: 2px;
-    }
+    .tip-pill strong { color: #34d399; display: block; margin-bottom: 2px; }
+    .tip-pill.warn strong { color: #fbbf24; }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (5 tabs) */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(9, 15, 29, 0.94);
+      background: rgba(9, 15, 29, 0.95);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
@@ -851,8 +959,8 @@
       max-width: 520px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px 8px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px 8px;
     }
 
     .nav-btn {
@@ -863,15 +971,15 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 6px 4px;
-      font-size: 11px;
+      padding: 5px 2px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
     .nav-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -879,9 +987,7 @@
       stroke-linejoin: round;
     }
 
-    .nav-btn.active {
-      color: var(--accent);
-    }
+    .nav-btn.active { color: var(--accent); }
 
     /* Views */
     .view { display: none; }
@@ -891,12 +997,13 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.8);
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 200;
     }
 
@@ -904,7 +1011,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 20px;
@@ -919,7 +1026,8 @@
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     /* Toast */
@@ -945,20 +1053,10 @@
       text-overflow: ellipsis;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.error { background: var(--danger); color: #fff; }
 
-    .hint-text {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 8px;
-      line-height: 1.4;
-    }
-
+    .hint-text { font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.4; }
     .hint-text a { color: #34d399; text-decoration: underline; cursor: pointer; }
 
     .badge-info {
@@ -970,6 +1068,21 @@
       background: rgba(16, 185, 129, 0.14);
       color: #34d399;
     }
+
+    .live-calc-box {
+      background: #0a1120;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 10px 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      gap: 6px;
+    }
+
+    .live-calc-box div span { display: block; font-size: 11px; color: var(--text-muted); }
+    .live-calc-box div strong { font-size: 16px; color: var(--text); }
   </style>
 </head>
 <body>
@@ -1045,9 +1158,13 @@
       </div>
 
       <!-- Dodawanie posiłków -->
-      <div class="card">
+      <div class="card" id="mealAdderCard">
+        <div class="field-label" style="margin-bottom:6px;">Dodajesz do posiłku:</div>
+        <div class="slot-bar" id="adderSlotBar"></div>
+
         <div class="seg-control">
-          <button class="seg-btn active" data-addtab="ai">✨ AI Wpis</button>
+          <button class="seg-btn active" data-addtab="ai">✨ AI</button>
+          <button class="seg-btn" data-addtab="scan">📷 Etykieta</button>
           <button class="seg-btn" data-addtab="quick">⚡ 1-klik</button>
           <button class="seg-btn" data-addtab="manual">✍️ Ręcznie</button>
         </div>
@@ -1059,10 +1176,21 @@
           <div class="hint-text" id="aiModeHint"></div>
         </div>
 
+        <!-- Tab Skaner Etykiety -->
+        <div id="addPanel-scan" style="display:none;">
+          <input type="file" id="labelFileInput" accept="image/*" style="display:none;" />
+          <div class="scan-drop" id="scanDropBtn">
+            <div class="scan-icon">📷</div>
+            <div class="scan-title" id="scanBtnTitle">Zrób zdjęcie tabeli kalorycznej</div>
+            <div class="scan-sub">Otworzy aparat lub galerię • AI odczyta makro na 100 g</div>
+          </div>
+          <div class="hint-text">Po odczytaniu wpiszesz ile gramów zjadłeś, a aplikacja sama przeliczy dokładną porcję.</div>
+        </div>
+
         <!-- Tab 1-klik -->
         <div id="addPanel-quick" style="display:none;">
           <div class="quick-grid" id="quickMealsGrid"></div>
-          <div class="hint-text">Chcesz dodać własny pewniak? Użyj zakładki <strong>✍️ Ręcznie</strong> albo edytuj listę w <strong>Baza</strong>.</div>
+          <div class="hint-text">Dodaj własny pewniak w zakładce <strong>✍️ Ręcznie</strong> albo edytuj listę w <strong>Baza</strong>.</div>
         </div>
 
         <!-- Tab Ręcznie -->
@@ -1093,7 +1221,7 @@
             <input type="checkbox" id="manSaveQuick" />
             <span>Zapisz też w „⚡ 1-klik” na przyszłość</span>
           </label>
-          <button class="btn-primary" id="manAddBtn">+ Dodaj do dzisiejszego bilansu</button>
+          <button class="btn-primary" id="manAddBtn">+ Dodaj do posiłku</button>
         </div>
       </div>
 
@@ -1150,17 +1278,77 @@
         </div>
       </div>
 
-      <!-- Lista posiłków -->
-      <div class="card">
-        <div class="card-header" style="margin-bottom:6px;">
-          <div class="section-kicker">Zjedzone tego dnia</div>
-          <span class="badge-info" id="mealCountBadge">0 pozycji</span>
+      <!-- 5 Posiłków dnia -->
+      <div style="margin-bottom: 10px;">
+        <div class="card-header" style="padding: 4px 4px 0; margin-bottom: 8px;">
+          <div class="section-kicker">Posiłki dzisiaj</div>
+          <span class="badge-info" id="mealCountBadge">0 poz.</span>
         </div>
-        <div id="todayMealsList"></div>
+        <div id="todayMealsSlotsContainer"></div>
       </div>
     </section>
 
-    <!-- ================= VIEW 2: TRENING ================= -->
+    <!-- ================= VIEW 2: PRZEPISY ================= -->
+    <section id="view-recipes" class="view">
+      <!-- AI Szef Kuchni -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:6px;">🤖 Wyszukiwarka AI — Co masz w lodówce?</div>
+        <textarea id="aiRecipeInput" placeholder="Np. mam pierś z kurczaka, paprykę, ryż i koncentrat... albo: mam ochotę na coś słodkiego z dużą ilością białka"></textarea>
+        <div class="form-grid-2" style="align-items:center;">
+          <div>
+            <label class="field-label">Kategoria</label>
+            <select id="aiRecipeCat">
+              <option value="obiad">🍲 Obiad</option>
+              <option value="sniadanie">🍳 Śniadanie</option>
+              <option value="drugie">🥪 II śniadanie</option>
+              <option value="kolacja">🌙 Kolacja</option>
+            </select>
+          </div>
+          <div style="padding-top:16px;">
+            <label class="checkbox-row" style="margin-top:0;">
+              <input type="checkbox" id="aiRecipeMealPrep" />
+              <span>Na 3 dni (do gara)</span>
+            </label>
+          </div>
+        </div>
+        <button class="btn-primary" id="aiGenRecipeBtn">✨ Wymyśl przepis z AI</button>
+      </div>
+
+      <!-- Kategorie przepisów -->
+      <div class="seg-control four-col" id="recipeCatTabs">
+        <button class="seg-btn active" data-rcat="sniadanie">🍳 Śniad.</button>
+        <button class="seg-btn" data-rcat="drugie">🥪 II śn.</button>
+        <button class="seg-btn" data-rcat="obiad">🍲 Obiad</button>
+        <button class="seg-btn" data-rcat="kolacja">🌙 Kolacja</button>
+      </div>
+
+      <!-- Moje stałe przepisy -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <div class="section-kicker">⭐ Moje stałe pomysły</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Twoje przypięte i własne przepisy — zawsze pod ręką</div>
+          </div>
+          <button class="btn-pill" id="openNewRecipeBtn">+ Dodaj swój</button>
+        </div>
+        <div id="pinnedRecipesList"></div>
+      </div>
+
+      <!-- Propozycje na dziś (rotacyjne) -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <div class="section-kicker" id="dailyRecipesHeader">🎲 Propozycje na dziś</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Codziennie 3 inne pomysły z dużej bazy</div>
+          </div>
+          <button class="btn-pill-blue" id="rerollRecipesBtn">↻ Wylosuj inne</button>
+        </div>
+        <div id="dailyRecipesList"></div>
+        <button class="btn-secondary" id="toggleAllRecipesBtn" style="width:100%; margin-top:6px;">Pokaż całą bazę z tej kategorii</button>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: TRENING ================= -->
     <section id="view-workout" class="view">
       <div class="card" style="padding:14px;">
         <div class="card-header" style="margin-bottom:10px;">
@@ -1187,7 +1375,7 @@
       </div>
     </section>
 
-    <!-- ================= VIEW 3: POSTĘPY ================= -->
+    <!-- ================= VIEW 4: POSTĘPY ================= -->
     <section id="view-progress" class="view">
       <!-- Kamień milowy -->
       <div class="card">
@@ -1225,18 +1413,16 @@
         </div>
       </div>
 
-      <!-- Dodaj pomiar -->
+      <!-- Dodaj pomiar (naprawiony układ pod iPhone) -->
       <div class="card">
         <div class="section-kicker" style="margin-bottom:10px;">Nowy pomiar (rano na czczo)</div>
-        <div class="form-grid-2">
-          <div>
-            <label class="field-label">Data</label>
-            <input type="date" id="measDate" />
-          </div>
-          <div>
-            <label class="field-label">Waga (kg)</label>
-            <input type="number" step="0.1" inputmode="decimal" id="measWeight" placeholder="np. 102.4" />
-          </div>
+        <div style="margin-bottom:8px;">
+          <label class="field-label">Data pomiaru</label>
+          <input type="date" id="measDate" />
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="field-label">Waga (kg)</label>
+          <input type="number" step="0.1" inputmode="decimal" id="measWeight" placeholder="np. 102.4" />
         </div>
         <div class="form-grid-2">
           <div>
@@ -1276,13 +1462,13 @@
       </div>
     </section>
 
-    <!-- ================= VIEW 4: BAZA & USTAWIENIA ================= -->
+    <!-- ================= VIEW 5: BAZA & USTAWIENIA ================= -->
     <section id="view-base" class="view">
       <!-- Gemini API Key -->
       <div class="card">
-        <div class="section-kicker" style="margin-bottom:6px;">✨ Klucz Gemini API (opcjonalny)</div>
+        <div class="section-kicker" style="margin-bottom:6px;">✨ Klucz Gemini API</div>
         <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
-          Wklej darmowy klucz z <strong>aistudio.google.com</strong>, aby pole „AI Wpis” rozpoznawało dowolne zdania i potrawy. Bez klucza działa wbudowany kalkulator offline (ok. 90 polskich produktów).
+          Obsługuje <strong>AI Wpis</strong>, <strong>📷 Skaner etykiet</strong> oraz <strong>🤖 Generator przepisów z lodówki</strong>.
         </p>
         <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
         <div style="display:flex; gap:8px; margin-top:10px;">
@@ -1296,7 +1482,7 @@
       <div class="card">
         <div class="section-kicker" style="margin-bottom:6px;">💾 Kopia zapasowa danych</div>
         <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
-          Twoje dane zapisują się bezpośrednio w pamięci iPhone'a. Raz na jakiś czas warto pobrać plik kopii zapasowej (JSON).
+          Wszystkie dane zapisują się w pamięci telefonu. Pobierz raz na jakiś czas kopię zapasową JSON.
         </p>
         <div style="display:flex; gap:8px;">
           <button class="btn-secondary" id="exportDataBtn" style="flex:1;">⬇ Eksportuj kopię</button>
@@ -1319,7 +1505,7 @@
         <div class="section-kicker" style="margin-bottom:10px;">🥪 Zestaw przetrwania na 12h w pracy</div>
         <div class="tip-pill"><strong>Zasada 80/20</strong>80% odżywczego jedzenia + 20% na przyjemność (batonik, lody, bułka) wliczone w 2200 kcal. Zero wyrzutów sumienia.</div>
         <div class="tip-pill"><strong>Białko bez gotowania (Biedronka / Lidl / Żabka)</strong>Skyr naturalny lub pitny • Pudding proteinowy (20g B / 150 kcal) • Serek wiejski wysokobiałkowy • Szejk WPC (30g = 24g B) • Tortilla na zimno z kurczakiem.</div>
-        <div class="tip-pill"><strong>Zasada dużego gara (2x w tygodniu)</strong>Gotujesz raz na 3 dni np. chili con carne, kurczaka curry z ryżem albo makaron z mięsem i dzielisz na 3 pudełka.</div>
+        <div class="tip-pill"><strong>Zasada dużego gara (2x w tygodniu)</strong>Gotujesz raz na 3 dni np. chili con carne, kurczaka curry lub bolognese i dzielisz na 3 pudełka (gotowe przepisy znajdziesz w zakładce <strong>Przepisy</strong>).</div>
       </div>
 
       <!-- Checklista badań krwi -->
@@ -1344,12 +1530,16 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation (5 Tabs) -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-view="today">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
         <span>Dziś</span>
+      </button>
+      <button class="nav-btn" data-view="recipes">
+        <svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>Przepisy</span>
       </button>
       <button class="nav-btn" data-view="workout">
         <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11M4 12h16M6.5 17.5h11M7 4v16M17 4v16"/></svg>
@@ -1366,6 +1556,8 @@
     </div>
   </nav>
 
+  <!-- ================= MODALS ================= -->
+
   <!-- Modal: Edytuj Cele -->
   <div class="modal-backdrop" id="goalsModal">
     <div class="modal-box">
@@ -1374,46 +1566,141 @@
         <button class="btn-danger-ghost" id="closeGoalsModal">✕</button>
       </div>
       <div class="form-grid-2">
-        <div>
-          <label class="field-label">Kalorie (kcal)</label>
-          <input type="number" id="goalKcalIn" inputmode="numeric" />
-        </div>
-        <div>
-          <label class="field-label">Białko (g)</label>
-          <input type="number" id="goalProIn" inputmode="numeric" />
-        </div>
+        <div><label class="field-label">Kalorie (kcal)</label><input type="number" id="goalKcalIn" inputmode="numeric" /></div>
+        <div><label class="field-label">Białko (g)</label><input type="number" id="goalProIn" inputmode="numeric" /></div>
       </div>
       <div class="form-grid-2">
-        <div>
-          <label class="field-label">Węglowodany (g)</label>
-          <input type="number" id="goalCarbIn" inputmode="numeric" />
-        </div>
-        <div>
-          <label class="field-label">Tłuszcze (g)</label>
-          <input type="number" id="goalFatIn" inputmode="numeric" />
-        </div>
+        <div><label class="field-label">Węglowodany (g)</label><input type="number" id="goalCarbIn" inputmode="numeric" /></div>
+        <div><label class="field-label">Tłuszcze (g)</label><input type="number" id="goalFatIn" inputmode="numeric" /></div>
       </div>
       <div class="form-grid-2">
-        <div>
-          <label class="field-label">Cel wody (L)</label>
-          <input type="number" step="0.1" id="goalWaterIn" inputmode="decimal" />
-        </div>
-        <div>
-          <label class="field-label">Cel kroków</label>
-          <input type="number" step="500" id="goalStepsIn" inputmode="numeric" />
-        </div>
+        <div><label class="field-label">Cel wody (L)</label><input type="number" step="0.1" id="goalWaterIn" inputmode="decimal" /></div>
+        <div><label class="field-label">Cel kroków</label><input type="number" step="500" id="goalStepsIn" inputmode="numeric" /></div>
       </div>
       <div class="form-grid-2">
-        <div>
-          <label class="field-label">Waga startowa (kg)</label>
-          <input type="number" step="0.1" id="goalStartWIn" inputmode="decimal" />
-        </div>
-        <div>
-          <label class="field-label">Waga docelowa (kg)</label>
-          <input type="number" step="0.1" id="goalTargetWIn" inputmode="decimal" />
-        </div>
+        <div><label class="field-label">Waga startowa (kg)</label><input type="number" step="0.1" id="goalStartWIn" inputmode="decimal" /></div>
+        <div><label class="field-label">Waga docelowa (kg)</label><input type="number" step="0.1" id="goalTargetWIn" inputmode="decimal" /></div>
       </div>
       <button class="btn-primary" id="saveGoalsBtn">Zapisz cele</button>
+    </div>
+  </div>
+
+  <!-- Modal: Skaner Etykiety — Wynik i Porcja -->
+  <div class="modal-backdrop" id="labelResultModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>📷 Odczytano z etykiety</span>
+        <button class="btn-danger-ghost" id="closeLabelModal">✕</button>
+      </div>
+      <img id="labelPreviewImg" class="scan-preview" alt="Podgląd etykiety" style="display:none;" />
+
+      <label class="field-label">Nazwa produktu</label>
+      <input type="text" id="lblName" />
+
+      <div class="section-kicker" style="margin-top:12px; margin-bottom:4px;">Wartości na 100 g / 100 ml (możesz poprawić)</div>
+      <div class="form-grid-2">
+        <div><label class="field-label">Kcal / 100g</label><input type="number" step="0.1" inputmode="decimal" id="lblKcal100" /></div>
+        <div><label class="field-label">Białko / 100g</label><input type="number" step="0.1" inputmode="decimal" id="lblPro100" /></div>
+      </div>
+      <div class="form-grid-2">
+        <div><label class="field-label">Węgle / 100g</label><input type="number" step="0.1" inputmode="decimal" id="lblCarb100" /></div>
+        <div><label class="field-label">Tłuszcz / 100g</label><input type="number" step="0.1" inputmode="decimal" id="lblFat100" /></div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label class="field-label" style="color:#34d399;">Ile gramów / ml zjadłeś?</label>
+        <input type="number" step="1" inputmode="numeric" id="lblGrams" value="100" />
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;" id="lblQuickGrams"></div>
+      </div>
+
+      <div class="live-calc-box">
+        <div><span>Kalorie</span><strong id="lblOutKcal" style="color:#34d399;">0</strong></div>
+        <div><span>Białko</span><strong id="lblOutPro" style="color:#38bdf8;">0g</strong></div>
+        <div><span>Węgle</span><strong id="lblOutCarb">0g</strong></div>
+        <div><span>Tłuszcz</span><strong id="lblOutFat">0g</strong></div>
+      </div>
+
+      <label class="field-label">Dodaj do posiłku:</label>
+      <select id="lblSlotSelect">
+        <option value="sniadanie">🍳 Śniadanie</option>
+        <option value="drugie">🥪 II śniadanie</option>
+        <option value="obiad">🍲 Obiad</option>
+        <option value="przekaska">🍫 Przekąska</option>
+        <option value="kolacja">🌙 Kolacja</option>
+      </select>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="lblSaveQuick" />
+        <span>Zapisz tę porcję też w „⚡ 1-klik”</span>
+      </label>
+      <button class="btn-primary" id="lblConfirmAddBtn">+ Dodaj porcję do bilansu</button>
+    </div>
+  </div>
+
+  <!-- Modal: Technika ćwiczenia -->
+  <div class="modal-backdrop" id="techModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span id="techModalTitle">Technika ćwiczenia</span>
+        <button class="btn-danger-ghost" id="closeTechModal">✕</button>
+      </div>
+      <div id="techModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Szczegóły Przepisu -->
+  <div class="modal-backdrop" id="recipeDetailModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span id="rdTitle">Przepis</span>
+        <button class="btn-danger-ghost" id="closeRdModal">✕</button>
+      </div>
+      <div id="rdBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Dodaj własny przepis -->
+  <div class="modal-backdrop" id="newRecipeModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>⭐ Dodaj własny stały przepis</span>
+        <button class="btn-danger-ghost" id="closeNewRecipeModal">✕</button>
+      </div>
+      <label class="field-label">Nazwa dania</label>
+      <input type="text" id="nrTitle" placeholder="Np. Moje naleśniki białkowe" />
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">Kategoria</label>
+          <select id="nrCat">
+            <option value="sniadanie">🍳 Śniadanie</option>
+            <option value="drugie">🥪 II śniadanie</option>
+            <option value="obiad">🍲 Obiad</option>
+            <option value="kolacja">🌙 Kolacja</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Liczba porcji</label>
+          <input type="number" id="nrServings" inputmode="numeric" value="1" />
+        </div>
+      </div>
+      <div class="section-kicker" style="margin-top:10px;">Makro na 1 porcję</div>
+      <div class="form-grid-2">
+        <div><label class="field-label">Kalorie (kcal)</label><input type="number" id="nrKcal" inputmode="numeric" placeholder="450" /></div>
+        <div><label class="field-label">Białko (g)</label><input type="number" id="nrPro" inputmode="decimal" placeholder="35" /></div>
+      </div>
+      <div class="form-grid-2">
+        <div><label class="field-label">Węglowodany (g)</label><input type="number" id="nrCarb" inputmode="decimal" placeholder="45" /></div>
+        <div><label class="field-label">Tłuszcze (g)</label><input type="number" id="nrFat" inputmode="decimal" placeholder="12" /></div>
+      </div>
+      <div style="margin-top:8px;">
+        <label class="field-label">Składniki (każdy w nowej linii)</label>
+        <textarea id="nrIngredients" placeholder="np.&#10;150g piersi z kurczaka&#10;60g ryżu&#10;100g sosu pomidorowego"></textarea>
+      </div>
+      <div style="margin-top:8px;">
+        <label class="field-label">Jak zrobić (każdy krok w nowej linii)</label>
+        <textarea id="nrSteps" placeholder="np.&#10;Pokrój kurczaka i usmaż na patelni&#10;Ugotuj ryż i wymieszaj z sosem"></textarea>
+      </div>
+      <button class="btn-primary" id="saveNewRecipeBtn">⭐ Zapisz w moich stałych</button>
     </div>
   </div>
 
@@ -1439,7 +1726,7 @@
   </div>
 
   <script>
-    // ========= 1. GENERATE CRISP APPLE TOUCH ICON (PNG) =========
+    // ========= 1. GENERATE CRISP APPLE TOUCH ICON =========
     (function generateAppleIcon() {
       try {
         const c = document.createElement('canvas');
@@ -1452,37 +1739,220 @@
         ctx.fillRect(0, 0, 180, 180);
         ctx.fillStyle = '#06121c';
         ctx.beginPath();
-        ctx.moveTo(102, 28);
-        ctx.lineTo(48, 102);
-        ctx.lineTo(86, 102);
-        ctx.lineTo(78, 152);
-        ctx.lineTo(132, 78);
-        ctx.lineTo(94, 78);
+        ctx.moveTo(102, 28); ctx.lineTo(48, 102); ctx.lineTo(86, 102);
+        ctx.lineTo(78, 152); ctx.lineTo(132, 78); ctx.lineTo(94, 78);
         ctx.closePath();
         ctx.fill();
         document.getElementById('apple-touch-icon').href = c.toDataURL('image/png');
       } catch (e) {}
     })();
 
-    // ========= 2. DEFAULT DATA & PLANS =========
+    // ========= 2. CONSTANTS, MEAL SLOTS & PLANS =========
     const STORAGE_KEY = 'plan_redukcja_v1';
+
+    const MEAL_SLOTS = [
+      { id: 'sniadanie', label: 'Śniadanie', icon: '🍳' },
+      { id: 'drugie', label: 'II śniadanie', icon: '🥪' },
+      { id: 'obiad', label: 'Obiad', icon: '🍲' },
+      { id: 'przekaska', label: 'Przekąska', icon: '🍫' },
+      { id: 'kolacja', label: 'Kolacja', icon: '🌙' }
+    ];
+
+    function getDefaultSlotByHour() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 10) return 'sniadanie';
+      if (h >= 10 && h < 13) return 'drugie';
+      if (h >= 13 && h < 17) return 'obiad';
+      if (h >= 17 && h < 19) return 'przekaska';
+      return 'kolacja';
+    }
 
     const WORKOUT_PLANS = {
       A: [
-        { id: 'a1', name: 'Wypychanie nóg na suwnicy (Leg Press)', target: '3 × 10–12', note: 'Nogi' },
-        { id: 'a2', name: 'Wyciskanie hantli na ławce skośnej (30°)', target: '3 × 10–12', note: 'Góra klatki' },
-        { id: 'a3', name: 'Ściąganie drążka wyciągu górnego szeroko', target: '3 × 10–12', note: 'Szerokość pleców' },
-        { id: 'a4', name: 'Wznosy hantli na boki stojąc', target: '3 × 12–15', note: 'Barki' },
-        { id: 'a5', name: 'Uginanie ramion z hantlami (biceps)', target: '3 × 10–12', note: 'Ramiona' },
-        { id: 'a6', name: 'Unoszenie nóg/kolan w zwisie lub na poręczach', target: '3 × max', note: 'Dół brzucha / V-ka' }
+        {
+          id: 'a1', name: 'Wypychanie nóg na suwnicy (Leg Press)', target: '3 × 10–12', note: 'Nogi',
+          steps: [
+            'Usiądź głęboko w fotelu — pośladki i dolny odcinek pleców muszą cały czas przylegać do oparcia.',
+            'Ustaw stopy na szerokość barków na środku platformy, palce lekko na zewnątrz.',
+            'Odblokuj zabezpieczenia, opuszczaj platformę powoli (2–3 sekundy), aż kolana zbliżą się do klatki.',
+            'Wypchnij ciężar z całych stóp (szczególnie z pięt), ale NIE blokuj kolan na sztywno u góry.'
+          ],
+          mistakes: [
+            'Odrywanie pośladków / podwijanie lędźwi na samym dole ruchu (zmniejsz wtedy lekko zakres).',
+            'Przeprost kolan na samej górze — trzymaj je zawsze minimalnie ugięte.',
+            'Schodzenie kolan do środka (X) podczas wypychania.'
+          ],
+          tip: 'Duże mięśnie nóg spalają najwięcej kalorii — nie oszczędzaj się tu, ale ruch zawsze pod pełną kontrolą.',
+          ytQuery: 'wypychanie nog na suwnicy leg press technika'
+        },
+        {
+          id: 'a2', name: 'Wyciskanie hantli na ławce skośnej (30°)', target: '3 × 10–12', note: 'Góra klatki',
+          steps: [
+            'Ustaw oparcie ławki na niski skos (ok. 30 stopni, zazwyczaj 2. lub 3. ząbek — nie za pionowo!).',
+            'Połóż się, ściągnij łopatki razem i w dół, stopy postaw stabilnie na podłodze.',
+            'Opuszczaj hantle powoli na boki w kierunku górnej części klatki, prowadząc łokcie pod kątem ok. 45° od tułowia (nie na 90°!).',
+            'Wyciskaj hantle w górę lekkim łukiem, aż niemal się zetkną nad górą klatki.'
+          ],
+          mistakes: [
+            'Zbyt stromy kąt ławki (45–60°) — wtedy zamiast klatki pracują głównie barki.',
+            'Rozszerzanie łokci na boki w linię prostą z barkami (ryzyko bólu stawu barkowego).',
+            'Odbijanie hantli na dole zamiast kontrolowanego opuszczenia.'
+          ],
+          tip: 'Kluczowe ćwiczenie na estetyczną, męską, płaską klatkę — buduje jej górną część pod obojczykami.',
+          ytQuery: 'wyciskanie hantli na lawce skosnej 30 stopni technika'
+        },
+        {
+          id: 'a3', name: 'Ściąganie drążka wyciągu górnego szeroko', target: '3 × 10–12', note: 'Szerokość pleców',
+          steps: [
+            'Złap drążek nieco szerzej niż szerokość barków (nachwytem) i zablokuj uda pod wałkiem.',
+            'Minimalnie odchyl tułów (ok. 15°), wypnij klatkę piersiową do przodu.',
+            'Rozpocznij ruch od ściągnięcia barków w dół, a następnie ciągnij łokcie w dół w stronę bioder, aż drążek dotknie górnej części klatki.',
+            'Przytrzymaj spięcie pleców przez 1 sekundę i powoli wróć ramionami do pełnego wyprostu u góry.'
+          ],
+          mistakes: [
+            'Mocne bujanie tułowiem do tyłu, żeby szarpnąć ciężar.',
+            'Ściąganie drążka za kark (niebezpieczne dla barków — zawsze przed klatkę!).',
+            'Ciągnięcie samymi bicepsami zamiast myślenia o ciągnięciu łokci w dół.'
+          ],
+          tip: 'Buduje najszerszy grzbietu — optycznie poszerza górę i zwęża talię w kształt litery V.',
+          ytQuery: 'sciaganie drazka wyciagu gornego do klatki technika'
+        },
+        {
+          id: 'a4', name: 'Wznosy hantli na boki stojąc', target: '3 × 12–15', note: 'Barki',
+          steps: [
+            'Stań stabilnie z lekkimi hantlami przy udach, łokcie lekko ugięte (jakbyś obejmował dużą beczkę).',
+            'Unieś ramiona na boki (lekko przed linię tułowia, ok. 20–30° do przodu) do wysokości barków.',
+            'Pomyśl o wypychaniu hantli jak najdalej na ściany obok siebie, a nie ciągnięciu ich w górę.',
+            'Opuszczaj powoli — nie puszczaj rąk bezwładnie w dół.'
+          ],
+          mistakes: [
+            'Zbyt duży ciężar wymuszający bujanie biodrami i podrzucanie hantli.',
+            'Podciąganie barków do uszu (wtedy pracuje kaptur zamiast bocznego barku).'
+          ],
+          tip: 'Tu ego zostaw w szatni — lekkie hantle (np. 6–8 kg) z idealną techniką robią niesamowitą szerokość barków.',
+          ytQuery: 'wznosy hantli na boki technika prawidlowe wykonanie'
+        },
+        {
+          id: 'a5', name: 'Uginanie ramion z hantlami (biceps)', target: '3 × 10–12', note: 'Ramiona',
+          steps: [
+            'Stań prosto z hantlami w dłoniach, łokcie doklej blisko boków tułowia.',
+            'Ugnij ramiona w łokciach, obracając w trakcie ruchu dłonie palcami do siebie (supinacja).',
+            'Mocno zepnij biceps na górze, po czym powoli opuść hantle do prawie pełnego wyprostu.'
+          ],
+          mistakes: [
+            'Wypychanie łokci mocno do przodu lub bujanie plecami przy podnoszeniu.',
+            'Zbyt szybkie opuszczanie ciężaru.'
+          ],
+          tip: 'Możesz robić naprzemiennie lub obiema rękami naraz — pilnuj, by łokcie stały jak przyklejone.',
+          ytQuery: 'uginanie ramion z hantlami biceps technika'
+        },
+        {
+          id: 'a6', name: 'Unoszenie nóg/kolan w zwisie lub na poręczach', target: '3 × max', note: 'Dół brzucha / V-ka',
+          steps: [
+            'Oprzyj przedramiona na poręczach (kapitańskie krzesło) i doklej plecy do oparcia — lub zawiśnij na drążku.',
+            'Zacznij od lekkiego podwinięcia miednicy pod siebie (napnij brzuch zanim ruszysz nogami).',
+            'Unieś kolana (wersja łatwiejsza) lub proste nogi (trudniejsza) wysoko w stronę klatki, lekko odrywając dolny brzeg pleców/miednicę.',
+            'Opuszczaj nogi powoli bez bujania ciałem.'
+          ],
+          mistakes: [
+            'Machanie nogami siłą rozpędu jak wahadło.',
+            'Zatrzymywanie ruchu na kącie 90° bez podwinięcia miednicy (wtedy pracują głównie zginacze bioder, nie brzuch).'
+          ],
+          tip: 'Najlepsze ćwiczenie na dół brzucha pod przyszłą „V-kę”. Kluczem jest podwinięcie miednicy u góry!',
+          ytQuery: 'unoszenie nog na poreczach dol brzucha technika'
+        }
       ],
       B: [
-        { id: 'b1', name: 'Rumuński martwy ciąg z hantlami (RDL)', target: '3 × 10–12', note: 'Tył nóg + lędźwie' },
-        { id: 'b2', name: 'Wyciskanie na maszynie siedząc (klatka)', target: '3 × 10–12', note: 'Klatka piersiowa' },
-        { id: 'b3', name: 'Przyciąganie wyciągu dolnego (wiosłowanie)', target: '3 × 10–12', note: 'Plecy / postawa' },
-        { id: 'b4', name: 'Wyciskanie hantli nad głowę siedząc', target: '3 × 10–12', note: 'Barki' },
-        { id: 'b5', name: 'Prostowanie ramion na wyciągu ze sznurem', target: '3 × 12–15', note: 'Triceps' },
-        { id: 'b6', name: 'Allahy na wyciągu lub Deska (Plank)', target: '3 × 12–15 / 60s', note: 'Brzuch' }
+        {
+          id: 'b1', name: 'Rumuński martwy ciąg z hantlami (RDL)', target: '3 × 10–12', note: 'Tył nóg + lędźwie',
+          steps: [
+            'Stań na szerokość bioder, trzymaj hantle tuż przy udach, kolana minimalnie ugięte (i zablokowane w tym kącie).',
+            'Trzymając proste plecy i spięty brzuch, wypychaj biodra mocno do TYŁU (jakbyś chciał zamknąć pośladkami drzwi za sobą).',
+            'Prowadź hantle blisko nóg aż do połowy piszczeli — poczujesz mocne rozciąganie z tyłu ud.',
+            'Wróć do wyprostu, ściskając pośladki i wypychając biodra w przód.'
+          ],
+          mistakes: [
+            'Zaokrąglanie pleców w „koci grzbiet” — zawsze trzymaj klatkę dumnie wypiętą.',
+            'Robienie przysiadu (za mocne uginanie kolan) zamiast wypychania bioder w tył.',
+            'Odsuwanie hantli daleko od nóg.'
+          ],
+          tip: 'Genialne ćwiczenie na zdrowy kręgosłup i pośladki po 12 godzinach siedzenia w pracy!',
+          ytQuery: 'rumunski martwy ciag z hantlami rdl technika'
+        },
+        {
+          id: 'b2', name: 'Wyciskanie na maszynie siedząc (klatka)', target: '3 × 10–12', note: 'Klatka piersiowa',
+          steps: [
+            'Wyreguluj wysokość siedziska tak, aby uchwyty były na linii środka klatki piersiowej (nie na wysokości szyi!).',
+            'Usiądź, ściągnij łopatki do siebie, oprzyj mocno plecy i głowę.',
+            'Wypchnij uchwyty do przodu bez odrywania barków od oparcia.',
+            'Wracaj powoli, aż poczujesz wyraźne rozciągnięcie klatki, i powtórz.'
+          ],
+          mistakes: [
+            'Wypychanie barków do przodu w końcówce ruchu (garbienie się).',
+            'Zbyt nisko ustawione siedzisko (uchwyty przy brodzie przeciążają barki).'
+          ],
+          tip: 'Maszyna daje pełne bezpieczeństwo — możesz tu spokojnie zbliżyć się do zmęczenia mięśniowego w ostatnich powtórzeniach.',
+          ytQuery: 'wyciskanie na maszynie siedzac klatka chest press technika'
+        },
+        {
+          id: 'b3', name: 'Przyciąganie wyciągu dolnego (wiosłowanie)', target: '3 × 10–12', note: 'Plecy / postawa',
+          steps: [
+            'Usiądź na ławce wyciągu dolnego z wąskim uchwytem V, stopy na podnóżkach, kolana lekko ugięte.',
+            'Wyprostuj plecy (nie garb się!) i lekko wypnij klatkę.',
+            'Przyciągnij uchwyt do dolnej części brzucha (okolic pępka), prowadząc łokcie blisko ciała i mocno ściskając łopatki razem.',
+            'Powoli wypuść ręce w przód, pozwalając łopatkom delikatnie się rozciągnąć.'
+          ],
+          mistakes: [
+            'Mocne pochylanie się i odchylanie całym tułowiem jak na wioślarzu.',
+            'Ciągnięcie uchwytu wysoko do klatki z podniesionymi barkami.'
+          ],
+          tip: 'Otwiera klatkę i prostuje zgarbione plecy od biurka — poczujesz ulgę w kręgosłupie już po 2 tygodniach.',
+          ytQuery: 'wioslowanie na wyciagu dolnym siedzac technika'
+        },
+        {
+          id: 'b4', name: 'Wyciskanie hantli nad głowę siedząc', target: '3 × 10–12', note: 'Barki',
+          steps: [
+            'Ustaw ławkę niemal pionowo (jeden ząbek poniżej pełnego pionu, ok. 80°).',
+            'Weź hantle na wysokość uszu, łokcie skieruj lekko do przodu (ok. 30°), nie idealnie w boki.',
+            'Wypchnij hantle pewnie nad głowę, utrzymując spięty brzuch (nie wyginaj mocno lędźwi w łuk).',
+            'Opuść powoli z powrotem do wysokości uszu/brody.'
+          ],
+          mistakes: [
+            'Mocne odrywanie dolnych pleców od oparcia przy wypychaniu.',
+            'Stukanie hantlami o siebie u góry i niepełne opuszczanie.'
+          ],
+          tip: 'Wzmacnia przedni i boczny akton barków, nadając górze sylwetki solidny, męski wygląd.',
+          ytQuery: 'wyciskanie hantli nad glowe siedzac technika'
+        },
+        {
+          id: 'b5', name: 'Prostowanie ramion na wyciągu ze sznurem', target: '3 × 12–15', note: 'Triceps',
+          steps: [
+            'Zaczep sznur na górnym wyciągu, stań przodem, lekko pochyl tułów i doklej łokcie do boków ciała.',
+            'Wyprostuj przedramiona w dół, na samym końcu lekko rozchylając końcówki sznura na boki.',
+            'Przytrzymaj mocne spięcie tyłu ramienia przez 1 sekundę i kontrolowanie wróć przedramionami do kąta ok. 90°.'
+          ],
+          mistakes: [
+            'Ruszanie łokciami w przód i w tył (pracują wtedy barki zamiast tricepsa).',
+            'Wieszanie się całym ciężarem ciała na sznurze.'
+          ],
+          tip: 'Triceps stanowi aż 2/3 objętości ramienia — to on sprawia, że rękaw koszulki dobrze leży.',
+          ytQuery: 'prostowanie ramion na wyciagu gornym ze sznurem triceps technika'
+        },
+        {
+          id: 'b6', name: 'Allahy na wyciągu lub Deska (Plank)', target: '3 × 12–15 / 60s', note: 'Brzuch',
+          steps: [
+            'Allahy: uklęknij przed górnym wyciągiem ze sznurem, przytrzymaj sznur przy czole/skroniach.',
+            'Zwiń tułów w „kulę” (zbliżaj żebra do bioder, zaokrąglając plecy), robiąc mocny wydech na dole.',
+            'Nie siadaj pośladkami na piętach — biodra mają stać nieruchomo w miejscu!',
+            'Alternatywa (Deska): oprzyj się na przedramionach i palcach stóp, podwiń miednicę, mocno zepnij brzuch i pośladki przez 45–60 sek.'
+          ],
+          mistakes: [
+            'W Allahach: kłanianie się z prostymi plecami z bioder zamiast zwijania kręgosłupa.',
+            'W Desce: zapadanie się bioder w dół i ból w lędźwiach.'
+          ],
+          tip: 'Allahy pozwalają dokładać ciężar na mięśnie brzucha tak jak na każde inne mięśnie — dzięki temu brzuch robi się bardziej wyrazisty.',
+          ytQuery: 'allahy na wyciagu gornym brzuch technika'
+        }
       ]
     };
 
@@ -1508,7 +1978,234 @@
       { id: 'bt6', label: 'Próby wątrobowe (ALT, AST)', done: false }
     ];
 
-    // Offline Polish food dictionary for instant estimation without API key (values per typical unit or 100g)
+    // ========= 3. RICH BUILT-IN RECIPE LIBRARY (36 RECIPES — 9 PER CATEGORY) =========
+    const BUILTIN_RECIPES = [
+      // --- ŚNIADANIA (9) ---
+      {
+        id: 'r_sn1', cat: 'sniadanie', title: 'Jajecznica białkowa z szynką i bułką', time: '8 min', servings: 1,
+        kcal: 470, pro: 38, carb: 38, fat: 17,
+        ingredients: ['3 jajka (rozmiar M)', '60 g chudej szynki z indyka', '1 łyżeczka masła (5 g)', '1 bułka grahamka (70 g)', 'Pomidor lub szczypiorek'],
+        steps: ['Podsmaż pokrojoną szynkę na maśle przez 1–2 minuty.', 'Wbij jajka, dopraw solą i pieprzem, mieszaj na małym ogniu do ulubionej konsystencji.', 'Podaj z grahamką i świeżym pomidorem.']
+      },
+      {
+        id: 'r_sn2', cat: 'sniadanie', title: 'Owsianka białkowa z bananem i skyrem', time: '5 min', servings: 1,
+        kcal: 465, pro: 36, carb: 64, fat: 6,
+        ingredients: ['50 g płatków owsianych', '150 g skyru naturalnego', '20 g odżywki białkowej (wanilia/czekolada)', '1 średni banan (100 g)', 'Szczypta cynamonu'],
+        steps: ['Zalej płatki wrzątkiem lub gorącym mlekiem i odstaw na 3 minuty.', 'Wymieszaj ciepłe płatki z odżywką białkową i skyrem.', 'Na górę pokrój banana i posyp cynamonem.']
+      },
+      {
+        id: 'r_sn3', cat: 'sniadanie', title: 'Szybki omlet biszkoptowy na słodko', time: '10 min', servings: 1,
+        kcal: 490, pro: 40, carb: 48, fat: 14,
+        ingredients: ['2 jajka', '30 g mąki pszennej lub owsianej', '20 g odżywki białkowej', '100 g skyru naturalnego (na wierzch)', 'Garść borówek lub malin (80 g)', '1 łyżeczka oleju/masła do smażenia'],
+        steps: ['Wymieszaj jajka z mąką, odżywką i odrobiną wody/mleka na gładką masę.', 'Smaż pod przykryciem na małym ogniu ok. 3 minuty z jednej strony, potem przewróć na 1 minutę.', 'Posmaruj skyrem i posyp owocami.']
+      },
+      {
+        id: 'r_sn4', cat: 'sniadanie', title: 'Szakszuka w 10 minut z 3 jajkami', time: '10 min', servings: 1,
+        kcal: 485, pro: 31, carb: 46, fat: 18,
+        ingredients: ['3 jajka', '200 g pomidorów krojonych z puszki lub passaty', '1/2 cebuli i ząbek czosnku', '30 g sera feta light lub mozzarelli light', '1 bułka kajzerka lub 2 kromki chleba', '1 łyżeczka oliwy, kmin rzymski, papryka'],
+        steps: ['Podsmaż cebulę z czosnkiem na oliwie, wlej pomidory i przypraw.', 'Gdy sos zgęstnieje (3 min), zrób 3 dołki i wbij jajka, posyp serem.', 'Przykryj pokrywką na 4 minuty aż białka się zetną. Jedz z pieczywem.']
+      },
+      {
+        id: 'r_sn5', cat: 'sniadanie', title: 'Kanapki z twarożkiem ze szczypiorkiem i indykiem', time: '5 min', servings: 1,
+        kcal: 455, pro: 41, carb: 49, fat: 9,
+        ingredients: ['125 g twarogu chudego lub półtłustego', '50 g skyru lub jogurtu naturalnego', '2 duże kromki chleba żytniego (90 g)', '4 plastry wędliny z indyka (60 g)', 'Rzodkiewka, szczypiorek, sól, pieprz'],
+        steps: ['Rozgnieć twaróg widelcem ze skyrem, posiekanym szczypiorkiem, solą i pieprzem.', 'Posmaruj grubo chleb, połóż wędlinę i plastry rzodkiewki.']
+      },
+      {
+        id: 'r_sn6', cat: 'sniadanie', title: 'Proteinowe tosty francuskie z patelni', time: '8 min', servings: 1,
+        kcal: 460, pro: 37, carb: 52, fat: 10,
+        ingredients: ['3 kromki chleba tostowego pełnoziarnistego', '2 jajka', '60 ml mleka', '15 g odżywki białkowej waniliowej + cynamon', '100 g skyru + trochę erytrytolu/miodu na górę'],
+        steps: ['Roztrzep jajka z mlekiem, odżywką i cynamonem w głębokim talerzu.', 'Namocz kromki z obu stron i smaż na lekko natłuszczonej patelni po 2 min na stronę.', 'Podaj ze skyrem i ewentualnie łyżeczką miodu lub owocami.']
+      },
+      {
+        id: 'r_sn7', cat: 'sniadanie', title: 'Wrap śniadaniowy z jajkiem i mozzarellą', time: '7 min', servings: 1,
+        kcal: 510, pro: 36, carb: 41, fat: 21,
+        ingredients: ['1 duży placek tortilla (60 g)', '2 jajka', '50 g mozzarelli light (startej)', '40 g szynki drobiowej', 'Garść szpinaku lub rukoli + łyżka ketchupu'],
+        steps: ['Wylej roztrzepane jajka na rozgrzaną patelnię, posyp szynką i serem.', 'Gdy spód się zetnie, połóż na górę placek tortilli, dociśnij i po 30 sek. obróć całość.', 'Dodaj zieleninę i ketchup, złóż na pół i lekko przyrumień.']
+      },
+      {
+        id: 'r_sn8', cat: 'sniadanie', title: 'Koktajl śniadaniowy banan-kefir-białko (w 2 min)', time: '2 min', servings: 1,
+        kcal: 440, pro: 38, carb: 56, fat: 6,
+        ingredients: ['300 ml kefiru 1.5%', '30 g odżywki białkowej (wanilia/truskawka)', '1 banan', '30 g płatków owsianych błyskawicznych', 'Garść mrożonych owoców leśnych'],
+        steps: ['Wrzuć wszystko do blendera i zmiksuj przez 30 sekund na gładki szejk.', 'Idealne, gdy rano nie masz czasu ani ochoty na gryzienie.']
+      },
+      {
+        id: 'r_sn9', cat: 'sniadanie', title: 'Serek wiejski na ciepło z jabłkiem i cynamonem', time: '6 min', servings: 1,
+        kcal: 425, pro: 31, carb: 53, fat: 9,
+        ingredients: ['200 g serka wiejskiego wysokobiałkowego', '1 duże jabłko (pokrojone w kostkę)', '40 g płatków owsianych', 'Cynamon, słodzik/łyżeczka miodu'],
+        steps: ['Podduś pokrojone jabłko na patelni z odrobiną wody i cynamonem (4 min).', 'Zalej płatki wrzątkiem na 2 minuty, wymieszaj z serkiem wiejskim i ciepłym jabłkiem.']
+      },
+
+      // --- II ŚNIADANIE (9) ---
+      {
+        id: 'r_ds1', cat: 'drugie', title: 'Tortilla na zimno do pracy z kurczakiem', time: '4 min', servings: 1,
+        kcal: 420, pro: 35, carb: 42, fat: 12,
+        ingredients: ['1 placek tortilla (60 g)', '100 g gotowej piersi z kurczaka w plastrach / pieczonej', '1 plaster sera żółtego light (20 g)', '2 łyżki jogurtu greckiego + czosnek/ketchup', 'Sałata, ogórek, papryka'],
+        steps: ['Posmaruj placek sosem z jogurtu i czosnku (lub ketchupem).', 'Ułóż warzywa, ser i mięso, zwiń ciasno w rulon i przekrój na pół.', 'Świetnie trzyma formę w folii aluminiowej przez 12h w pracy.']
+      },
+      {
+        id: 'r_ds2', cat: 'drugie', title: 'Serek wiejski wysokobiałkowy + grahamka', time: '2 min', servings: 1,
+        kcal: 385, pro: 37, carb: 41, fat: 7,
+        ingredients: ['200 g serka wiejskiego High Protein (Lidl/Biedronka)', '1 bułka grahamka (70 g)', 'Pomidorki koktajlowe lub ogórek', 'Sól, świeży pieprz'],
+        steps: ['Zero gotowania — dopraw serek pieprzem, zagryzaj bułką i warzywami przy biurku.']
+      },
+      {
+        id: 'r_ds3', cat: 'drugie', title: 'Deser tiramisu fit ze skyru (do słoika)', time: '5 min', servings: 1,
+        kcal: 330, pro: 30, carb: 46, fat: 2,
+        ingredients: ['200 g skyru waniliowego lub naturalnego ze słodzikiem', '4 podłużne biszkopty (35 g)', '50 ml mocnej wystudzonej kawy', '1 łyżeczka kakao na górę'],
+        steps: ['Zamocz na sekundę biszkopty w kawie i ułóż w pudełku/słoiku na zmianę ze skyrem.', 'Posyp kakao przez sitko. Zrobione wieczorem smakuje jak prawdziwe ciasto w pracy!']
+      },
+      {
+        id: 'r_ds4', cat: 'drugie', title: 'Pudding proteinowy + banan + płatki', time: '2 min', servings: 1,
+        kcal: 345, pro: 23, carb: 53, fat: 4,
+        ingredients: ['1 pudding proteinowy (200 g — czekolada/wanilia/karmel)', '1 średni banan', '20 g chrupiących płatków kukurydzianych lub granoli'],
+        steps: ['Pokrój banana do puddingu i posyp płatkami tuż przed jedzeniem. Idealnie gasi chęć na słodycze!']
+      },
+      {
+        id: 'r_ds5', cat: 'drugie', title: 'Bułka z pastą jajeczną na skyrze', time: '6 min', servings: 1,
+        kcal: 410, pro: 29, carb: 44, fat: 12,
+        ingredients: ['2 jajka ugotowane na twardo', '60 g skyru naturalnego', '1 łyżeczka musztardy, szczypiorek, sól, pieprz', '1 bułka pełnoziarnista (80 g)'],
+        steps: ['Rozgnieć ugotowane jajka widelcem, wymieszaj ze skyrem, musztardą i przyprawami.', 'Przełóż do przekrojonej bułki — ma 3x mniej tłuszczu niż pasta z majonezem.']
+      },
+      {
+        id: 'r_ds6', cat: 'drugie', title: 'Sałatka pudełkowa z tuńczykiem i makaronem', time: '8 min', servings: 1,
+        kcal: 430, pro: 37, carb: 47, fat: 9,
+        ingredients: ['1 puszka tuńczyka w sosie własnym (120 g po odsączeniu)', '50 g makaronu (waga przed ugotowaniem)', '3 łyżki kukurydzy konserwowej', '2 łyżki jogurtu naturalnego + 1 łyżeczka majonezu light', 'Ogórek kiszony lub świeży, pieprz'],
+        steps: ['Ugotuj makaron i ostudź, wymieszaj w pudełku z tuńczykiem, kukurydzą, ogórkiem i sosem.', 'Bardzo sycąca przekąska do zjedzenia na zimno w 5 minut.']
+      },
+      {
+        id: 'r_ds7', cat: 'drugie', title: 'Skyr pitny + jabłko + garść orzechów', time: '1 min', servings: 1,
+        kcal: 395, pro: 28, carb: 46, fat: 11,
+        ingredients: ['1 skyr pitny owocowy (330 g)', '1 średnie jabłko', '20 g orzechów włoskich lub migdałów (mała garść)'],
+        steps: ['Zestaw 0 minut przygotowania — kupujesz po drodze do pracy i masz prawie 30 g białka.']
+      },
+      {
+        id: 'r_ds8', cat: 'drugie', title: 'Kanapka klubowa z indykiem i jajkiem', time: '5 min', servings: 1,
+        kcal: 415, pro: 34, carb: 42, fat: 11,
+        ingredients: ['2 kromki chleba tostowego lub żytniego (80 g)', '80 g pieczonej piersi z indyka w plastrach', '1 jajko na twardo w plastrach', '1 łyżka sosu czosnkowego na jogurcie', 'Sałata i pomidor'],
+        steps: ['Złóż piętrową kanapkę, zawiń ciasno w papier śniadaniowy i przekrój po przekątnej.']
+      },
+      {
+        id: 'r_ds9', cat: 'drugie', title: 'Szejk kawowy mrożony (Iced Protein Coffee)', time: '2 min', servings: 1,
+        kcal: 225, pro: 30, carb: 18, fat: 3,
+        ingredients: ['1 podwójne espresso (wystudzone)', '200 ml mleka 1.5%', '30 g odżywki białkowej (wanilia, karmel lub czekolada)', 'Kostki lodu'],
+        steps: ['Wstrząśnij zimne mleko z odżywką białkową w shakerze, dodaj kawę i lód.', 'Smakuje jak deserowa kawa z kawiarni, a zamiast 450 kcal cukru daje 30 g białka!']
+      },
+
+      // --- OBIADY DO GARA NA 3 DNI (9) ---
+      {
+        id: 'r_ob1', cat: 'obiad', title: 'Chili con carne z ryżem (na 3 dni)', time: '25 min', servings: 3,
+        kcal: 585, pro: 43, carb: 64, fat: 16,
+        ingredients: ['600 g mięsa mielonego chudego (wołowina <10% lub indyk)', '1 puszka czerwonej fasoli + 1/2 puszki kukurydzy', '1 puszka krojonych pomidorów (400 g) + 200 ml wody', '1 cebula, 2 ząbki czosnku, 1 łyżka oliwy', 'Przyprawy: kmin rzymski, papryka słodka/ostra, oregano, sól', '200 g suchego ryżu (po ~65 g na pudełko)'],
+        steps: ['Podsmaż cebulę z czosnkiem na oliwie w dużym garnku, dorzuć mięso i dokładnie rozdrobnij.', 'Wsyp przyprawy, wlej pomidory, dorzuć odsączoną fasolę i kukurydzę. Duś 15 minut.', 'Podziel sos po równo na 3 pudełka z ugotowanym ryżem. Makro podane za 1 porcję!']
+      },
+      {
+        id: 'r_ob2', cat: 'obiad', title: 'Kurczak w sosie curry z ryżem (na 3 dni)', time: '25 min', servings: 3,
+        kcal: 560, pro: 47, carb: 62, fat: 12,
+        ingredients: ['600 g piersi z kurczaka (w kostkę)', '250 ml mleczka kokosowego light', '150 g passaty pomidorowej', '1 papryka czerwona + 1 cebula + garść szpinaku', '2 łyżki przyprawy curry, kurkuma, imbir, czosnek, 1 łyżka oleju', '200 g ryżu basmati/jaśminowego'],
+        steps: ['Podsmaż kurczaka przyprawionego curry na łyżce oleju, dodaj cebulę i paprykę.', 'Wlej passatę i mleczko kokosowe light, gotuj 10 minut aż zgęstnieje, na koniec wrzuć szpinak.', 'Podziel na 3 porcje z ryżem. Odgrzewane smakuje jeszcze lepiej!']
+      },
+      {
+        id: 'r_ob3', cat: 'obiad', title: 'Makaron bolognese z indyka (na 3 dni)', time: '25 min', servings: 3,
+        kcal: 590, pro: 46, carb: 68, fat: 13,
+        ingredients: ['600 g mięsa mielonego z fileta indyka', '500 g passaty pomidorowej', '1 cebula, 1 marchewka (starta), 2 ząbki czosnku', '1 łyżka oliwy, bazylia, oregano, sól, pieprz', '240 g makaronu pełnoziarnistego/klasycznego (80 g/porcja)', '30 g tartego parmezanu (po 10 g na porcję)'],
+        steps: ['Podsmaż cebulę, czosnek i startą marchewkę na oliwie, dodaj mięso z indyka.', 'Wlej passatę, dopraw ziołami i duś pod przykryciem 15 minut.', 'Wymieszaj z ugotowanym al dente makaronem, podziel na 3 pudełka i posyp parmezanem.']
+      },
+      {
+        id: 'r_ob4', cat: 'obiad', title: 'Kurczak teriyaki z ryżem i brokułami (na 3 dni)', time: '20 min', servings: 3,
+        kcal: 550, pro: 48, carb: 66, fat: 9,
+        ingredients: ['600 g piersi z kurczaka', '1 duży brokuł (podzielony na różyczki)', 'Sos: 5 łyżek sosu sojowego, 2 łyżki miodu, 1 łyżka octu ryżowego/cytryny, 1 łyżeczka skrobi + 80 ml wody, czosnek, imbir', '200 g ryżu + sezam do posypania'],
+        steps: ['Usmaż pokrojonego kurczaka na dużej patelni, dodaj różyczki brokuła i lekko podlej wodą (duś 4 min).', 'Wymieszaj składniki sosu w szklance i wlej na patelnię — po 2 minutach powstanie gęsta glazura.', 'Przełóż z ryżem do 3 pudełek. Szybkie, słodko-słone i ma aż 48 g białka w porcji!']
+      },
+      {
+        id: 'r_ob5', cat: 'obiad', title: 'Szarpany kurczak BBQ do ryżu/tortilli (na 3 dni)', time: '30 min', servings: 3,
+        kcal: 540, pro: 49, carb: 58, fat: 11,
+        ingredients: ['650 g piersi z kurczaka', '100 g sosu BBQ (najlepiej o obniżonej zawartości cukru)', '150 ml bulionu lub wody + papryka wędzona, czosnek', '3 duże placki tortilli lub 200 g ryżu', 'Kukurydza + ogórek konserwowy / surówka'],
+        steps: ['Włóż kurczaka do garnka z przyprawami, bulionem i połową sosu BBQ, duś pod przykryciem 20 min.', 'Poszarp ugotowane mięso dwoma widelcami bezpośrednio w garnku i wymieszaj z resztą sosu BBQ.', 'Podziel na 3 porcje — możesz jeść jednego dnia z ryżem, a drugiego zawinąć w tortillę.']
+      },
+      {
+        id: 'r_ob6', cat: 'obiad', title: 'Kremowy makaron z kurczakiem i pomidorami (na 3 dni)', time: '20 min', servings: 3,
+        kcal: 580, pro: 49, carb: 63, fat: 13,
+        ingredients: ['600 g piersi z kurczaka', '400 g passaty pomidorowej', '120 g serka śmietankowego light (np. Philadelphia/Twój Smak light)', '220 g makaronu penne/świderki', 'Garść szpinaku, czosnek, suszone pomidory (3 sztuki), bazylia'],
+        steps: ['Podsmaż kurczaka z czosnkiem i przyprawami, wlej passatę i gotuj 5 minut.', 'Zmniejsz ogień, wmieszaj serek śmietankowy light aż sos stanie się aksamitny, dorzuć szpinak.', 'Połącz z ugotowanym makaronem i rozłóż do 3 pudełek.']
+      },
+      {
+        id: 'r_ob7', cat: 'obiad', title: 'Leczo drobiowe z cukinią i papryką (na 3 dni)', time: '25 min', servings: 3,
+        kcal: 520, pro: 44, carb: 52, fat: 14,
+        ingredients: ['500 g piersi z kurczaka lub indyka', '150 g chudej kiełbasy drobiowej/z szynki', '2 duże papryki + 1 cukinia + 1 cebula', '500 g passaty pomidorowej, papryka wędzona, majeranek', '3 bułki lub 180 g ryżu/kaszy do podania'],
+        steps: ['Podsmaż pokrojone mięso i kiełbasę z cebulą w dużym garnku.', 'Wrzuć pokrojoną paprykę i cukinię, zalej passatą i duś 15 minut.', 'Ogromna objętość jedzenia za nieduże kalorie — syci na pół dnia!']
+      },
+      {
+        id: 'r_ob8', cat: 'obiad', title: 'Gulasz z indyka z pieczarkami i kaszą (na 3 dni)', time: '30 min', servings: 3,
+        kcal: 555, pro: 47, carb: 60, fat: 13,
+        ingredients: ['600 g gulaszu z indyka (lub udźca bez skóry)', '300 g pieczarek + 1 cebula', '300 ml bulionu + 100 g jogurtu greckiego/śmietany 12%', '1 łyżka mąki do zagęszczenia, liść laurowy, ziele angielskie, tymianek', '200 g kaszy gryczanej lub pęczaku'],
+        steps: ['Obsmaż mięso z cebulą i pieczarkami, zalej bulionem i duś 20 minut do miękkości.', 'Rozmieszaj jogurt/śmietanę z łyżką mąki i odrobiną gorącego sosu, wlej do garnka i zagotuj.', 'Podziel na 3 porcje z kaszą i ogórkiem kiszonym.']
+      },
+      {
+        id: 'r_ob9', cat: 'obiad', title: 'Smażony ryż po azjatycku z kurczakiem i jajkiem (na 3 dni)', time: '20 min', servings: 3,
+        kcal: 575, pro: 47, carb: 64, fat: 14,
+        ingredients: ['550 g piersi z kurczaka', '3 jajka', '200 g ryżu (ugotowanego wcześniej i ostudzonego)', '300 g mrożonej mieszanki warzyw (groszek, marchewka, kukurydza/brokuł)', '4 łyżki sosu sojowego, 1 łyżka oleju, czosnek, szczypiorek'],
+        steps: ['Usmaż kurczaka i warzywa na dużej patelni/woku, odsuń na bok i zetnij na wolnym miejscu 3 jajka jak jajecznicę.', 'Dorzuć ugotowany ryż i polej sosem sojowym, smaż wszystko razem przez 3–4 minuty na dużym ogniu.', 'Podziel na 3 pudełka — świetnie smakuje nawet na szybko z mikrofali!']
+      },
+
+      // --- KOLACJE (9) ---
+      {
+        id: 'r_ko1', cat: 'kolacja', title: 'Pizza z tortilli na patelni (w 8 min)', time: '8 min', servings: 1,
+        kcal: 475, pro: 39, carb: 39, fat: 17,
+        ingredients: ['1 duży placek tortilla (60 g)', '3 łyżki passaty pomidorowej + oregano', '80 g mozzarelli light', '80 g szynki drobiowej lub polędwicy', 'Pieczarki, papryka lub rukola na wierzch'],
+        steps: ['Połóż tortillę na suchej patelni na małym ogniu, posmaruj passatą z oregano.', 'Ułóż ser, szynkę i pokrojone pieczarki, przykryj pokrywką na 5–6 minut aż ser się roztopi, a spód zrobi chrupiący.', 'Genialny zamiennik pizzy, który spokojnie mieści się w 2200 kcal!']
+      },
+      {
+        id: 'r_ko2', cat: 'kolacja', title: 'Sałatka Cezar fit z kurczakiem i grzankami', time: '12 min', servings: 1,
+        kcal: 460, pro: 45, carb: 34, fat: 15,
+        ingredients: ['150 g piersi z kurczaka', 'Sałata rzymska/lodowa + pomidorki koktajlowe', '1 kromka pieczywa (pokrojona w grzanki)', '15 g parmezanu', 'Sos: 3 łyżki jogurtu naturalnego, 1 łyżeczka musztardy, ząbek czosnku, sok z cytryny'],
+        steps: ['Usmaż przyprawionego kurczaka na łyżeczce oliwy i pokrój w paski; na tej samej patelni podpiecz grzanki.', 'Wrzuć sałatę, pomidorki, kurczaka i grzanki do miski, polej sosem i posyp parmezanem.']
+      },
+      {
+        id: 'r_ko3', cat: 'kolacja', title: 'Twaróg z tuńczykiem, ogórkiem i grzankami', time: '5 min', servings: 1,
+        kcal: 420, pro: 52, carb: 38, fat: 5,
+        ingredients: ['150 g twarogu chudego', '1 puszka tuńczyka w sosie własnym (120 g)', '50 g jogurtu naturalnego', 'Ogórek kiszony, szczypiorek, pieprz, curry/papryka', '2 kromki chleba żytniego (podpieczone w tosterze)'],
+        steps: ['Wymieszaj twaróg z odsączonym tuńczykiem, jogurtem i posiekanym ogórkiem.', 'Bomba białkowa (aż 52 g!) — idealna na kolację, gdy w ciągu dnia zabrakło białka.']
+      },
+      {
+        id: 'r_ko4', cat: 'kolacja', title: 'Stek wołowy z ziemniakami z piekarnika i sałatką', time: '20 min', servings: 1,
+        kcal: 560, pro: 44, carb: 46, fat: 21,
+        ingredients: ['180 g chudego steku wołowego (polędwica / ligawa / chudy antrykot)', '220 g ziemniaków (w łódeczki)', '1 łyżeczka masła klarowanego + rozmaryn i czosnek', 'Mix sałat z pomidorem i octem balsamicznym'],
+        steps: ['Upiecz ziemniaki z przyprawami w piekarniku/airfryerze (200°C, 20 min).', 'Usmaż stek na mocno rozgrzanej patelni po 2–3 minuty na stronę, pod koniec dodaj masło i rozmaryn.', 'Odstaw mięso na 3 minuty przed krojeniem. Podaj z ziemniakami i lekką sałatką.']
+      },
+      {
+        id: 'r_ko5', cat: 'kolacja', title: 'Serek wiejski z wędzonym łososiem i pieczywem', time: '4 min', servings: 1,
+        kcal: 430, pro: 39, carb: 31, fat: 16,
+        ingredients: ['200 g serka wiejskiego wysokobiałkowego', '70 g wędzonego łososia w plastrach', '3 kromki pieczywa chrupkiego lub 1 mała bułka', 'Koper, sok z cytryny, ogórek zielony'],
+        steps: ['Porwij łososia do serka wiejskiego, skrop cytryną, dodaj koperek i czarny pieprz.', 'Podaj z pieczywem i świeżym ogórkiem — zdrowe kwasy omega-3 na wieczór.']
+      },
+      {
+        id: 'r_ko6', cat: 'kolacja', title: 'Jajka sadzone na szpinaku z fetą light', time: '8 min', servings: 1,
+        kcal: 455, pro: 33, carb: 36, fat: 19,
+        ingredients: ['3 jajka', '2 garści świeżego szpinaku + ząbek czosnku', '50 g sera typu feta light (np. Favita 12%)', '2 kromki chleba żytniego (80 g)', '1 łyżeczka oliwy'],
+        steps: ['Podduś szpinak z czosnkiem na oliwie (2 min), wbij na niego 3 jajka i pokrusz fetę.', 'Przykryj pokrywką na 3–4 minuty aż białka się zetną. Jedz z chlebem.']
+      },
+      {
+        id: 'r_ko7', cat: 'kolacja', title: 'Szybki stir-fry z krewetkami lub kurczakiem', time: '10 min', servings: 1,
+        kcal: 410, pro: 40, carb: 42, fat: 8,
+        ingredients: ['160 g krewetek (lub piersi z kurczaka)', '250 g mieszanki warzyw na patelnię (azjatyckiej lub klasycznej)', '150 g ugotowanego ryżu lub makaronu ryżowego (50 g suchego)', '2 łyżki sosu sojowego, 1 łyżeczka oliwy, czosnek, chili'],
+        steps: ['Wrzuć mrożone warzywa na rozgrzaną patelnię na 5 minut, dorzuć krewetki/kurczaka i przyprawy.', 'Po 3 minutach dodaj ryż i sos sojowy, wymieszaj. Błyskawiczna ciepła kolacja.']
+      },
+      {
+        id: 'r_ko8', cat: 'kolacja', title: 'Zapiekane tosty z kurczakiem i mozzarellą', time: '10 min', servings: 1,
+        kcal: 480, pro: 42, carb: 44, fat: 14,
+        ingredients: ['3 kromki chleba pełnoziarnistego', '100 g wędzonej lub pieczonej piersi z kurczaka', '60 g mozzarelli light', '2 łyżki ketchupu lub sosu pomidorowego + oregano', 'Ogórek kiszony'],
+        steps: ['Posmaruj kromki sosem, ułóż mięso i mozzarellę.', 'Zapiekaj w opiekaczu, piekarniku lub airfryerze przez 6–8 minut aż ser się roztopi.']
+      },
+      {
+        id: 'r_ko9', cat: 'kolacja', title: 'Łosoś z patelni z ziemniakami i brokułem', time: '15 min', servings: 1,
+        kcal: 515, pro: 34, carb: 44, fat: 22,
+        ingredients: ['130 g fileta z łososia', '200 g ziemniaków', '150 g brokułu', 'Cytryna, koper, czosnek, sól, pieprz'],
+        steps: ['Ugotuj ziemniaki i brokuł w osolonej wodzie (brokuł wrzuć na ostatnie 5 minut).', 'Usmaż łososia na suchej lub lekko przetartej oliwą patelni po 3 minuty z każdej strony, skrop cytryną.']
+      }
+    ];
+
+    // Offline Polish food dictionary
     const OFFLINE_FOOD_DB = [
       { keys: ['kajzerk', 'bułk', 'bulk'], name: 'Bułka pszenna', unit: 'szt', kcal: 150, pro: 5, carb: 30, fat: 1 },
       { keys: ['grahamk'], name: 'Bułka grahamka', unit: 'szt', kcal: 165, pro: 6, carb: 32, fat: 1.5 },
@@ -1530,69 +2227,53 @@
       { keys: ['kaw'], name: 'Czarna kawa', unit: 'szt', kcal: 5, pro: 0, carb: 0, fat: 0 },
       { keys: ['mleko', 'mleka'], name: 'Mleko (100ml)', unit: '100g', kcal: 50, pro: 3.3, carb: 4.8, fat: 2 },
       { keys: ['kurczak', 'pierś', 'piers', 'indyk'], name: 'Pierś z kurczaka/indyka (100g)', unit: '100g', kcal: 115, pro: 23, carb: 0, fat: 2 },
-      { keys: ['wołowin', 'wolowin', 'stek', 'antykot', 'antrykot'], name: 'Wołowina / stek (100g)', unit: '100g', kcal: 210, pro: 24, carb: 0, fat: 12 },
-      { keys: ['wieprzow', 'schab', 'karkówk', 'kotlet'], name: 'Mięso wieprzowe / kotlet (100g)', unit: '100g', kcal: 220, pro: 20, carb: 4, fat: 14 },
+      { keys: ['wołowin', 'wolowin', 'stek', 'antrykot'], name: 'Wołowina / stek (100g)', unit: '100g', kcal: 210, pro: 24, carb: 0, fat: 12 },
+      { keys: ['wieprzow', 'schab', 'karkówk', 'kotlet'], name: 'Mięso wieprzowe (100g)', unit: '100g', kcal: 220, pro: 20, carb: 4, fat: 14 },
       { keys: ['łosoś', 'losos'], name: 'Łosoś (100g)', unit: '100g', kcal: 205, pro: 20, carb: 0, fat: 13 },
       { keys: ['tuńczyk', 'tunczyk'], name: 'Tuńczyk (puszka)', unit: 'szt', kcal: 130, pro: 29, carb: 0, fat: 1 },
-      { keys: ['ryż', 'ryz'], name: 'Ryż (100g suchy / woreczek)', unit: '100g', kcal: 350, pro: 7, carb: 78, fat: 1 },
+      { keys: ['ryż', 'ryz'], name: 'Ryż (100g suchy)', unit: '100g', kcal: 350, pro: 7, carb: 78, fat: 1 },
       { keys: ['makaron'], name: 'Makaron (100g suchy)', unit: '100g', kcal: 355, pro: 12, carb: 72, fat: 2 },
-      { keys: ['ziemniak', 'frytk'], name: 'Ziemniaki (100g)', unit: '100g', kcal: 80, pro: 2, carb: 18, fat: 0.2 },
+      { keys: ['ziemniak'], name: 'Ziemniaki (100g)', unit: '100g', kcal: 80, pro: 2, carb: 18, fat: 0.2 },
       { keys: ['kasz'], name: 'Kasza (100g sucha)', unit: '100g', kcal: 345, pro: 11, carb: 70, fat: 2 },
       { keys: ['owsiank', 'płatki owsiane', 'platki'], name: 'Płatki owsiane (50g)', unit: 'porcja', kcal: 190, pro: 6.5, carb: 32, fat: 3.5 },
       { keys: ['tortill'], name: 'Placek tortilla', unit: 'szt', kcal: 190, pro: 5, carb: 32, fat: 4.5 },
       { keys: ['chili'], name: 'Chili con carne (porcja)', unit: 'porcja', kcal: 480, pro: 36, carb: 38, fat: 18 },
-      { keys: ['carbonar'], name: 'Carbonara (porcja)', unit: 'porcja', kcal: 680, pro: 28, carb: 68, fat: 32 },
       { keys: ['pierog'], name: 'Pierogi (1 szt)', unit: 'szt', kcal: 65, pro: 2.5, carb: 10, fat: 1.5 },
       { keys: ['kebab'], name: 'Kebab (porcja)', unit: 'szt', kcal: 780, pro: 42, carb: 68, fat: 38 },
       { keys: ['pizz'], name: 'Pizza (kawałek)', unit: 'szt', kcal: 270, pro: 11, carb: 32, fat: 10 },
       { keys: ['burger', 'hamburger', 'cheeseburger'], name: 'Burger', unit: 'szt', kcal: 540, pro: 28, carb: 42, fat: 28 },
       { keys: ['hot dog', 'hotdog'], name: 'Hot-dog (Żabka)', unit: 'szt', kcal: 380, pro: 14, carb: 38, fat: 18 },
-      { keys: ['zup', 'rosół', 'rosol', 'pomidorow'], name: 'Zupa (talerz)', unit: 'porcja', kcal: 190, pro: 8, carb: 20, fat: 8 },
       { keys: ['banan'], name: 'Banan', unit: 'szt', kcal: 105, pro: 1.3, carb: 27, fat: 0.3 },
       { keys: ['jabłk', 'jablk'], name: 'Jabłko', unit: 'szt', kcal: 85, pro: 0.4, carb: 22, fat: 0.3 },
-      { keys: ['pomarańcz', 'mandarynk'], name: 'Cytrus', unit: 'szt', kcal: 55, pro: 1, carb: 13, fat: 0.2 },
-      { keys: ['borówk', 'truskawk', 'malin', 'owoc'], name: 'Owoce (garść 100g)', unit: '100g', kcal: 50, pro: 1, carb: 12, fat: 0.3 },
       { keys: ['pomidor', 'ogórek', 'ogorek', 'papryk', 'sałat', 'salat', 'warzyw', 'brokuł'], name: 'Warzywa (porcja)', unit: 'porcja', kcal: 35, pro: 1.5, carb: 7, fat: 0.3 },
-      { keys: ['awokado'], name: 'Awokado (pół)', unit: 'szt', kcal: 130, pro: 1.5, carb: 7, fat: 12 },
-      { keys: ['masło orzech', 'maslo orzech'], name: 'Masło orzechowe (łyżka)', unit: 'szt', kcal: 95, pro: 4, carb: 3, fat: 8 },
-      { keys: ['masł', 'masl'], name: 'Masło (łyżeczka / smarowanie)', unit: 'szt', kcal: 55, pro: 0, carb: 0, fat: 6 },
-      { keys: ['olej', 'oliw'], name: 'Olej / oliwa (łyżka)', unit: 'szt', kcal: 90, pro: 0, carb: 0, fat: 10 },
-      { keys: ['majonez'], name: 'Majonez (łyżka)', unit: 'szt', kcal: 105, pro: 0.2, carb: 0.5, fat: 11 },
-      { keys: ['ketchup', 'sos'], name: 'Sos / ketchup (porcja)', unit: 'szt', kcal: 40, pro: 0.5, carb: 8, fat: 0.5 },
-      { keys: ['białk', 'bialk', 'wpc', 'odżywk', 'odzywk', 'szejk', 'shake'], name: 'Odżywka białkowa (miarka 30g)', unit: 'szt', kcal: 118, pro: 24, carb: 2, fat: 2 },
+      { keys: ['białk', 'bialk', 'wpc', 'odżywk', 'odzywk', 'szejk', 'shake'], name: 'Odżywka białkowa (30g)', unit: 'szt', kcal: 118, pro: 24, carb: 2, fat: 2 },
       { keys: ['baton protein', 'batonik protein'], name: 'Baton proteinowy', unit: 'szt', kcal: 210, pro: 20, carb: 18, fat: 7 },
-      { keys: ['baton', 'snickers', 'mars', 'twix', 'prince polo', 'knoppers', 'wafelek'], name: 'Batonik', unit: 'szt', kcal: 230, pro: 3, carb: 28, fat: 12 },
-      { keys: ['czekolad'], name: 'Czekolada (pasek / 25g)', unit: 'szt', kcal: 135, pro: 2, carb: 14, fat: 8 },
-      { keys: ['lody', 'lód', 'lod'], name: 'Lody (porcja)', unit: 'szt', kcal: 210, pro: 3, carb: 24, fat: 11 },
-      { keys: ['pączek', 'paczek', 'drożdżówk', 'drozdzowk', 'ciast'], name: 'Wypiek / drożdżówka', unit: 'szt', kcal: 340, pro: 6, carb: 46, fat: 14 },
-      { keys: ['chips'], name: 'Chipsy (garść / 50g)', unit: 'porcja', kcal: 270, pro: 3, carb: 26, fat: 17 },
-      { keys: ['orzech', 'migdał'], name: 'Orzechy (garść 30g)', unit: 'porcja', kcal: 185, pro: 5, carb: 5, fat: 16 },
+      { keys: ['baton', 'snickers', 'mars', 'twix', 'prince polo', 'knoppers'], name: 'Batonik', unit: 'szt', kcal: 230, pro: 3, carb: 28, fat: 12 },
       { keys: ['cola zero', 'pepsi max', 'woda', 'herbat'], name: 'Napój zero / herbata', unit: 'szt', kcal: 0, pro: 0, carb: 0, fat: 0 },
-      { keys: ['cola', 'pepsi', 'sok', 'energetyk', 'red bull', 'monster'], name: 'Napój słodzony (330ml)', unit: 'szt', kcal: 145, pro: 0, carb: 36, fat: 0 },
+      { keys: ['cola', 'pepsi', 'sok', 'energetyk', 'monster'], name: 'Napój słodzony (330ml)', unit: 'szt', kcal: 145, pro: 0, carb: 36, fat: 0 },
       { keys: ['piwo', 'piw'], name: 'Piwo (500ml)', unit: 'szt', kcal: 225, pro: 2, carb: 18, fat: 0 },
-      { keys: ['wino', 'prosecco'], name: 'Kieliszek wina / prosecco', unit: 'szt', kcal: 115, pro: 0, carb: 3, fat: 0 }
+      { keys: ['wino', 'prosecco'], name: 'Kieliszek wina/prosecco', unit: 'szt', kcal: 115, pro: 0, carb: 3, fat: 0 }
     ];
 
-    // ========= 3. STATE MANAGEMENT =========
+    // ========= 4. STATE MANAGEMENT (100% BACKWARD COMPATIBLE) =========
     function getTodayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function loadState() {
       const defaults = {
         goals: { kcal: 2200, pro: 150, carb: 230, fat: 65, water: 2.5, steps: 7500, startWeight: 103.0, targetWeight: 73.0 },
-        days: {}, // { 'YYYY-MM-DD': { meals: [], treadmill: false, water: 0, workoutManual: false, steps: 0 } }
+        days: {},
         quickMeals: DEFAULT_QUICK_MEALS,
-        workouts: [], // [{ id, date, plan: 'A', exercises: [{ id, name, sets: [{ kg, reps, done }] }] }]
+        workouts: [],
         activeDraft: { A: {}, B: {} },
         measurements: [
           { id: 'm0', date: getTodayStr(), weight: 103.0, waist: null, chest: null }
         ],
         bloodTests: DEFAULT_BLOOD_TESTS,
+        customRecipes: [],
+        recipeShuffleSeed: 0,
         apiKey: ''
       };
       try {
@@ -1605,7 +2286,9 @@
           goals: { ...defaults.goals, ...(parsed.goals || {}) },
           activeDraft: { A: {}, B: {}, ...(parsed.activeDraft || {}) },
           bloodTests: parsed.bloodTests && parsed.bloodTests.length ? parsed.bloodTests : defaults.bloodTests,
-          quickMeals: parsed.quickMeals && parsed.quickMeals.length ? parsed.quickMeals : defaults.quickMeals
+          quickMeals: parsed.quickMeals && parsed.quickMeals.length ? parsed.quickMeals : defaults.quickMeals,
+          customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
+          recipeShuffleSeed: Number(parsed.recipeShuffleSeed || 0)
         };
       } catch (e) {
         return defaults;
@@ -1614,13 +2297,15 @@
 
     let state = loadState();
     let currentDate = getTodayStr();
+    let currentSlot = getDefaultSlotByHour();
     let currentPlan = 'A';
+    let currentRecipeCat = 'sniadanie';
+    let showAllRecipesInCat = false;
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const st = document.getElementById('saveStatus');
-        st.textContent = 'Zapisano na telefonie';
+        document.getElementById('saveStatus').textContent = 'Zapisano na telefonie';
       } catch (e) {
         showToast('Błąd zapisu w pamięci przeglądarki', true);
       }
@@ -1633,19 +2318,18 @@
       return state.days[dateStr];
     }
 
-    // ========= 4. UTILITIES =========
+    // ========= 5. UTILITIES =========
     let toastTimer = null;
     function showToast(msg, isError = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.className = 'toast show' + (isError ? ' error' : '');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.className = 'toast'; }, 2600);
+      toastTimer = setTimeout(() => { el.className = 'toast'; }, 2800);
     }
 
     function formatDatePL(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
       const months = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
       return `${d} ${months[m - 1]} ${y}`;
     }
@@ -1659,7 +2343,6 @@
     function calcStreak() {
       let streak = 0;
       let d = getTodayStr();
-      // Check today; if today has no activity yet, start checking from yesterday
       const hasActivity = (ds) => {
         const day = state.days[ds];
         const hasW = state.workouts.some(w => w.date === ds);
@@ -1676,22 +2359,67 @@
     }
 
     function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
-    // ========= 5. RENDER: TODAY VIEW =========
+    function getSlotMeta(slotId) {
+      return MEAL_SLOTS.find(s => s.id === slotId) || MEAL_SLOTS[2];
+    }
+
+    // ========= 6. GEMINI API HELPER =========
+    async function callGeminiJSON(parts) {
+      if (!state.apiKey) throw new Error('Wklej najpierw klucz Gemini API w zakładce Baza.');
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+      let lastErr = null;
+      for (const model of models) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: { temperature: 0.3, responseMimeType: 'application/json' }
+            })
+          });
+          if (!resp.ok) {
+            lastErr = new Error(`Błąd API (HTTP ${resp.status})`);
+            continue;
+          }
+          const data = await resp.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const cleaned = rawText.replace(/```json|```/g, '').trim();
+          return JSON.parse(cleaned);
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+      throw lastErr || new Error('Nie udało się połączyć z Gemini AI.');
+    }
+
+    // ========= 7. RENDER: TODAY VIEW =========
     function renderToday() {
       const day = getDayData(currentDate);
       const g = state.goals;
       const todayStr = getTodayStr();
 
-      // Date header
       let label = formatDatePL(currentDate);
       if (currentDate === todayStr) label = 'Dziś';
       else if (currentDate === shiftDate(todayStr, -1)) label = 'Wczoraj';
       else if (currentDate === shiftDate(todayStr, 1)) label = 'Jutro';
       document.getElementById('dateTitle').textContent = label;
       document.getElementById('dateFull').textContent = formatDatePL(currentDate);
+
+      // Slot selector bar
+      const slotBar = document.getElementById('adderSlotBar');
+      slotBar.innerHTML = MEAL_SLOTS.map(s => `
+        <button class="slot-pill ${s.id === currentSlot ? 'active' : ''}" data-pickslot="${s.id}">${s.icon} ${s.label}</button>
+      `).join('');
+      slotBar.querySelectorAll('[data-pickslot]').forEach(b => {
+        b.onclick = () => {
+          currentSlot = b.dataset.pickslot;
+          renderToday();
+        };
+      });
 
       // Totals
       const totals = day.meals.reduce((acc, m) => {
@@ -1739,9 +2467,9 @@
       // AI mode hint
       const hint = document.getElementById('aiModeHint');
       if (state.apiKey) {
-        hint.innerHTML = 'Tryb: <strong style="color:#34d399;">Gemini AI aktywne</strong> (rozpoznaje dowolne posiłki).';
+        hint.innerHTML = 'Tryb: <strong style="color:#34d399;">Gemini AI aktywne</strong> (wpis tekstowy + skaner etykiet + przepisy).';
       } else {
-        hint.innerHTML = 'Tryb: <strong>Kalkulator offline</strong> (działa bez klucza). Aby włączyć pełne AI, wklej darmowy klucz w zakładce <a id="goToApiLink">Baza</a>.';
+        hint.innerHTML = 'Tryb: <strong>Kalkulator offline</strong>. Wklej darmowy klucz w zakładce <a id="goToApiLink">Baza</a>, aby odblokować pełne AI i skaner zdjęć.';
         const lnk = document.getElementById('goToApiLink');
         if (lnk) lnk.onclick = () => switchView('base');
       }
@@ -1759,8 +2487,8 @@
         btn.onclick = () => {
           const item = state.quickMeals.find(x => x.id === btn.dataset.qid);
           if (!item) return;
-          addMealToCurrentDay({ name: item.name, kcal: item.kcal, pro: item.pro, carb: item.carb, fat: item.fat });
-          showToast(`Dodano: ${item.name}`);
+          addMealToCurrentDay({ name: item.name, kcal: item.kcal, pro: item.pro, carb: item.carb, fat: item.fat, slot: currentSlot });
+          showToast(`Dodano do: ${getSlotMeta(currentSlot).label}`);
         };
       });
 
@@ -1777,39 +2505,65 @@
       const hasWorkoutToday = day.workoutManual || state.workouts.some(w => w.date === currentDate);
       document.getElementById('habitWorkout').classList.toggle('done', hasWorkoutToday);
 
-      // Steps
       const steps = Number(day.steps || 0);
       document.getElementById('stepsSub').textContent = `${steps.toLocaleString('pl-PL')} / ${g.steps.toLocaleString('pl-PL')} kroków`;
       document.getElementById('stepsBar').style.width = `${Math.min(100, Math.round((steps / Math.max(1, g.steps)) * 100))}%`;
 
-      // Meals list
+      // 5 Meal Slots Display
       document.getElementById('mealCountBadge').textContent = `${day.meals.length} poz.`;
-      const listEl = document.getElementById('todayMealsList');
-      if (!day.meals.length) {
-        listEl.innerHTML = '<div class="empty-state">Brak wpisanych posiłków tego dnia. Dodaj pierwszy powyżej!</div>';
-      } else {
-        listEl.innerHTML = day.meals.map((m, idx) => `
-          <div class="meal-row">
-            <div style="min-width:0;">
-              <div class="meal-name">${escapeHtml(m.name)}</div>
-              <div class="meal-macros">B: ${Math.round(m.pro)}g • W: ${Math.round(m.carb)}g • T: ${Math.round(m.fat)}g</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <div class="meal-kcal">${Math.round(m.kcal)} kcal</div>
-              <button class="btn-danger-ghost" data-delmeal="${idx}" aria-label="Usuń">✕</button>
-            </div>
-          </div>
-        `).join('');
-        listEl.querySelectorAll('[data-delmeal]').forEach(btn => {
-          btn.onclick = () => {
-            day.meals.splice(Number(btn.dataset.delmeal), 1);
-            saveState();
-            renderAll();
-          };
-        });
-      }
+      const slotsBox = document.getElementById('todayMealsSlotsContainer');
 
-      // Streak
+      slotsBox.innerHTML = MEAL_SLOTS.map(slot => {
+        // Legacy meals without slot field appear in 'obiad'
+        const indexedMeals = day.meals
+          .map((m, idx) => ({ m, idx }))
+          .filter(({ m }) => (m.slot || 'obiad') === slot.id);
+
+        const sKcal = indexedMeals.reduce((s, x) => s + (Number(x.m.kcal) || 0), 0);
+        const sPro = indexedMeals.reduce((s, x) => s + (Number(x.m.pro) || 0), 0);
+
+        return `
+          <div class="meal-slot-card">
+            <div class="meal-slot-head">
+              <div>
+                <div class="meal-slot-title">${slot.icon} ${slot.label}</div>
+                <div class="meal-slot-sum">${indexedMeals.length ? `<strong>${Math.round(sKcal)} kcal</strong> • ${Math.round(sPro)}g białka` : 'Brak pozycji'}</div>
+              </div>
+              <button class="slot-add-mini" data-jumpslot="${slot.id}" title="Dodaj do ${slot.label}">+</button>
+            </div>
+            ${indexedMeals.map(({ m, idx }) => `
+              <div class="meal-row">
+                <div style="min-width:0;">
+                  <div class="meal-name">${escapeHtml(m.name)}</div>
+                  <div class="meal-macros">B: ${Math.round(m.pro)}g • W: ${Math.round(m.carb)}g • T: ${Math.round(m.fat)}g</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:4px;">
+                  <div class="meal-kcal">${Math.round(m.kcal)} kcal</div>
+                  <button class="btn-danger-ghost" data-delmeal="${idx}" aria-label="Usuń">✕</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      slotsBox.querySelectorAll('[data-jumpslot]').forEach(btn => {
+        btn.onclick = () => {
+          currentSlot = btn.dataset.jumpslot;
+          renderToday();
+          document.getElementById('mealAdderCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast(`Wybrano: ${getSlotMeta(currentSlot).label}`);
+        };
+      });
+
+      slotsBox.querySelectorAll('[data-delmeal]').forEach(btn => {
+        btn.onclick = () => {
+          day.meals.splice(Number(btn.dataset.delmeal), 1);
+          saveState();
+          renderAll();
+        };
+      });
+
       const st = calcStreak();
       document.getElementById('streakCount').textContent = `${st} ${st === 1 ? 'dzień' : 'dni'}`;
     }
@@ -1819,6 +2573,7 @@
       day.meals.push({
         id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
         name: meal.name,
+        slot: meal.slot || currentSlot,
         kcal: Math.round(Number(meal.kcal) || 0),
         pro: Math.round(Number(meal.pro) || 0),
         carb: Math.round(Number(meal.carb) || 0),
@@ -1828,28 +2583,23 @@
       renderAll();
     }
 
-    // ========= 6. AI & OFFLINE FOOD ESTIMATOR =========
+    // ========= 8. AI TEXT & NUTRITION LABEL PHOTO SCANNER =========
     function parseFoodOffline(text) {
       const parts = text.split(/[,;\n+]+|\s+i\s+|\s+oraz\s+/i).map(s => s.trim()).filter(Boolean);
       const results = [];
       for (const part of parts) {
         const low = part.toLowerCase();
-        // Check grams e.g. 200g / 150 g / 250ml
         const gramMatch = low.match(/(\d+(?:[.,]\d+)?)\s*(g|gr|ml)\b/);
-        // Check leading or trailing count e.g. "4 plastry", "2 jajka", "0.5 bułki"
         const countMatch = low.match(/(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?:x|szt|plastr|kromk|łyż|lyz|szkl|miark|porcj|kawałk|kawalk|jaj|buł|bul)?/);
         let found = null;
         for (const item of OFFLINE_FOOD_DB) {
-          if (item.keys.some(k => low.includes(k))) {
-            found = item;
-            break;
-          }
+          if (item.keys.some(k => low.includes(k))) { found = item; break; }
         }
         if (found) {
           let mult = 1;
           if (gramMatch) {
             const gVal = parseFloat(gramMatch[1].replace(',', '.'));
-            mult = found.unit === '100g' ? gVal / 100 : gVal / 100;
+            mult = gVal / 100;
           } else if (countMatch) {
             const cVal = parseFloat(countMatch[1].replace(',', '.'));
             if (cVal > 0 && cVal <= 20) mult = cVal;
@@ -1866,39 +2616,6 @@
       return results;
     }
 
-    async function callGeminiFoodAI(text) {
-      const prompt = `Jesteś precyzyjnym polskim dietetykiem. Oszacuj kalorie i makroskładniki dla podanego posiłku lub listy produktów: "${text}".
-Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tablicą obiektów w formacie:
-[{"name": "Krótka nazwa po polsku z ilością", "kcal": 250, "pro": 20, "carb": 30, "fat": 6}]`;
-
-      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-      let lastErr = null;
-      for (const model of models) {
-        try {
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
-            })
-          });
-          if (!resp.ok) {
-            lastErr = new Error(`HTTP ${resp.status}`);
-            continue;
-          }
-          const data = await resp.json();
-          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const cleaned = rawText.replace(/```json|```/g, '').trim();
-          const parsed = JSON.parse(cleaned);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        } catch (e) {
-          lastErr = e;
-        }
-      }
-      throw lastErr || new Error('Nie udało się odczytać odpowiedzi AI');
-    }
-
     document.getElementById('aiCalcBtn').onclick = async () => {
       const input = document.getElementById('aiFoodInput');
       const text = input.value.trim();
@@ -1912,23 +2629,27 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
         let items = [];
         if (state.apiKey) {
           try {
-            items = await callGeminiFoodAI(text);
+            const prompt = `Jesteś precyzyjnym polskim dietetykiem. Oszacuj kalorie i makroskładniki dla podanego posiłku lub listy produktów: "${text}".
+Zwróć WYŁĄCZNIE poprawny JSON (tablicę obiektów):
+[{"name": "Krótka nazwa po polsku z ilością", "kcal": 250, "pro": 20, "carb": 30, "fat": 6}]`;
+            const parsed = await callGeminiJSON([{ text: prompt }]);
+            if (Array.isArray(parsed) && parsed.length) items = parsed;
           } catch (e) {
             items = parseFoodOffline(text);
-            if (!items.length) throw new Error('Błąd klucza API lub brak sieci. Sprawdź klucz w zakładce Baza.');
-            showToast('Użyto kalkulatora offline (brak odpowiedzi API)');
+            if (!items.length) throw e;
+            showToast('Użyto kalkulatora offline');
           }
         } else {
           items = parseFoodOffline(text);
           if (!items.length) {
-            showToast('Nie rozpoznano offline – użyj „✍️ Ręcznie” lub dodaj klucz AI w Bazie', true);
+            showToast('Nie rozpoznano offline — użyj Ręcznie lub dodaj klucz AI', true);
             return;
           }
         }
-        items.forEach(it => addMealToCurrentDay(it));
-        const sumKcal = items.reduce((s, x) => s + Math.round(Number(x.kcal)||0), 0);
+        items.forEach(it => addMealToCurrentDay({ ...it, slot: currentSlot }));
+        const sumKcal = items.reduce((s, x) => s + Math.round(Number(x.kcal) || 0), 0);
         input.value = '';
-        showToast(`Dodano ${items.length} poz. (+${sumKcal} kcal)`);
+        showToast(`Dodano do ${getSlotMeta(currentSlot).label} (+${sumKcal} kcal)`);
       } catch (err) {
         showToast(err.message || 'Błąd liczenia', true);
       } finally {
@@ -1937,17 +2658,419 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       }
     };
 
-    // ========= 7. RENDER: WORKOUT VIEW & REST TIMER =========
+    // Photo Nutrition Label Scanner
+    function compressImageToBase64(file, maxDim = 1024) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Nie udało się odczytać zdjęcia'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Nieprawidłowy format zdjęcia'));
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = c.toDataURL('image/jpeg', 0.82);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateLabelLiveCalc() {
+      const g = Math.max(0, parseFloat(document.getElementById('lblGrams').value) || 0);
+      const mult = g / 100;
+      const k = Math.round((parseFloat(document.getElementById('lblKcal100').value) || 0) * mult);
+      const p = Math.round((parseFloat(document.getElementById('lblPro100').value) || 0) * mult);
+      const c = Math.round((parseFloat(document.getElementById('lblCarb100').value) || 0) * mult);
+      const f = Math.round((parseFloat(document.getElementById('lblFat100').value) || 0) * mult);
+      document.getElementById('lblOutKcal').textContent = k;
+      document.getElementById('lblOutPro').textContent = p + 'g';
+      document.getElementById('lblOutCarb').textContent = c + 'g';
+      document.getElementById('lblOutFat').textContent = f + 'g';
+    }
+
+    ['lblKcal100', 'lblPro100', 'lblCarb100', 'lblFat100', 'lblGrams'].forEach(id => {
+      document.getElementById(id).oninput = updateLabelLiveCalc;
+    });
+
+    document.getElementById('scanDropBtn').onclick = () => {
+      if (!state.apiKey) {
+        showToast('Najpierw wklej darmowy klucz AI w zakładce Baza!', true);
+        switchView('base');
+        return;
+      }
+      document.getElementById('labelFileInput').click();
+    };
+
+    document.getElementById('labelFileInput').onchange = async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+
+      const titleEl = document.getElementById('scanBtnTitle');
+      titleEl.textContent = '⏳ Odczytuję tabelę wartości odżywczych...';
+
+      try {
+        const { dataUrl, base64 } = await compressImageToBase64(file);
+        const prompt = `Odczytaj ze zdjęcia tabelę wartości odżywczych (na 100 g lub 100 ml).
+Jeśli widać nazwę produktu lub wagę całego opakowania/porcji, również je podaj.
+Zwróć WYŁĄCZNIE poprawny JSON w formacie:
+{"name": "Nazwa produktu lub Produkt z etykiety", "per100": {"kcal": 250, "pro": 12.5, "carb": 30, "fat": 8}, "packageGrams": 200}
+Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na zdjęciu nie ma tabeli kalorycznej, oszacuj produkt ze zdjęcia w przeliczeniu na 100g.`;
+
+        const parsed = await callGeminiJSON([
+          { text: prompt },
+          { inlineData: { mimeType: 'image/jpeg', data: base64 } }
+        ]);
+
+        const prevImg = document.getElementById('labelPreviewImg');
+        prevImg.src = dataUrl;
+        prevImg.style.display = 'block';
+
+        document.getElementById('lblName').value = parsed.name || 'Produkt z etykiety';
+        document.getElementById('lblKcal100').value = parsed?.per100?.kcal ?? 0;
+        document.getElementById('lblPro100').value = parsed?.per100?.pro ?? 0;
+        document.getElementById('lblCarb100').value = parsed?.per100?.carb ?? 0;
+        document.getElementById('lblFat100').value = parsed?.per100?.fat ?? 0;
+
+        const pkg = parsed.packageGrams && Number(parsed.packageGrams) > 0 ? Math.round(Number(parsed.packageGrams)) : null;
+        document.getElementById('lblGrams').value = pkg || 100;
+        document.getElementById('lblSlotSelect').value = currentSlot;
+        document.getElementById('lblSaveQuick').checked = false;
+
+        const qgBox = document.getElementById('lblQuickGrams');
+        const presets = [50, 100, 150, 200];
+        let html = presets.map(v => `<button type="button" class="chip-btn" data-setg="${v}">${v} g</button>`).join('');
+        if (pkg && !presets.includes(pkg)) {
+          html = `<button type="button" class="chip-btn" style="border-color:var(--accent); color:#34d399;" data-setg="${pkg}">Całe (${pkg} g)</button>` + html;
+        }
+        qgBox.innerHTML = html;
+        qgBox.querySelectorAll('[data-setg]').forEach(b => {
+          b.onclick = () => {
+            document.getElementById('lblGrams').value = b.dataset.setg;
+            updateLabelLiveCalc();
+          };
+        });
+
+        updateLabelLiveCalc();
+        document.getElementById('labelResultModal').classList.add('open');
+      } catch (err) {
+        showToast(err.message || 'Nie udało się odczytać etykiety', true);
+      } finally {
+        titleEl.textContent = 'Zrób zdjęcie tabeli kalorycznej';
+      }
+    };
+
+    document.getElementById('closeLabelModal').onclick = () => document.getElementById('labelResultModal').classList.remove('open');
+
+    document.getElementById('lblConfirmAddBtn').onclick = () => {
+      const baseName = document.getElementById('lblName').value.trim() || 'Produkt z etykiety';
+      const grams = Math.max(1, parseFloat(document.getElementById('lblGrams').value) || 100);
+      const mult = grams / 100;
+      const kcal = Math.round((parseFloat(document.getElementById('lblKcal100').value) || 0) * mult);
+      const pro = Math.round((parseFloat(document.getElementById('lblPro100').value) || 0) * mult);
+      const carb = Math.round((parseFloat(document.getElementById('lblCarb100').value) || 0) * mult);
+      const fat = Math.round((parseFloat(document.getElementById('lblFat100').value) || 0) * mult);
+      const slot = document.getElementById('lblSlotSelect').value;
+      const fullName = `${baseName} (${grams}g)`;
+
+      addMealToCurrentDay({ name: fullName, kcal, pro, carb, fat, slot });
+      if (document.getElementById('lblSaveQuick').checked) {
+        state.quickMeals.unshift({ id: 'q_' + Date.now(), name: fullName, kcal, pro, carb, fat });
+        saveState();
+        renderAll();
+      }
+      document.getElementById('labelResultModal').classList.remove('open');
+      showToast(`Dodano: ${fullName} (+${kcal} kcal)`);
+    };
+
+    // ========= 9. RENDER: RECIPES VIEW (ROTATING DAILY + PINNED + AI FRIDGE) =========
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getDailyRotatedRecipes(cat, count = 3) {
+      const pool = BUILTIN_RECIPES.filter(r => r.cat === cat);
+      const seedStr = `${getTodayStr()}_${cat}_${state.recipeShuffleSeed}`;
+      let seed = hashString(seedStr);
+      const arr = [...pool];
+      for (let i = arr.length - 1; i > 0; i--) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return { picked: arr.slice(0, count), all: arr };
+    }
+
+    function renderRecipeCardHTML(r, isPinned) {
+      return `
+        <div class="recipe-card ${isPinned ? 'pinned' : ''}" data-openrecipe="${escapeHtml(r.id)}" data-ispinned="${isPinned ? '1' : '0'}">
+          <div class="recipe-top">
+            <div class="recipe-title">${isPinned ? '⭐ ' : ''}${escapeHtml(r.title)}</div>
+            <span style="color:var(--text-dim); font-size:16px;">›</span>
+          </div>
+          <div class="recipe-tags">
+            <span class="r-tag kcal">${r.kcal} kcal</span>
+            <span class="r-tag pro">${r.pro}g białka</span>
+            ${r.servings > 1 ? `<span class="r-tag prep">🍲 Na ${r.servings} dni</span>` : ''}
+            ${r.time ? `<span class="r-tag">⏱ ${escapeHtml(r.time)}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function openRecipeModal(recipe, isAlreadyPinned) {
+      document.getElementById('rdTitle').textContent = recipe.title;
+      const body = document.getElementById('rdBody');
+      const slotMeta = getSlotMeta(recipe.cat);
+
+      body.innerHTML = `
+        <div class="recipe-tags" style="margin-top:0; margin-bottom:12px;">
+          <span class="r-tag">${slotMeta.icon} ${slotMeta.label}</span>
+          ${recipe.servings > 1 ? `<span class="r-tag prep">🍲 Przepis na ${recipe.servings} porcji (do gara)</span>` : '<span class="r-tag">1 porcja</span>'}
+          ${recipe.time ? `<span class="r-tag">⏱ ${escapeHtml(recipe.time)}</span>` : ''}
+        </div>
+
+        <div class="live-calc-box">
+          <div><span>Kcal / porcja</span><strong style="color:#34d399;">${recipe.kcal}</strong></div>
+          <div><span>Białko</span><strong style="color:#38bdf8;">${recipe.pro}g</strong></div>
+          <div><span>Węgle</span><strong>${recipe.carb}g</strong></div>
+          <div><span>Tłuszcz</span><strong>${recipe.fat}g</strong></div>
+        </div>
+
+        <div class="section-kicker" style="margin-top:12px;">Składniki ${recipe.servings > 1 ? `(łącznie na ${recipe.servings} porcje)` : ''}</div>
+        <ul class="recipe-list-ul">
+          ${(recipe.ingredients || []).map(i => `<li>${escapeHtml(i)}</li>`).join('')}
+        </ul>
+
+        <div class="section-kicker">Przygotowanie</div>
+        <ol class="recipe-list-ul">
+          ${(recipe.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+        </ol>
+
+        <button class="btn-primary" id="rdAddTodayBtn">+ Dodaj 1 porcję do: ${slotMeta.icon} ${slotMeta.label}</button>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          ${isAlreadyPinned
+            ? `<button class="btn-secondary" id="rdUnpinBtn" style="flex:1; color:#f87171;">🗑 Usuń z moich stałych</button>`
+            : `<button class="btn-secondary" id="rdPinBtn" style="flex:1; color:#fbbf24;">⭐ Zapisz w moich stałych</button>`
+          }
+        </div>
+      `;
+
+      document.getElementById('rdAddTodayBtn').onclick = () => {
+        addMealToCurrentDay({
+          name: recipe.title,
+          kcal: recipe.kcal,
+          pro: recipe.pro,
+          carb: recipe.carb,
+          fat: recipe.fat,
+          slot: recipe.cat
+        });
+        document.getElementById('recipeDetailModal').classList.remove('open');
+        showToast(`Dodano 1 porcję do ${slotMeta.label} (+${recipe.kcal} kcal)`);
+      };
+
+      const pinBtn = document.getElementById('rdPinBtn');
+      if (pinBtn) {
+        pinBtn.onclick = () => {
+          const copy = { ...recipe, id: 'cr_' + Date.now() };
+          state.customRecipes.unshift(copy);
+          saveState();
+          renderRecipes();
+          document.getElementById('recipeDetailModal').classList.remove('open');
+          showToast('Zapisano w Twoich stałych przepisach ⭐');
+        };
+      }
+
+      const unpinBtn = document.getElementById('rdUnpinBtn');
+      if (unpinBtn) {
+        unpinBtn.onclick = () => {
+          state.customRecipes = state.customRecipes.filter(x => x.id !== recipe.id);
+          saveState();
+          renderRecipes();
+          document.getElementById('recipeDetailModal').classList.remove('open');
+          showToast('Usunięto ze stałych przepisów');
+        };
+      }
+
+      document.getElementById('recipeDetailModal').classList.add('open');
+    }
+
+    function renderRecipes() {
+      document.querySelectorAll('[data-rcat]').forEach(b => {
+        b.classList.toggle('active', b.dataset.rcat === currentRecipeCat);
+      });
+
+      // Pinned / custom
+      const pinned = state.customRecipes.filter(r => r.cat === currentRecipeCat);
+      const pinBox = document.getElementById('pinnedRecipesList');
+      if (!pinned.length) {
+        pinBox.innerHTML = '<div class="empty-state" style="padding:12px 6px;">Brak stałych przepisów w tej kategorii. Dodaj własny albo przypnij ⭐ dowolny z bazy / AI!</div>';
+      } else {
+        pinBox.innerHTML = pinned.map(r => renderRecipeCardHTML(r, true)).join('');
+      }
+
+      // Daily rotated
+      const { picked, all } = getDailyRotatedRecipes(currentRecipeCat, 3);
+      const toShow = showAllRecipesInCat ? all : picked;
+      document.getElementById('dailyRecipesHeader').textContent = showAllRecipesInCat
+        ? `📚 Cała baza (${all.length} przepisów)`
+        : `🎲 Propozycje na dziś (3 z ${all.length})`;
+
+      const dailyBox = document.getElementById('dailyRecipesList');
+      dailyBox.innerHTML = toShow.map(r => renderRecipeCardHTML(r, false)).join('');
+
+      const toggleBtn = document.getElementById('toggleAllRecipesBtn');
+      toggleBtn.textContent = showAllRecipesInCat
+        ? 'Zwiń do 3 propozycji na dziś'
+        : `Pokaż całą bazę (${all.length} przepisów)`;
+
+      // Wire clicks
+      document.querySelectorAll('[data-openrecipe]').forEach(card => {
+        card.onclick = () => {
+          const id = card.dataset.openrecipe;
+          const isPinned = card.dataset.ispinned === '1';
+          const rec = isPinned
+            ? state.customRecipes.find(x => x.id === id)
+            : BUILTIN_RECIPES.find(x => x.id === id);
+          if (rec) openRecipeModal(rec, isPinned);
+        };
+      });
+    }
+
+    document.querySelectorAll('[data-rcat]').forEach(b => {
+      b.onclick = () => {
+        currentRecipeCat = b.dataset.rcat;
+        showAllRecipesInCat = false;
+        renderRecipes();
+      };
+    });
+
+    document.getElementById('rerollRecipesBtn').onclick = () => {
+      state.recipeShuffleSeed = (state.recipeShuffleSeed || 0) + 1;
+      showAllRecipesInCat = false;
+      saveState();
+      renderRecipes();
+      showToast('Wylosowano nowe propozycje 🎲');
+    };
+
+    document.getElementById('toggleAllRecipesBtn').onclick = () => {
+      showAllRecipesInCat = !showAllRecipesInCat;
+      renderRecipes();
+    };
+
+    document.getElementById('closeRdModal').onclick = () => document.getElementById('recipeDetailModal').classList.remove('open');
+
+    // AI Recipe Generator
+    document.getElementById('aiGenRecipeBtn').onclick = async () => {
+      const query = document.getElementById('aiRecipeInput').value.trim();
+      if (!query) return showToast('Wpisz składniki z lodówki albo na co masz ochotę!', true);
+      if (!state.apiKey) {
+        showToast('Wklej darmowy klucz AI w zakładce Baza!', true);
+        switchView('base');
+        return;
+      }
+      const cat = document.getElementById('aiRecipeCat').value;
+      const mealPrep = document.getElementById('aiRecipeMealPrep').checked;
+      const btn = document.getElementById('aiGenRecipeBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Szef kuchni AI tworzy przepis...';
+
+      try {
+        const prompt = `Jesteś polskim dietetykiem sportowym układającym smaczne, szybkie i wysokobiałkowe przepisy na redukcję (cel dzienny 2200 kcal, 150 g białka).
+Użytkownik wpisał: "${query}".
+Kategoria posiłku: ${getSlotMeta(cat).label}.
+${mealPrep ? 'Przygotuj przepis „do dużego gara” na 3 porcje (pudełka do pracy), ale podaj makroskładniki za 1 PORCJĘ.' : 'Przygotuj przepis na 1 porcję.'}
+Zwróć WYŁĄCZNIE poprawny JSON w formacie:
+{
+  "title": "Apetyczna nazwa dania po polsku",
+  "time": "15 min",
+  "servings": ${mealPrep ? 3 : 1},
+  "kcal": 520,
+  "pro": 42,
+  "carb": 55,
+  "fat": 14,
+  "ingredients": ["składnik 1 z dokładną gramaturą", "składnik 2"],
+  "steps": ["Krok 1", "Krok 2", "Krok 3"]
+}`;
+        const gen = await callGeminiJSON([{ text: prompt }]);
+        const recipeObj = {
+          id: 'ai_' + Date.now(),
+          cat,
+          title: gen.title || 'Przepis AI',
+          time: gen.time || '15 min',
+          servings: Number(gen.servings) || (mealPrep ? 3 : 1),
+          kcal: Math.round(Number(gen.kcal) || 450),
+          pro: Math.round(Number(gen.pro) || 35),
+          carb: Math.round(Number(gen.carb) || 45),
+          fat: Math.round(Number(gen.fat) || 12),
+          ingredients: Array.isArray(gen.ingredients) ? gen.ingredients : [],
+          steps: Array.isArray(gen.steps) ? gen.steps : []
+        };
+        openRecipeModal(recipeObj, false);
+      } catch (err) {
+        showToast(err.message || 'Nie udało się wygenerować przepisu', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Wymyśl przepis z AI';
+      }
+    };
+
+    // Custom Recipe Modal
+    document.getElementById('openNewRecipeBtn').onclick = () => {
+      document.getElementById('nrCat').value = currentRecipeCat;
+      document.getElementById('newRecipeModal').classList.add('open');
+    };
+    document.getElementById('closeNewRecipeModal').onclick = () => document.getElementById('newRecipeModal').classList.remove('open');
+    document.getElementById('saveNewRecipeBtn').onclick = () => {
+      const title = document.getElementById('nrTitle').value.trim();
+      const cat = document.getElementById('nrCat').value;
+      const servings = Math.max(1, parseInt(document.getElementById('nrServings').value) || 1);
+      const kcal = Math.round(parseFloat(document.getElementById('nrKcal').value) || 0);
+      const pro = Math.round(parseFloat(document.getElementById('nrPro').value) || 0);
+      const carb = Math.round(parseFloat(document.getElementById('nrCarb').value) || 0);
+      const fat = Math.round(parseFloat(document.getElementById('nrFat').value) || 0);
+      const ingredients = document.getElementById('nrIngredients').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const steps = document.getElementById('nrSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+      if (!title || !kcal) return showToast('Podaj przynajmniej nazwę i kalorie!', true);
+      state.customRecipes.unshift({
+        id: 'cr_' + Date.now(), cat, title, servings, time: 'Własny',
+        kcal, pro, carb, fat,
+        ingredients: ingredients.length ? ingredients : ['Własne składniki'],
+        steps: steps.length ? steps : ['Przygotuj według własnego uznania.']
+      });
+      ['nrTitle','nrKcal','nrPro','nrCarb','nrFat','nrIngredients','nrSteps'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('nrServings').value = '1';
+      currentRecipeCat = cat;
+      saveState();
+      renderRecipes();
+      document.getElementById('newRecipeModal').classList.remove('open');
+      showToast('Dodano do Twoich stałych przepisów ⭐');
+    };
+
+    // ========= 10. RENDER: WORKOUT VIEW + TECHNIQUE MODAL + TIMER =========
     function getLastExercisePerf(exId) {
       for (let i = state.workouts.length - 1; i >= 0; i--) {
         const w = state.workouts[i];
         const ex = (w.exercises || []).find(e => e.id === exId);
         if (ex && ex.sets && ex.sets.length) {
           const valid = ex.sets.filter(s => s.kg || s.reps);
-          if (valid.length) {
-            const best = valid[0];
-            return `${best.kg || 0} kg × ${best.reps || 0}`;
-          }
+          if (valid.length) return `${valid[0].kg || 0} kg × ${valid[0].reps || 0}`;
         }
       }
       return null;
@@ -1955,17 +3078,12 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
 
     function ensureDraft(planKey) {
       if (!state.activeDraft[planKey]) state.activeDraft[planKey] = {};
-      const exercises = WORKOUT_PLANS[planKey];
-      exercises.forEach(ex => {
+      WORKOUT_PLANS[planKey].forEach(ex => {
         if (!state.activeDraft[planKey][ex.id]) {
-          // Pre-fill kg from last workout if exists
           let defKg = '';
           for (let i = state.workouts.length - 1; i >= 0; i--) {
             const prev = (state.workouts[i].exercises || []).find(e => e.id === ex.id);
-            if (prev && prev.sets && prev.sets[0] && prev.sets[0].kg) {
-              defKg = prev.sets[0].kg;
-              break;
-            }
+            if (prev && prev.sets && prev.sets[0] && prev.sets[0].kg) { defKg = prev.sets[0].kg; break; }
           }
           state.activeDraft[planKey][ex.id] = [
             { kg: defKg, reps: '', done: false },
@@ -1975,6 +3093,34 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
         }
       });
     }
+
+    function openTechniqueModal(ex) {
+      document.getElementById('techModalTitle').textContent = ex.name;
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.ytQuery || ex.name + ' technika')}`;
+      document.getElementById('techModalBody').innerHTML = `
+        <div class="section-kicker" style="margin-bottom:4px;">Jak wykonać (krok po kroku)</div>
+        <ol class="recipe-list-ul">
+          ${(ex.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+        </ol>
+
+        <div class="tip-pill warn">
+          <strong>⚠️ Najczęstsze błędy (na to uważaj!)</strong>
+          ${(ex.mistakes || []).map(m => `• ${escapeHtml(m)}`).join('<br>')}
+        </div>
+
+        <div class="tip-pill">
+          <strong>🎯 Wskazówka trenera</strong>
+          ${escapeHtml(ex.tip || '')}
+        </div>
+
+        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="btn-yt">
+          ▶ Zobacz wykonanie na YouTube
+        </a>
+      `;
+      document.getElementById('techModal').classList.add('open');
+    }
+
+    document.getElementById('closeTechModal').onclick = () => document.getElementById('techModal').classList.remove('open');
 
     function renderWorkout() {
       const lastW = state.workouts[state.workouts.length - 1];
@@ -1999,7 +3145,10 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
                 <div class="ex-title">${eIdx + 1}. ${escapeHtml(ex.name)}</div>
                 <div class="ex-meta">Cel: ${ex.target} • ${ex.note}</div>
               </div>
-              ${lastPerf ? `<div class="ex-last">Ostatnio: ${escapeHtml(lastPerf)}</div>` : ''}
+              <div class="ex-badges">
+                <button class="btn-pill-blue" data-tech="${ex.id}">ⓘ Technika</button>
+                ${lastPerf ? `<div class="ex-last">Ostatnio: ${escapeHtml(lastPerf)}</div>` : ''}
+              </div>
             </div>
             <div class="set-labels">
               <span>Seria</span><span>Ciężar (kg)</span><span>Powt.</span><span>OK</span>
@@ -2015,6 +3164,13 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
           </div>
         `;
       }).join('');
+
+      container.querySelectorAll('[data-tech]').forEach(btn => {
+        btn.onclick = () => {
+          const ex = WORKOUT_PLANS[currentPlan].find(x => x.id === btn.dataset.tech);
+          if (ex) openTechniqueModal(ex);
+        };
+      });
 
       container.querySelectorAll('.set-input').forEach(inp => {
         inp.oninput = () => {
@@ -2036,7 +3192,6 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
         };
       });
 
-      // Workout history
       const histEl = document.getElementById('workoutHistoryList');
       if (!state.workouts.length) {
         histEl.innerHTML = '<div class="empty-state">Jeszcze brak zapisanych treningów. Czas na pierwszy Trening A! 💪</div>';
@@ -2045,7 +3200,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
         histEl.innerHTML = rev.map(w => {
           const doneSets = (w.exercises || []).reduce((acc, e) => acc + (e.sets || []).filter(s => s.done).length, 0);
           return `
-            <div class="meal-row">
+            <div class="meal-row list-mode">
               <div>
                 <div class="meal-name">Trening ${w.plan} — FBW</div>
                 <div class="meal-macros">${formatDatePL(w.date)} • ${doneSets} zaliczonych serii</div>
@@ -2068,20 +3223,13 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       ensureDraft(currentPlan);
       const draft = state.activeDraft[currentPlan];
       const exercises = WORKOUT_PLANS[currentPlan].map(ex => ({
-        id: ex.id,
-        name: ex.name,
+        id: ex.id, name: ex.name,
         sets: (draft[ex.id] || []).map(s => ({ ...s }))
       }));
       const anyDone = exercises.some(e => e.sets.some(s => s.done || s.reps));
       if (!anyDone) return showToast('Odhacz chociaż jedną serię przed zapisem!', true);
 
-      state.workouts.push({
-        id: 'w_' + Date.now(),
-        date: getTodayStr(),
-        plan: currentPlan,
-        exercises
-      });
-      // Reset checkmarks in draft, keep weights for convenience
+      state.workouts.push({ id: 'w_' + Date.now(), date: getTodayStr(), plan: currentPlan, exercises });
       WORKOUT_PLANS[currentPlan].forEach(ex => {
         state.activeDraft[currentPlan][ex.id] = state.activeDraft[currentPlan][ex.id].map(s => ({ kg: s.kg, reps: '', done: false }));
       });
@@ -2091,7 +3239,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       showToast(`Brawo! Trening ${currentPlan} zapisany 💪`);
     };
 
-    // Rest Timer with Web Audio Beep
+    // Rest Timer
     let restInterval = null;
     let restSeconds = 0;
 
@@ -2106,10 +3254,8 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
           osc.frequency.value = 880;
           gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.18);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + delay);
-          osc.stop(ctx.currentTime + delay + 0.18);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.18);
         });
       } catch (e) {}
       if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
@@ -2151,14 +3297,13 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
     document.getElementById('restSet120').onclick = () => startRestTimer(120);
     document.getElementById('restStop').onclick = stopRestTimer;
 
-    // ========= 8. RENDER: PROGRESS & NATIVE SVG CHARTS =========
+    // ========= 11. RENDER: PROGRESS & CHARTS =========
     function renderProgress() {
       const g = state.goals;
       const sorted = [...state.measurements].sort((a, b) => a.date.localeCompare(b.date));
       const weights = sorted.filter(m => m.weight != null);
       const latestW = weights.length ? Number(weights[weights.length - 1].weight) : g.startWeight;
 
-      // 7-day rolling average from latest date
       let avg7 = null;
       if (weights.length) {
         const lastDate = weights[weights.length - 1].date;
@@ -2167,11 +3312,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
         avg7 = recent.reduce((s, x) => s + Number(x.weight), 0) / recent.length;
       }
 
-      // Milestone logic (100 kg first, then every 5 kg down to target)
-      let msStart = g.startWeight;
-      let msTarget = 99.9;
-      let msTitle = 'Złamanie 100 kg (cel: 99.9 kg)';
-      let msKicker = 'Kamień milowy #1';
+      let msStart = g.startWeight, msTarget = 99.9, msTitle = 'Złamanie 100 kg (cel: 99.9 kg)', msKicker = 'Kamień milowy #1';
       if (latestW < 100) {
         msStart = 100;
         msTarget = Math.max(g.targetWeight, Math.floor(latestW / 5) * 5);
@@ -2191,7 +3332,6 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       document.getElementById('milestoneStartLbl').textContent = `Start: ${msStart.toFixed(1)} kg`;
       document.getElementById('milestoneLeftLbl').textContent = msLeft > 0 ? `Zostało: ${msLeft.toFixed(1)} kg` : 'Cel osiągnięty! 🎉';
 
-      // Stats
       document.getElementById('statCurrentWeight').textContent = `${latestW.toFixed(1)} kg`;
       document.getElementById('statAvgWeight').textContent = avg7 ? `${avg7.toFixed(1)} kg` : '—';
       const diff = latestW - g.startWeight;
@@ -2203,21 +3343,18 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       const lastChest = [...sorted].reverse().find(m => m.chest != null)?.chest;
       document.getElementById('statMeasures').textContent = `${lastWaist ? lastWaist + ' cm' : '—'} / ${lastChest ? lastChest + ' cm' : '—'}`;
 
-      // Default date input
       const dateIn = document.getElementById('measDate');
       if (!dateIn.value) dateIn.value = getTodayStr();
 
-      // Charts
       drawWeightChart(weights);
       drawMeasureChart(sorted);
 
-      // History list
       const hist = document.getElementById('measHistoryList');
       if (!sorted.length) {
         hist.innerHTML = '<div class="empty-state">Brak zapisanych pomiarów.</div>';
       } else {
         hist.innerHTML = [...sorted].reverse().map(m => `
-          <div class="meal-row">
+          <div class="meal-row list-mode">
             <div>
               <div class="meal-name">${formatDatePL(m.date)}</div>
               <div class="meal-macros">
@@ -2254,7 +3391,6 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       const xPos = (i) => padL + (i / (weights.length - 1)) * (W - padL - padR);
       const yPos = (v) => padT + ((maxV - v) / span) * (H - padT - padB);
 
-      // Rolling 7-day avg per point
       const avgs = weights.map((w, idx) => {
         const cut = shiftDate(w.date, -6);
         const slice = weights.slice(0, idx + 1).filter(x => x.date >= cut);
@@ -2272,21 +3408,13 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
                 <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10">${val}</text>`;
       }).join('');
 
-      const circles = weights.map((w, i) => `
-        <circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(w.weight)).toFixed(1)}" r="3.5" fill="#10b981" stroke="#070d19" stroke-width="1.5"/>
-      `).join('');
-
+      const circles = weights.map((w, i) => `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(w.weight)).toFixed(1)}" r="3.5" fill="#10b981" stroke="#070d19" stroke-width="1.5"/>`).join('');
       const firstLbl = weights[0].date.slice(5).split('-').reverse().join('.');
       const lastLbl = weights[weights.length - 1].date.slice(5).split('-').reverse().join('.');
 
       box.innerHTML = `
         <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
-          <defs>
-            <linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
-            </linearGradient>
-          </defs>
+          <defs><linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/><stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/></linearGradient></defs>
           ${gridLines}
           <polygon points="${areaPts}" fill="url(#wGrad)"/>
           <polyline points="${pts}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -2354,7 +3482,6 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       const chest = document.getElementById('measChest').value;
       if (!w && !waist && !chest) return showToast('Wpisz chociaż wagę lub jeden obwód!', true);
 
-      // Update if same date exists or append
       const existing = state.measurements.find(m => m.date === date);
       if (existing) {
         if (w) existing.weight = parseFloat(w);
@@ -2362,8 +3489,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
         if (chest) existing.chest = parseFloat(chest);
       } else {
         state.measurements.push({
-          id: 'm_' + Date.now(),
-          date,
+          id: 'm_' + Date.now(), date,
           weight: w ? parseFloat(w) : null,
           waist: waist ? parseFloat(waist) : null,
           chest: chest ? parseFloat(chest) : null
@@ -2377,17 +3503,16 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       showToast('Pomiar zapisany 📏');
     };
 
-    // ========= 9. RENDER: BASE & SETTINGS =========
+    // ========= 12. RENDER: BASE & SETTINGS =========
     function renderBase() {
       document.getElementById('apiKeyInput').value = state.apiKey || '';
       document.getElementById('apiKeyStatus').textContent = state.apiKey
-        ? '✅ Klucz jest zapisany lokalnie na Twoim telefonie.'
+        ? '✅ Klucz jest zapisany — działają wszystkie funkcje AI i skaner etykiet.'
         : 'Brak klucza — działa kalkulator offline.';
 
-      // Manage quick meals
       const mList = document.getElementById('manageQuickList');
       mList.innerHTML = state.quickMeals.map(q => `
-        <div class="meal-row">
+        <div class="meal-row list-mode">
           <div>
             <div class="meal-name">${escapeHtml(q.name)}</div>
             <div class="meal-macros">${q.kcal} kcal • B: ${q.pro}g • W: ${q.carb}g • T: ${q.fat}g</div>
@@ -2403,7 +3528,6 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
         };
       });
 
-      // Blood tests checklist
       const btEl = document.getElementById('bloodTestsList');
       btEl.innerHTML = state.bloodTests.map((t, idx) => `
         <label class="check-item ${t.done ? 'checked' : ''}">
@@ -2420,7 +3544,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       });
     }
 
-    // ========= 10. EVENT WIRING =========
+    // ========= 13. NAVIGATION & GLOBAL EVENTS =========
     function switchView(viewName) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + viewName).classList.add('active');
@@ -2428,6 +3552,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (viewName === 'progress') renderProgress();
       if (viewName === 'workout') renderWorkout();
+      if (viewName === 'recipes') renderRecipes();
       if (viewName === 'base') renderBase();
     }
 
@@ -2435,7 +3560,6 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       b.onclick = () => switchView(b.dataset.view);
     });
 
-    // Date navigation
     document.getElementById('prevDayBtn').onclick = () => { currentDate = shiftDate(currentDate, -1); renderToday(); };
     document.getElementById('nextDayBtn').onclick = () => { currentDate = shiftDate(currentDate, 1); renderToday(); };
     document.getElementById('todayResetBtn').onclick = () => { currentDate = getTodayStr(); renderToday(); };
@@ -2445,7 +3569,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       b.onclick = () => {
         const tab = b.dataset.addtab;
         document.querySelectorAll('[data-addtab]').forEach(x => x.classList.toggle('active', x.dataset.addtab === tab));
-        ['ai', 'quick', 'manual'].forEach(p => {
+        ['ai', 'scan', 'quick', 'manual'].forEach(p => {
           document.getElementById('addPanel-' + p).style.display = p === tab ? 'block' : 'none';
         });
       };
@@ -2460,78 +3584,58 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       const fat = parseFloat(document.getElementById('manFat').value) || 0;
       if (!name || isNaN(kcal)) return showToast('Podaj nazwę i kalorie!', true);
 
-      addMealToCurrentDay({ name, kcal, pro, carb, fat });
+      addMealToCurrentDay({ name, kcal, pro, carb, fat, slot: currentSlot });
       if (document.getElementById('manSaveQuick').checked) {
         state.quickMeals.unshift({ id: 'q_' + Date.now(), name, kcal: Math.round(kcal), pro: Math.round(pro), carb: Math.round(carb), fat: Math.round(fat) });
         saveState();
         renderAll();
       }
-      document.getElementById('manName').value = '';
-      document.getElementById('manKcal').value = '';
-      document.getElementById('manPro').value = '';
-      document.getElementById('manCarb').value = '';
-      document.getElementById('manFat').value = '';
+      ['manName','manKcal','manPro','manCarb','manFat'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('manSaveQuick').checked = false;
-      showToast(`Dodano: ${name}`);
+      showToast(`Dodano do ${getSlotMeta(currentSlot).label}`);
     };
 
-    // Habits clicks
+    // Habits
     document.getElementById('habitTreadmill').onclick = () => {
       const day = getDayData(currentDate);
       day.treadmill = !day.treadmill;
       if (day.treadmill && day.steps < 3500) day.steps += 3500;
-      saveState();
-      renderToday();
+      saveState(); renderToday();
     };
-
     document.getElementById('habitWater').onclick = (e) => {
       if (e.target.id === 'waterResetBtn') return;
       const day = getDayData(currentDate);
       day.water = Math.round(((day.water || 0) + 0.25) * 100) / 100;
-      saveState();
-      renderToday();
+      saveState(); renderToday();
     };
-
     document.getElementById('waterResetBtn').onclick = (e) => {
       e.stopPropagation();
       const day = getDayData(currentDate);
-      day.water = 0;
-      saveState();
-      renderToday();
+      day.water = 0; saveState(); renderToday();
     };
-
     document.getElementById('habitWorkout').onclick = () => {
       const day = getDayData(currentDate);
       day.workoutManual = !day.workoutManual;
-      saveState();
-      renderToday();
+      saveState(); renderToday();
     };
-
     document.querySelectorAll('[data-addsteps]').forEach(b => {
       b.onclick = () => {
         const day = getDayData(currentDate);
         day.steps = (day.steps || 0) + Number(b.dataset.addsteps);
-        saveState();
-        renderToday();
+        saveState(); renderToday();
       };
     });
-
     document.getElementById('stepsCustomBtn').onclick = () => {
       const day = getDayData(currentDate);
       const val = prompt('Wpisz aktualną liczbę kroków na dziś:', String(day.steps || 0));
       if (val !== null && !isNaN(Number(val))) {
         day.steps = Math.max(0, Math.round(Number(val)));
-        saveState();
-        renderToday();
+        saveState(); renderToday();
       }
     };
 
-    // Workout plan switch
     document.querySelectorAll('[data-plan]').forEach(b => {
-      b.onclick = () => {
-        currentPlan = b.dataset.plan;
-        renderWorkout();
-      };
+      b.onclick = () => { currentPlan = b.dataset.plan; renderWorkout(); };
     });
 
     // Goals modal
@@ -2563,7 +3667,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       showToast('Zapisano nowe cele ✅');
     };
 
-    // New quick meal modal
+    // Quick meal modal
     document.getElementById('openNewQuickBtn').onclick = () => document.getElementById('newQuickModal').classList.add('open');
     document.getElementById('closeNewQuickModal').onclick = () => document.getElementById('newQuickModal').classList.remove('open');
     document.getElementById('saveNewQuickBtn').onclick = () => {
@@ -2574,11 +3678,8 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       const fat = parseFloat(document.getElementById('nqFat').value) || 0;
       if (!name || isNaN(kcal)) return showToast('Podaj nazwę i kalorie!', true);
       state.quickMeals.unshift({ id: 'q_' + Date.now(), name, kcal: Math.round(kcal), pro: Math.round(pro), carb: Math.round(carb), fat: Math.round(fat) });
-      document.getElementById('nqName').value = '';
-      document.getElementById('nqKcal').value = '';
-      document.getElementById('nqPro').value = '';
-      document.getElementById('nqCarb').value = '0';
-      document.getElementById('nqFat').value = '0';
+      ['nqName','nqKcal','nqPro'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('nqCarb').value = '0'; document.getElementById('nqFat').value = '0';
       saveState();
       document.getElementById('newQuickModal').classList.remove('open');
       renderAll();
@@ -2588,14 +3689,11 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
     // API Key
     document.getElementById('saveApiKeyBtn').onclick = () => {
       state.apiKey = document.getElementById('apiKeyInput').value.trim();
-      saveState();
-      renderAll();
+      saveState(); renderAll();
       showToast(state.apiKey ? 'Klucz Gemini AI zapisany ✨' : 'Wyczyszczono klucz API');
     };
     document.getElementById('clearApiKeyBtn').onclick = () => {
-      state.apiKey = '';
-      saveState();
-      renderAll();
+      state.apiKey = ''; saveState(); renderAll();
       showToast('Usunięto klucz API');
     };
 
@@ -2619,9 +3717,8 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
         try {
           const parsed = JSON.parse(reader.result);
           if (!parsed.goals || !parsed.days) throw new Error('Nieprawidłowy plik kopii');
-          state = parsed;
-          saveState();
-          renderAll();
+          state = { ...loadState(), ...parsed };
+          saveState(); renderAll();
           showToast('Wczytano kopię zapasową ✅');
         } catch (err) {
           showToast('Błąd wczytywania pliku JSON', true);
@@ -2631,8 +3728,14 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez markdowna, bez komentarzy) będący tabli
       e.target.value = '';
     };
 
+    // Close modals by clicking backdrop
+    document.querySelectorAll('.modal-backdrop').forEach(mb => {
+      mb.onclick = (e) => { if (e.target === mb) mb.classList.remove('open'); };
+    });
+
     function renderAll() {
       renderToday();
+      renderRecipes();
       renderWorkout();
       renderProgress();
       renderBase();
