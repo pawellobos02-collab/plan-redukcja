@@ -1298,6 +1298,7 @@
             </div>
           </div>
           <div class="progress-track" style="margin-top:8px;"><div class="progress-fill" id="stepsBar" style="width:0%"></div></div>
+          <button class="btn-secondary" id="stepsClipboardBtn" style="width:100%; margin-top:10px;">📋 Pobierz kroki ze schowka</button>
         </div>
       </div>
     </section>
@@ -1541,12 +1542,13 @@
           <li>Dodaj automatyzację (np. codziennie o 20:00), która uruchamia ten skrót. Po otwarciu linku kroki zapiszą się same.</li>
         </ol>
         <div class="hint-text">Kroki z linku nadpisują dzisiejszą liczbę tylko wtedy, gdy są większe od zapisanej — w ciągu dnia kroki tylko rosną.</div>
+        <div class="hint-text">Jeśli kroki nie pojawiają się same w apce (iPhone trzyma osobny schowek dla strony w Safari i dla apki z ekranu głównego): w Skrócie po kroku „Calculate Statistics” dodaj akcję „Copy to Clipboard” z sumą kroków, a potem w apce w zakładce „Dziś” stuknij „📋 Pobierz kroki ze schowka”.</div>
       </div>
 
-      <!-- Wersja aplikacji (v2.3) -->
+      <!-- Wersja aplikacji (v2.4) -->
       <div class="card">
         <div class="section-kicker" style="margin-bottom:6px;"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Wersja aplikacji</div>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="appVersionText">Wersja 2.3 • 10.12.2026</p>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="appVersionText">Wersja 2.4 • 10.12.2026</p>
         <button class="btn-secondary" id="checkUpdateBtn" style="width:100%;">🔄 Sprawdź aktualizacje</button>
         <div class="hint-text">Jeśli strona była dodana do ekranu głównego dawno temu, iPhone może trzymać starą wersję — po aktualizacji usuń ikonę z ekranu głównego i dodaj ją ponownie z tego samego linku.</div>
       </div>
@@ -1909,7 +1911,7 @@
     })();
 
     // ========= 2. CONSTANTS, MEAL SLOTS & PLANS =========
-    const APP_VERSION = '2.3';
+    const APP_VERSION = '2.4';
     const APP_VERSION_DATE = '10.12.2026';
     const STORAGE_KEY = 'plan_redukcja_v1';
     const BACKUP_KEY = 'plan_redukcja_v1_backup';
@@ -4128,6 +4130,38 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       if (val !== null && !isNaN(Number(val))) {
         day.steps = Math.max(0, Math.round(Number(val)));
         saveState(); renderToday();
+      }
+    };
+
+    // v2.4: synchronizacja kroków ze schowka (drugi kanał obok ?steps= —
+    // PWA z ekranu głównego ma na iOS osobny schowek localStorage niż Safari).
+    document.getElementById('stepsClipboardBtn').onclick = async () => {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+          showToast('Nie udało się odczytać schowka — wpisz kroki ręcznie', true);
+          return;
+        }
+        const text = await navigator.clipboard.readText();
+        const m = String(text || '').match(/\d+/);
+        if (!m) {
+          showToast('Nie znaleziono liczby kroków w schowku', true);
+          return;
+        }
+        const n = parseInt(m[0], 10);
+        if (!Number.isInteger(n) || n <= 0) {
+          showToast('Nie znaleziono liczby kroków w schowku', true);
+          return;
+        }
+        const day = getDayData(getTodayStr());
+        if (n > (Number(day.steps) || 0)) {
+          day.steps = n;
+          saveState();
+          renderAll();
+          showToast('Zsynchronizowano kroki ze schowka: ' + n);
+        }
+        // n <= zapisanych: nic nie rób — kroki w ciągu dnia tylko rosną.
+      } catch (e) {
+        showToast('Nie udało się odczytać schowka — wpisz kroki ręcznie', true);
       }
     };
 
