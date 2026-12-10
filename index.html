@@ -1299,6 +1299,15 @@
           </div>
           <div class="progress-track" style="margin-top:8px;"><div class="progress-fill" id="stepsBar" style="width:0%"></div></div>
           <button class="btn-secondary" id="stepsClipboardBtn" style="width:100%; margin-top:10px;">📋 Pobierz kroki ze schowka</button>
+          <!-- v2.6: niezawodny fallback, gdy odczyt schowka się nie powiedzie —
+               wklejenie palcem w input na iOS działa zawsze (natywna opcja Wklej). -->
+          <div id="stepsPasteWrap" style="display:none; margin-top:10px;">
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="stepsPasteInput" placeholder="Wklej tu liczbę kroków lub link" inputmode="numeric" autocomplete="off" style="flex:1; margin:0;" />
+              <button class="btn-secondary" id="stepsPasteSaveBtn" style="flex:0 0 auto;">Zapisz</button>
+            </div>
+            <div class="hint-text" id="stepsPasteHint" style="margin-top:6px;">Przytrzymaj pole i stuknij Wklej — albo wpisz liczbę kroków</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1543,12 +1552,13 @@
         </ol>
         <div class="hint-text">Kroki z linku nadpisują dzisiejszą liczbę tylko wtedy, gdy są większe od zapisanej — w ciągu dnia kroki tylko rosną.</div>
         <div class="hint-text">Jeśli kroki nie pojawiają się same w apce (iPhone trzyma osobny schowek dla strony w Safari i dla apki z ekranu głównego): w Skrócie po kroku „Calculate Statistics” dodaj akcję „Copy to Clipboard” z sumą kroków, a potem w apce w zakładce „Dziś” stuknij „📋 Pobierz kroki ze schowka”.</div>
+        <div class="hint-text">Jeśli przycisk schowka pokaże błąd, pod przyciskiem pojawi się pole do wklejenia liczby — przytrzymaj je i stuknij „Wklej” albo wpisz liczbę ręcznie.</div>
       </div>
 
       <!-- Wersja aplikacji (v2.4) -->
       <div class="card">
         <div class="section-kicker" style="margin-bottom:6px;"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Wersja aplikacji</div>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="appVersionText">Wersja 2.4 • 10.12.2026</p>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="appVersionText">Wersja 2.6 • 11.12.2026</p>
         <button class="btn-secondary" id="checkUpdateBtn" style="width:100%;">🔄 Sprawdź aktualizacje</button>
         <div class="hint-text">Jeśli strona była dodana do ekranu głównego dawno temu, iPhone może trzymać starą wersję — po aktualizacji usuń ikonę z ekranu głównego i dodaj ją ponownie z tego samego linku.</div>
       </div>
@@ -1911,7 +1921,7 @@
     })();
 
     // ========= 2. CONSTANTS, MEAL SLOTS & PLANS =========
-    const APP_VERSION = '2.5';
+    const APP_VERSION = '2.6';
     const APP_VERSION_DATE = '11.12.2026';
     const STORAGE_KEY = 'plan_redukcja_v1';
     const BACKUP_KEY = 'plan_redukcja_v1_backup';
@@ -4133,43 +4143,100 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       }
     };
 
+    // v2.5/v2.6: wyciąganie liczby kroków z tekstu (link ze skrótu, sama
+    // liczba, dowolny tekst). Najpierw liczba po "steps=" (link ze skrótu),
+    // bo pierwsza liczba w linku to "02" z nazwy użytkownika — inaczej apka
+    // zapisałaby 2 kroki zamiast np. 1890. Bez "steps=" bierzemy OSTATNIĄ
+    // liczbę w tekście, nie pierwszą. Zwraca liczbę albo null.
+    function parseStepsFromText(s) {
+      const str = String(s || '');
+      const mSteps = str.match(/steps\s*=\s*(\d+)/i);
+      const mAll = str.match(/\d+/g);
+      const m = mSteps ? mSteps[1] : (mAll ? mAll[mAll.length - 1] : null);
+      if (!m) return null;
+      const n = parseInt(m, 10);
+      return (Number.isInteger(n) && n > 0) ? n : null;
+    }
+
+    // Zapis kroków na dziś, tylko gdy są większe od zapisanych (w ciągu dnia
+    // kroki tylko rosną). Pokazuje toast przy zapisie. Zwraca true, gdy zapisano.
+    function applyStepsNumber(n, toastMsg) {
+      const day = getDayData(getTodayStr());
+      if (n > (Number(day.steps) || 0)) {
+        day.steps = n;
+        saveState();
+        renderAll();
+        showToast(toastMsg + n);
+        return true;
+      }
+      return false;
+    }
+
+    // v2.6: pokazanie pola do ręcznego wklejenia liczby (fallback, gdy odczyt
+    // schowka się nie powiedzie — wklejenie palcem w input na iOS działa zawsze).
+    function showStepsPasteField() {
+      const w = document.getElementById('stepsPasteWrap');
+      if (w) w.style.display = 'block';
+      const inp = document.getElementById('stepsPasteInput');
+      if (inp) inp.focus();
+    }
+    function hideStepsPasteField() {
+      const w = document.getElementById('stepsPasteWrap');
+      if (w) w.style.display = 'none';
+      const inp = document.getElementById('stepsPasteInput');
+      if (inp) inp.value = '';
+    }
+
     // v2.4: synchronizacja kroków ze schowka (drugi kanał obok ?steps= —
     // PWA z ekranu głównego ma na iOS osobny schowek localStorage niż Safari).
+    // v2.6: jeśli odczyt schowka się nie powiedzie albo nie ma w nim liczby,
+    // nie kończymy na toaście — pokazujemy pole do wklejenia pod przyciskiem.
     document.getElementById('stepsClipboardBtn').onclick = async () => {
       try {
         if (!navigator.clipboard || !navigator.clipboard.readText) {
-          showToast('Nie udało się odczytać schowka — wpisz kroki ręcznie', true);
-          return;
+          throw new Error('clipboard unavailable');
         }
         const text = await navigator.clipboard.readText();
-        const s = String(text || '');
-        // v2.5: najpierw liczba po "steps=" (link ze skrótu), bo pierwsza
-        // liczba w linku to "02" z nazwy użytkownika — inaczej apka
-        // zapisałaby 2 kroki zamiast np. 1890. Bez "steps=" bierzemy
-        // OSTATNIĄ liczbę w tekście, nie pierwszą.
-        const mSteps = s.match(/steps\s*=\s*(\d+)/i);
-        const mAll = s.match(/\d+/g);
-        const m = mSteps ? mSteps[1] : (mAll ? mAll[mAll.length - 1] : null);
-        if (!m) {
-          showToast('Nie znaleziono liczby kroków w schowku', true);
+        const n = parseStepsFromText(text);
+        if (n === null) {
+          showStepsPasteField();
+          showToast('Nie znaleziono liczby kroków w schowku — wklej ją poniżej', true);
           return;
         }
-        const n = parseInt(m, 10);
-        if (!Number.isInteger(n) || n <= 0) {
-          showToast('Nie znaleziono liczby kroków w schowku', true);
-          return;
-        }
-        const day = getDayData(getTodayStr());
-        if (n > (Number(day.steps) || 0)) {
-          day.steps = n;
-          saveState();
-          renderAll();
-          showToast('Zsynchronizowano kroki ze schowka: ' + n);
-        }
-        // n <= zapisanych: nic nie rób — kroki w ciągu dnia tylko rosną.
+        applyStepsNumber(n, 'Zsynchronizowano kroki ze schowka: ');
       } catch (e) {
-        showToast('Nie udało się odczytać schowka — wpisz kroki ręcznie', true);
+        showStepsPasteField();
+        showToast('Nie udało się odczytać schowka — wklej kroki poniżej', true);
       }
+    };
+
+    // v2.6: parsowanie zawartości pola do wklejenia — przy wklejeniu od razu,
+    // przy wpisywaniu po krótkiej przerwie; przycisk „Zapisz” parsuje od razu.
+    let stepsPasteTimer = null;
+    function handleStepsPasteValue() {
+      const inp = document.getElementById('stepsPasteInput');
+      if (!inp || !inp.value) return;
+      const n = parseStepsFromText(inp.value);
+      if (n === null) return; // jeszcze niepełna treść — przycisk Zapisz pokaże komunikat
+      applyStepsNumber(n, 'Zsynchronizowano kroki: ');
+      hideStepsPasteField();
+    }
+    document.getElementById('stepsPasteInput').addEventListener('paste', () => {
+      setTimeout(handleStepsPasteValue, 150);
+    });
+    document.getElementById('stepsPasteInput').addEventListener('input', () => {
+      clearTimeout(stepsPasteTimer);
+      stepsPasteTimer = setTimeout(handleStepsPasteValue, 800);
+    });
+    document.getElementById('stepsPasteSaveBtn').onclick = () => {
+      const inp = document.getElementById('stepsPasteInput');
+      const n = parseStepsFromText(inp ? inp.value : '');
+      if (n === null) {
+        showToast('Nie znaleziono liczby kroków', true);
+        return;
+      }
+      applyStepsNumber(n, 'Zsynchronizowano kroki: ');
+      hideStepsPasteField();
     };
 
     document.querySelectorAll('[data-plan]').forEach(b => {
@@ -4317,6 +4384,20 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
         history.replaceState(null, '', url.pathname + url.search + url.hash);
       } catch (e) { /* cicha porażka — kroki można wpisać ręcznie */ }
     })();
+
+    // v2.6: synchronizacja kroków z pliku steps.json (kanał automatyczny —
+    // Skrót iOS może zapisywać sumę kroków do steps.json w głównym katalogu
+    // repo, a apka pobiera go przy starcie). Każdy błąd jest cichy: brak
+    // pliku, zły JSON czy stara data to normalny stan, nic nie rób.
+    fetch('steps.json', { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('no steps.json'); return r.json(); })
+      .then(d => {
+        if (!d || d.date !== getTodayStr()) return;
+        const n = parseInt(d.steps, 10);
+        if (!Number.isInteger(n) || n <= 0) return;
+        applyStepsNumber(n, 'Zsynchronizowano kroki z Apple Watcha: ');
+      })
+      .catch(() => { /* cicho — brak pliku to normalny stan */ });
 
     // Boot
     const appVerEl = document.getElementById('appVersionText');
