@@ -1911,8 +1911,8 @@
     })();
 
     // ========= 2. CONSTANTS, MEAL SLOTS & PLANS =========
-    const APP_VERSION = '2.4';
-    const APP_VERSION_DATE = '10.12.2026';
+    const APP_VERSION = '2.5';
+    const APP_VERSION_DATE = '11.12.2026';
     const STORAGE_KEY = 'plan_redukcja_v1';
     const BACKUP_KEY = 'plan_redukcja_v1_backup';
 
@@ -4142,12 +4142,19 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
           return;
         }
         const text = await navigator.clipboard.readText();
-        const m = String(text || '').match(/\d+/);
+        const s = String(text || '');
+        // v2.5: najpierw liczba po "steps=" (link ze skrótu), bo pierwsza
+        // liczba w linku to "02" z nazwy użytkownika — inaczej apka
+        // zapisałaby 2 kroki zamiast np. 1890. Bez "steps=" bierzemy
+        // OSTATNIĄ liczbę w tekście, nie pierwszą.
+        const mSteps = s.match(/steps\s*=\s*(\d+)/i);
+        const mAll = s.match(/\d+/g);
+        const m = mSteps ? mSteps[1] : (mAll ? mAll[mAll.length - 1] : null);
         if (!m) {
           showToast('Nie znaleziono liczby kroków w schowku', true);
           return;
         }
-        const n = parseInt(m[0], 10);
+        const n = parseInt(m, 10);
         if (!Number.isInteger(n) || n <= 0) {
           showToast('Nie znaleziono liczby kroków w schowku', true);
           return;
