@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Plan Redukcja" />
   <meta name="theme-color" content="#070d19" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <title>Plan Redukcja — Centrum Dowodzenia</title>
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M72 22L36 72h26l-6 34 36-50H66l6-34z' fill='%2306121c'/%3E%3C/svg%3E" />
@@ -1131,12 +1132,11 @@
     .empty-state svg { display: block; margin: 0 auto 8px; opacity: 0.55; }
     .seg-control.five-col { grid-template-columns: repeat(5, 1fr); }
     .seg-control.five-col .seg-btn { font-size: 11px; padding: 9px 2px; }
-    .barcode-video-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; margin-bottom: 10px; display: none; }
-    .barcode-video-wrap.on { display: block; }
-    .barcode-video-wrap video { width: 100%; display: block; }
-    .barcode-frame { position: absolute; left: 50%; top: 50%; width: 78%; height: 34%; transform: translate(-50%, -50%); border: 2px solid #10b981; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.45); pointer-events: none; }
-    .barcode-frame::after { content: ""; position: absolute; left: 6%; right: 6%; height: 2px; background: #ef4444; animation: scanLine 1.4s ease-in-out infinite alternate; }
-    @keyframes scanLine { from { top: 18%; } to { top: 82%; } }
+    /* v2.1: kontener skanera html5-qrcode (działa na iOS Safari) */
+    .barcode-reader { border-radius: 14px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; margin-bottom: 10px; display: none; }
+    .barcode-reader.on { display: block; }
+    .barcode-reader video { width: 100% !important; display: block; }
+    .barcode-reader img { display: none; }
     .week-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   </style>
 </head>
@@ -1520,6 +1520,14 @@
         <div class="hint-text" id="autoBackupStatus">Ostatnia automatyczna kopia: brak</div>
       </div>
 
+      <!-- Wersja aplikacji (v2.1) -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:6px;">ℹ️ Wersja aplikacji</div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="appVersionText">Wersja 2.1 • 10.12.2026</p>
+        <button class="btn-secondary" id="checkUpdateBtn" style="width:100%;">🔄 Sprawdź aktualizacje</button>
+        <div class="hint-text">Jeśli strona była dodana do ekranu głównego dawno temu, iPhone może trzymać starą wersję — po aktualizacji usuń ikonę z ekranu głównego i dodaj ją ponownie z tego samego linku.</div>
+      </div>
+
       <!-- Ulubione posiłki (1-klik) -->
       <div class="card">
         <div class="card-header" style="margin-bottom:8px;">
@@ -1628,17 +1636,14 @@
         <div class="hint-text">Po odczytaniu wpiszesz ile gramów zjadłeś, a aplikacja sama przeliczy dokładną porcję.</div>
       </div>
 
-      <!-- Tab Skaner kodu kreskowego (v2) -->
+      <!-- Tab Skaner kodu kreskowego (v2.1: html5-qrcode, działa na iOS Safari) -->
       <div id="addPanel-barcode" style="display:none;">
-        <div class="barcode-video-wrap" id="barcodeVideoWrap">
-          <video id="barcodeVideo" playsinline muted></video>
-          <div class="barcode-frame"></div>
-        </div>
+        <div class="barcode-reader" id="barcodeReader"></div>
         <div style="display:flex; gap:8px;">
           <button class="btn-secondary" id="barcodeStartBtn" style="flex:1;">📷 Skanuj kamerą</button>
           <button class="btn-secondary" id="barcodeStopBtn" style="flex:1;" disabled>⏹ Zatrzymaj</button>
         </div>
-        <div class="hint-text" id="barcodeStatus">Skaner działa w nowszych przeglądarkach (Chrome/Edge na Androidzie, Safari 17+) i wymaga HTTPS oraz zgody na kamerę. Możesz też wpisać kod ręcznie poniżej.</div>
+        <div class="hint-text" id="barcodeStatus">Skanuj kod kamerą albo wpisz go ręcznie poniżej.</div>
         <div style="margin-top:10px;">
           <label class="field-label">Kod EAN (ręcznie)</label>
           <input type="text" id="barcodeEanInput" inputmode="numeric" placeholder="np. 5901234567890" />
@@ -1876,6 +1881,8 @@
     })();
 
     // ========= 2. CONSTANTS, MEAL SLOTS & PLANS =========
+    const APP_VERSION = '2.1';
+    const APP_VERSION_DATE = '10.12.2026';
     const STORAGE_KEY = 'plan_redukcja_v1';
     const BACKUP_KEY = 'plan_redukcja_v1_backup';
 
@@ -3027,20 +3034,47 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
       showToast(`Dodano: ${fullName} (+${kcal} kcal)`);
     };
 
-    // ========= 9b. BARCODE SCANNER (v2) — Open Food Facts, bez klucza =========
-    let barcodeStream = null;
-    let barcodeRaf = null;
-    let barcodeDetector = null;
+    // ========= 9b. BARCODE SCANNER (v2.1) — html5-qrcode + Open Food Facts, bez klucza =========
+    // Uwaga: BarcodeDetector nie istnieje na iOS Safari, dlatego skaner działa
+    // na bibliotece html5-qrcode (CDN, ładowana leniwie dopiero po wejściu w zakładkę „Kod").
+    let html5Qr = null;
+    let html5QrLoading = null;
+    let html5QrFailed = false;
 
     function barcodeStatus(msg) {
       const el = document.getElementById('barcodeStatus');
       if (el) el.textContent = msg;
     }
 
+    // Leniwe ładowanie biblioteki html5-qrcode z CDN. Zwraca true, gdy biblioteka jest gotowa.
+    // Przy braku internetu / błędzie CDN zwraca false — bez czerwonego toastu, tylko spokojny
+    // komunikat inline; ręczne wpisanie kodu EAN działa wtedy normalnie.
+    function loadHtml5Qrcode() {
+      if (window.Html5Qrcode) return Promise.resolve(true);
+      if (html5QrFailed) return Promise.resolve(false);
+      if (!html5QrLoading) {
+        html5QrLoading = new Promise((resolve) => {
+          let done = false;
+          const finish = (ok) => { if (!done) { done = true; if (!ok) html5QrFailed = true; resolve(ok); } };
+          const s = document.createElement('script');
+          s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+          s.onload = () => finish(!!window.Html5Qrcode);
+          s.onerror = () => finish(false);
+          document.head.appendChild(s);
+          setTimeout(() => finish(!!window.Html5Qrcode), 10000);
+        });
+      }
+      return html5QrLoading;
+    }
+
     function stopBarcodeScan() {
-      if (barcodeRaf) { cancelAnimationFrame(barcodeRaf); barcodeRaf = null; }
-      if (barcodeStream) { barcodeStream.getTracks().forEach(t => t.stop()); barcodeStream = null; }
-      const wrap = document.getElementById('barcodeVideoWrap');
+      const qr = html5Qr; html5Qr = null;
+      if (qr) {
+        // stop() zwalnia kamerę, clear() usuwa wideo z DOM; clear dopiero po stop,
+        // inaczej biblioteka rzuca błąd „Cannot clear while scanning".
+        qr.stop().catch(() => {}).then(() => qr.clear().catch(() => {}));
+      }
+      const wrap = document.getElementById('barcodeReader');
       if (wrap) wrap.classList.remove('on');
       const startBtn = document.getElementById('barcodeStartBtn');
       const stopBtn = document.getElementById('barcodeStopBtn');
@@ -3111,56 +3145,57 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
     }
 
     async function startBarcodeScan() {
-      if (!('BarcodeDetector' in window)) {
-        barcodeStatus('Ta przeglądarka nie obsługuje skanowania kodów (BarcodeDetector). Wpisz kod ręcznie poniżej — to też działa.');
-        showToast('Skaner kamery niedostępny w tej przeglądarce — wpisz kod ręcznie', true);
+      if (html5Qr) return;
+      const startBtn = document.getElementById('barcodeStartBtn');
+      const stopBtn = document.getElementById('barcodeStopBtn');
+      if (!navigator.onLine) {
+        barcodeStatus('Brak internetu — skaner potrzebuje połączenia. Wpisz kod ręcznie poniżej.');
+        return;
+      }
+      if (startBtn) startBtn.disabled = true;
+      barcodeStatus('⏳ Włączam skaner...');
+      const libOk = await loadHtml5Qrcode();
+      if (!libOk || !window.Html5Qrcode) {
+        barcodeStatus('Nie udało się wczytać skanera — wpisz kod ręcznie poniżej.');
+        if (startBtn) startBtn.disabled = false;
         return;
       }
       try {
-        barcodeDetector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'] });
+        const formats = window.Html5QrcodeSupportedFormats
+          ? [Html5QrcodeSupportedFormats.EAN_13, Html5QrcodeSupportedFormats.EAN_8,
+             Html5QrcodeSupportedFormats.UPC_A, Html5QrcodeSupportedFormats.UPC_E,
+             Html5QrcodeSupportedFormats.CODE_128]
+          : undefined;
+        const config = { fps: 10, qrbox: { width: 250, height: 150 } };
+        if (formats) config.formatsToSupport = formats;
+        html5Qr = new Html5Qrcode('barcodeReader');
+        document.getElementById('barcodeReader').classList.add('on');
+        if (stopBtn) stopBtn.disabled = false;
+        barcodeStatus('Skieruj kamerę na kod kreskowy.');
+        let handled = false;
+        await html5Qr.start(
+          { facingMode: 'environment' },
+          config,
+          (decodedText) => {
+            if (handled) return;
+            handled = true;
+            const eanInput = document.getElementById('barcodeEanInput');
+            if (eanInput) eanInput.value = decodedText;
+            barcodeStatus('Wykryto kod: ' + decodedText);
+            stopBarcodeScan();
+            fetchBarcodeProduct(decodedText);
+          },
+          () => { /* klatka bez kodu — pomijamy */ }
+        );
       } catch (e) {
-        try { barcodeDetector = new BarcodeDetector(); } catch (e2) {
-          barcodeStatus('Nie udało się uruchomić wykrywacza kodów w tej przeglądarce.');
-          return;
-        }
+        html5Qr = null;
+        document.getElementById('barcodeReader').classList.remove('on');
+        if (startBtn) startBtn.disabled = false;
+        if (stopBtn) stopBtn.disabled = true;
+        // Spokojny komunikat inline — bez czerwonego toastu. Najczęstsze przyczyny:
+        // brak zgody na kamerę albo kamera zajęta przez inną aplikację.
+        barcodeStatus('Nie udało się uruchomić kamery — wpisz kod ręcznie poniżej.');
       }
-      let stream;
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-      } catch (e) {
-        barcodeStatus('Brak dostępu do kamery — sprawdź zgodę przeglądarki na aparat.');
-        showToast('Nie udało się włączyć kamery', true);
-        return;
-      }
-      barcodeStream = stream;
-      const video = document.getElementById('barcodeVideo');
-      video.srcObject = stream;
-      await video.play().catch(() => {});
-      document.getElementById('barcodeVideoWrap').classList.add('on');
-      document.getElementById('barcodeStartBtn').disabled = true;
-      document.getElementById('barcodeStopBtn').disabled = false;
-      barcodeStatus('Skieruj kamerę na kod kreskowy — wykryję go automatycznie.');
-      let lastCode = '';
-      let lastAt = 0;
-      const loop = async () => {
-        if (!barcodeStream) return;
-        try {
-          const codes = await barcodeDetector.detect(video);
-          if (codes && codes.length) {
-            const val = codes[0].rawValue || '';
-            const now = Date.now();
-            if (val && (val !== lastCode || now - lastAt > 3000)) {
-              lastCode = val; lastAt = now;
-              barcodeStatus('Wykryto kod: ' + val);
-              stopBarcodeScan();
-              fetchBarcodeProduct(val);
-              return;
-            }
-          }
-        } catch (e) { /* chwilowy błąd detekcji — próbuj dalej */ }
-        barcodeRaf = requestAnimationFrame(loop);
-      };
-      barcodeRaf = requestAnimationFrame(loop);
     }
 
     document.getElementById('barcodeStartBtn').onclick = startBarcodeScan;
@@ -3995,7 +4030,17 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
         ['ai', 'scan', 'barcode', 'quick', 'manual'].forEach(p => {
           document.getElementById('addPanel-' + p).style.display = p === tab ? 'block' : 'none';
         });
-        if (tab !== 'barcode') stopBarcodeScan();
+        if (tab !== 'barcode') {
+          stopBarcodeScan();
+        } else if (!navigator.onLine) {
+          barcodeStatus('Brak internetu — skaner wymaga połączenia. Wpisz kod ręcznie poniżej.');
+        } else {
+          // Leniwe ładowanie biblioteki skanera przy pierwszym wejściu w zakładkę.
+          // Jeśli CDN się nie załaduje — tylko spokojny komunikat inline, bez toastu.
+          loadHtml5Qrcode().then(ok => {
+            if (!ok) barcodeStatus('Nie udało się wczytać skanera — wpisz kod ręcznie poniżej.');
+          });
+        }
       };
     });
 
@@ -4129,6 +4174,14 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       renderBase();
       showToast(state.autoBackup ? 'Automatyczna kopia włączona 🔄' : 'Automatyczna kopia wyłączona');
     };
+
+    // v2.1: sprawdzenie aktualizacji — wymuszone przeładowanie strony z serwera.
+    // (Safari na iOS ignoruje parametr forceGet, ale zwykły reload i tak pobiera
+    // nową wersję, gdy tylko zmienił się plik na GitHub Pages.)
+    document.getElementById('checkUpdateBtn').onclick = () => {
+      showToast('Sprawdzam aktualizacje...');
+      setTimeout(() => location.reload(true), 350);
+    };
     document.getElementById('restoreBackupBtn').onclick = () => restoreFromBackup();
 
     // Backup export / import
@@ -4176,6 +4229,8 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
     }
 
     // Boot
+    const appVerEl = document.getElementById('appVersionText');
+    if (appVerEl) appVerEl.textContent = 'Wersja ' + APP_VERSION + ' • ' + APP_VERSION_DATE;
     renderAll();
   </script>
 </body>
