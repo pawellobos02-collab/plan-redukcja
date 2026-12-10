@@ -1103,6 +1103,41 @@
 
     .live-calc-box div span { display: block; font-size: 11px; color: var(--text-muted); }
     .live-calc-box div strong { font-size: 16px; color: var(--text); }
+
+    /* ===== v2: hero, animacje, skaner kodów, podsumowanie tygodnia ===== */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d9488 0%, #10b981 45%, #06b6d4 100%);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.22);
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120px 90px at 85% 20%, rgba(255,255,255,0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
+    .hero-art { flex-shrink: 0; width: 74px; height: 74px; }
+    .hero-title { font-size: 19px; font-weight: 800; color: #041518; letter-spacing: -0.02em; }
+    .hero-sub { font-size: 13px; color: rgba(4, 21, 24, 0.78); font-weight: 600; margin-top: 2px; line-height: 1.35; }
+    .view.active { animation: viewFade 0.25s ease; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card, .meal-slot-card { box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35); }
+    .empty-state svg { display: block; margin: 0 auto 8px; opacity: 0.55; }
+    .seg-control.five-col { grid-template-columns: repeat(5, 1fr); }
+    .seg-control.five-col .seg-btn { font-size: 11px; padding: 9px 2px; }
+    .barcode-video-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; margin-bottom: 10px; display: none; }
+    .barcode-video-wrap.on { display: block; }
+    .barcode-video-wrap video { width: 100%; display: block; }
+    .barcode-frame { position: absolute; left: 50%; top: 50%; width: 78%; height: 34%; transform: translate(-50%, -50%); border: 2px solid #10b981; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.45); pointer-events: none; }
+    .barcode-frame::after { content: ""; position: absolute; left: 6%; right: 6%; height: 2px; background: #ef4444; animation: scanLine 1.4s ease-in-out infinite alternate; }
+    @keyframes scanLine { from { top: 18%; } to { top: 82%; } }
+    .week-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   </style>
 </head>
 <body>
@@ -1124,6 +1159,25 @@
         <span>🔥</span><span id="streakCount">0 dni</span>
       </div>
     </header>
+
+    <!-- v2: nagłówek hero -->
+    <div class="hero-banner">
+      <div class="hero-inner">
+        <svg class="hero-art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <circle cx="48" cy="48" r="44" fill="rgba(4,21,24,0.16)"/>
+          <circle cx="48" cy="48" r="31" fill="rgba(255,255,255,0.16)"/>
+          <rect x="14" y="41" width="6" height="14" rx="2.5" fill="#041518"/>
+          <rect x="22" y="37" width="8" height="22" rx="2.5" fill="#041518"/>
+          <rect x="32" y="44" width="32" height="8" rx="2" fill="#041518"/>
+          <rect x="66" y="37" width="8" height="22" rx="2.5" fill="#041518"/>
+          <rect x="76" y="41" width="6" height="14" rx="2.5" fill="#041518"/>
+        </svg>
+        <div>
+          <div class="hero-title">Plan Redukcja 💪</div>
+          <div class="hero-sub">Małe kroki, codziennie. Zapisuj posiłki, trenuj i patrz, jak waga spada.</div>
+        </div>
+      </div>
+    </div>
 
     <!-- ================= VIEW 1: DZIŚ ================= -->
     <section id="view-today" class="view active">
@@ -1345,6 +1399,24 @@
         </div>
       </div>
 
+      <!-- Podsumowanie tygodnia (v2) -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <div class="section-kicker">Podsumowanie ostatnich 7 dni</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="weekRangeLabel"></div>
+          </div>
+          <span class="badge-info" id="weekLoggedBadge">0/7 dni</span>
+        </div>
+        <div class="week-grid">
+          <div class="stat-card"><div class="stat-label">Średnie kcal / dzień</div><div class="stat-num" id="weekAvgKcal">—</div></div>
+          <div class="stat-card"><div class="stat-label">Średnie białko / dzień</div><div class="stat-num" id="weekAvgPro">—</div></div>
+          <div class="stat-card"><div class="stat-label">Średnia waga (7 dni)</div><div class="stat-num" id="weekAvgWeight">—</div></div>
+          <div class="stat-card"><div class="stat-label">Zmiana wagi / tydzień</div><div class="stat-num" id="weekWeightChange">—</div></div>
+        </div>
+        <div class="hint-text" id="weekHint">Średnie liczone z dni, w których zalogowano jedzenie.</div>
+      </div>
+
       <!-- Statystyki -->
       <div class="stat-grid">
         <div class="stat-card">
@@ -1441,6 +1513,11 @@
           <button class="btn-secondary" id="importDataBtn" style="flex:1;">⬆ Wczytaj kopię</button>
           <input type="file" id="importFileInput" accept=".json" style="display:none;" />
         </div>
+        <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
+          <button class="btn-secondary" id="autoBackupBtn" style="flex:1;">🔄 Automatyczna kopia: włączona</button>
+          <button class="btn-secondary" id="restoreBackupBtn">Przywróć kopię</button>
+        </div>
+        <div class="hint-text" id="autoBackupStatus">Ostatnia automatyczna kopia: brak</div>
       </div>
 
       <!-- Ulubione posiłki (1-klik) -->
@@ -1525,9 +1602,10 @@
       <div class="slot-bar" id="adderSlotBar"></div>
 
       <!-- 4 opcje dodawania -->
-      <div class="seg-control">
+      <div class="seg-control five-col">
         <button class="seg-btn active" data-addtab="ai">✨ AI</button>
         <button class="seg-btn" data-addtab="scan">📷 Etykieta</button>
+        <button class="seg-btn" data-addtab="barcode">📷 Kod</button>
         <button class="seg-btn" data-addtab="quick">⚡ 1-klik</button>
         <button class="seg-btn" data-addtab="manual">✍️ Ręcznie</button>
       </div>
@@ -1548,6 +1626,24 @@
           <div class="scan-sub">Otworzy aparat lub galerię • AI odczyta makro na 100 g</div>
         </div>
         <div class="hint-text">Po odczytaniu wpiszesz ile gramów zjadłeś, a aplikacja sama przeliczy dokładną porcję.</div>
+      </div>
+
+      <!-- Tab Skaner kodu kreskowego (v2) -->
+      <div id="addPanel-barcode" style="display:none;">
+        <div class="barcode-video-wrap" id="barcodeVideoWrap">
+          <video id="barcodeVideo" playsinline muted></video>
+          <div class="barcode-frame"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" id="barcodeStartBtn" style="flex:1;">📷 Skanuj kamerą</button>
+          <button class="btn-secondary" id="barcodeStopBtn" style="flex:1;" disabled>⏹ Zatrzymaj</button>
+        </div>
+        <div class="hint-text" id="barcodeStatus">Skaner działa w nowszych przeglądarkach (Chrome/Edge na Androidzie, Safari 17+) i wymaga HTTPS oraz zgody na kamerę. Możesz też wpisać kod ręcznie poniżej.</div>
+        <div style="margin-top:10px;">
+          <label class="field-label">Kod EAN (ręcznie)</label>
+          <input type="text" id="barcodeEanInput" inputmode="numeric" placeholder="np. 5901234567890" />
+          <button class="btn-primary" id="barcodeFetchBtn">🔍 Pobierz produkt z Open Food Facts</button>
+        </div>
       </div>
 
       <!-- Tab 1-klik -->
@@ -1781,6 +1877,7 @@
 
     // ========= 2. CONSTANTS, MEAL SLOTS & PLANS =========
     const STORAGE_KEY = 'plan_redukcja_v1';
+    const BACKUP_KEY = 'plan_redukcja_v1_backup';
 
     const MEAL_SLOTS = [
       { id: 'sniadanie', label: 'Śniadanie', icon: '🍳' },
@@ -2306,7 +2403,8 @@
         bloodTests: DEFAULT_BLOOD_TESTS,
         customRecipes: [],
         recipeShuffleSeed: 0,
-        apiKey: ''
+        apiKey: '',
+        autoBackup: true
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2328,6 +2426,19 @@
     }
 
     let state = loadState();
+
+    // v2: jeśli główny klucz jest uszkodzony, a istnieje kopia — zaproponuj przywrócenie
+    (function checkMainDataIntegrity() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) JSON.parse(raw); // dane OK — nic nie rób
+      } catch (e) {
+        const bak = readBackup();
+        if (bak && confirm('Główne dane aplikacji są uszkodzone. Przywrócić automatyczną kopię zapasową?')) {
+          state = { ...loadState(), ...bak.data };
+        }
+      }
+    })();
     let currentDate = getTodayStr();
     let currentSlot = getDefaultSlotByHour();
     let currentPlan = 'A';
@@ -2341,6 +2452,42 @@
       } catch (e) {
         showToast('Błąd zapisu w pamięci przeglądarki', true);
       }
+      // v2: automatyczna kopia zapasowa (osobny klucz, z datą zapisu)
+      if (state.autoBackup !== false) {
+        try {
+          localStorage.setItem(BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: state }));
+          const st = document.getElementById('autoBackupStatus');
+          if (st) st.textContent = 'Ostatnia automatyczna kopia: ' + formatBackupDate(new Date().toISOString());
+        } catch (e) { /* brak miejsca / tryb prywatny — główny zapis już się udał */ }
+      }
+    }
+
+    function formatBackupDate(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return iso; }
+    }
+
+    function readBackup() {
+      try {
+        const raw = localStorage.getItem(BACKUP_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.data || !parsed.data.goals || !parsed.data.days) return null;
+        return parsed;
+      } catch (e) { return null; }
+    }
+
+    function restoreFromBackup() {
+      const bak = readBackup();
+      if (!bak) { showToast('Brak automatycznej kopii do przywrócenia', true); return false; }
+      if (!confirm(`Przywrócić automatyczną kopię z ${formatBackupDate(bak.savedAt)}? Obecne dane zostaną zastąpione kopią.`)) return false;
+      state = { ...loadState(), ...bak.data };
+      saveState();
+      renderAll();
+      showToast('Przywrócono automatyczną kopię ✅');
+      return true;
     }
 
     function getDayData(dateStr) {
@@ -2390,6 +2537,13 @@
       return streak;
     }
 
+    // v2: małe ilustracje SVG do pustych stanów (inline, działają offline)
+    const EMPTY_ART = {
+      plate: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="26" stroke="#64748b" stroke-width="2.5"/><circle cx="32" cy="32" r="16" stroke="#64748b" stroke-width="2"/><path d="M14 14l6 6M50 14l-6 6" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/></svg>',
+      dumbbell: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><rect x="10" y="26" width="8" height="12" rx="2" fill="#64748b"/><rect x="20" y="22" width="7" height="20" rx="2" fill="#64748b"/><rect x="37" y="22" width="7" height="20" rx="2" fill="#64748b"/><rect x="46" y="26" width="8" height="12" rx="2" fill="#64748b"/><rect x="27" y="29" width="10" height="6" fill="#64748b"/></svg>',
+      scale: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><rect x="10" y="40" width="44" height="8" rx="4" fill="#64748b"/><rect x="26" y="18" width="12" height="22" rx="3" fill="#64748b"/><circle cx="32" cy="14" r="4" fill="#64748b"/></svg>'
+    };
+
     function escapeHtml(s) {
       return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
@@ -2400,6 +2554,7 @@
 
     // ========= 6. GEMINI API HELPER =========
     async function callGeminiJSON(parts) {
+      if (!navigator.onLine) throw new Error('Brak internetu — funkcje AI wymagają połączenia. Działa kalkulator offline.');
       if (!state.apiKey) throw new Error('Wklej najpierw klucz Gemini API w zakładce Baza.');
       const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
       let lastErr = null;
@@ -2461,6 +2616,7 @@
     }
 
     function closeMealAdder() {
+      stopBarcodeScan();
       document.getElementById('mealAdderModal').classList.remove('open');
     }
 
@@ -2692,7 +2848,7 @@
 
       try {
         let items = [];
-        if (state.apiKey) {
+        if (state.apiKey && navigator.onLine) {
           try {
             const prompt = `Jesteś precyzyjnym polskim dietetykiem. Oszacuj kalorie i makroskładniki dla podanego posiłku lub listy produktów: "${text}".
 Zwróć WYŁĄCZNIE poprawny JSON (tablicę obiektów):
@@ -2710,6 +2866,7 @@ Zwróć WYŁĄCZNIE poprawny JSON (tablicę obiektów):
             showToast('Nie rozpoznano offline — użyj Ręcznie lub dodaj klucz AI', true);
             return;
           }
+          if (!navigator.onLine) showToast('Brak internetu — użyto kalkulatora offline');
         }
         items.forEach(it => addMealToCurrentDay({ ...it, slot: currentSlot }));
         const sumKcal = items.reduce((s, x) => s + Math.round(Number(x.kcal) || 0), 0);
@@ -2775,6 +2932,11 @@ Zwróć WYŁĄCZNIE poprawny JSON (tablicę obiektów):
         switchView('base');
         return;
       }
+      if (!navigator.onLine) {
+        closeMealAdder();
+        showToast('Brak internetu — skaner etykiet wymaga połączenia (AI). Możesz dodać produkt ręcznie.', true);
+        return;
+      }
       document.getElementById('labelFileInput').click();
     };
 
@@ -2782,6 +2944,10 @@ Zwróć WYŁĄCZNIE poprawny JSON (tablicę obiektów):
       const file = e.target.files[0];
       e.target.value = '';
       if (!file) return;
+      if (!navigator.onLine) {
+        showToast('Brak internetu — skaner etykiet wymaga połączenia (AI).', true);
+        return;
+      }
 
       const titleEl = document.getElementById('scanBtnTitle');
       titleEl.textContent = '⏳ Odczytuję tabelę wartości odżywczych...';
@@ -2860,6 +3026,151 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
       document.getElementById('labelResultModal').classList.remove('open');
       showToast(`Dodano: ${fullName} (+${kcal} kcal)`);
     };
+
+    // ========= 9b. BARCODE SCANNER (v2) — Open Food Facts, bez klucza =========
+    let barcodeStream = null;
+    let barcodeRaf = null;
+    let barcodeDetector = null;
+
+    function barcodeStatus(msg) {
+      const el = document.getElementById('barcodeStatus');
+      if (el) el.textContent = msg;
+    }
+
+    function stopBarcodeScan() {
+      if (barcodeRaf) { cancelAnimationFrame(barcodeRaf); barcodeRaf = null; }
+      if (barcodeStream) { barcodeStream.getTracks().forEach(t => t.stop()); barcodeStream = null; }
+      const wrap = document.getElementById('barcodeVideoWrap');
+      if (wrap) wrap.classList.remove('on');
+      const startBtn = document.getElementById('barcodeStartBtn');
+      const stopBtn = document.getElementById('barcodeStopBtn');
+      if (startBtn) startBtn.disabled = false;
+      if (stopBtn) stopBtn.disabled = true;
+    }
+
+    async function fetchBarcodeProduct(code) {
+      code = String(code || '').replace(/[^0-9]/g, '');
+      if (code.length < 8 || code.length > 14) {
+        showToast('Wpisz poprawny kod EAN (8–14 cyfr)', true);
+        return;
+      }
+      if (!navigator.onLine) {
+        showToast('Brak internetu — nie mogę pobrać danych produktu. Wpisz wartości ręcznie.', true);
+        openLabelResultWithValues({ name: 'Produkt (kod ' + code + ')' });
+        return;
+      }
+      barcodeStatus('⏳ Szukam produktu w Open Food Facts...');
+      try {
+        const resp = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json`);
+        if (!resp.ok) throw new Error('Błąd serwera Open Food Facts (HTTP ' + resp.status + ')');
+        const data = await resp.json();
+        if (!data || data.status !== 1 || !data.product) {
+          showToast('Nie ma tego produktu w bazie Open Food Facts — wpisz wartości ręcznie', true);
+          openLabelResultWithValues({ name: 'Produkt (kod ' + code + ')' });
+          return;
+        }
+        const p = data.product;
+        const n = p.nutriments || {};
+        const kcal100 = Number(n['energy-kcal_100g']);
+        const kcalFromKj = Number(n.energy_100g) ? Math.round(Number(n.energy_100g) / 4.184 * 10) / 10 : 0;
+        const vals = {
+          name: p.product_name_pl || p.product_name || ('Produkt (kod ' + code + ')'),
+          kcal: (isFinite(kcal100) && kcal100 > 0) ? kcal100 : kcalFromKj,
+          pro: Number(n.proteins_100g) || 0,
+          carb: Number(n.carbohydrates_100g) || 0,
+          fat: Number(n.fat_100g) || 0
+        };
+        barcodeStatus('✅ Znaleziono: ' + vals.name);
+        openLabelResultWithValues(vals);
+      } catch (err) {
+        showToast(err.message || 'Nie udało się pobrać produktu', true);
+        barcodeStatus('Nie udało się pobrać danych. Spróbuj ponownie lub wpisz wartości ręcznie.');
+      }
+    }
+
+    function openLabelResultWithValues(vals) {
+      document.getElementById('lblName').value = vals.name || 'Produkt z kodu';
+      document.getElementById('lblKcal100').value = vals.kcal || 0;
+      document.getElementById('lblPro100').value = vals.pro || 0;
+      document.getElementById('lblCarb100').value = vals.carb || 0;
+      document.getElementById('lblFat100').value = vals.fat || 0;
+      document.getElementById('lblGrams').value = 100;
+      document.getElementById('lblSlotSelect').value = currentSlot;
+      document.getElementById('lblSaveQuick').checked = false;
+      document.getElementById('lblQuickGrams').innerHTML = [50, 100, 150, 200].map(v => `<button type="button" class="chip-btn" data-setg="${v}">${v} g</button>`).join('');
+      document.getElementById('lblQuickGrams').querySelectorAll('[data-setg]').forEach(b => {
+        b.onclick = () => { document.getElementById('lblGrams').value = b.dataset.setg; updateLabelLiveCalc(); };
+      });
+      const prevImg = document.getElementById('labelPreviewImg');
+      prevImg.style.display = 'none';
+      prevImg.removeAttribute('src');
+      updateLabelLiveCalc();
+      stopBarcodeScan();
+      closeMealAdder();
+      document.getElementById('labelResultModal').classList.add('open');
+    }
+
+    async function startBarcodeScan() {
+      if (!('BarcodeDetector' in window)) {
+        barcodeStatus('Ta przeglądarka nie obsługuje skanowania kodów (BarcodeDetector). Wpisz kod ręcznie poniżej — to też działa.');
+        showToast('Skaner kamery niedostępny w tej przeglądarce — wpisz kod ręcznie', true);
+        return;
+      }
+      try {
+        barcodeDetector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'] });
+      } catch (e) {
+        try { barcodeDetector = new BarcodeDetector(); } catch (e2) {
+          barcodeStatus('Nie udało się uruchomić wykrywacza kodów w tej przeglądarce.');
+          return;
+        }
+      }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      } catch (e) {
+        barcodeStatus('Brak dostępu do kamery — sprawdź zgodę przeglądarki na aparat.');
+        showToast('Nie udało się włączyć kamery', true);
+        return;
+      }
+      barcodeStream = stream;
+      const video = document.getElementById('barcodeVideo');
+      video.srcObject = stream;
+      await video.play().catch(() => {});
+      document.getElementById('barcodeVideoWrap').classList.add('on');
+      document.getElementById('barcodeStartBtn').disabled = true;
+      document.getElementById('barcodeStopBtn').disabled = false;
+      barcodeStatus('Skieruj kamerę na kod kreskowy — wykryję go automatycznie.');
+      let lastCode = '';
+      let lastAt = 0;
+      const loop = async () => {
+        if (!barcodeStream) return;
+        try {
+          const codes = await barcodeDetector.detect(video);
+          if (codes && codes.length) {
+            const val = codes[0].rawValue || '';
+            const now = Date.now();
+            if (val && (val !== lastCode || now - lastAt > 3000)) {
+              lastCode = val; lastAt = now;
+              barcodeStatus('Wykryto kod: ' + val);
+              stopBarcodeScan();
+              fetchBarcodeProduct(val);
+              return;
+            }
+          }
+        } catch (e) { /* chwilowy błąd detekcji — próbuj dalej */ }
+        barcodeRaf = requestAnimationFrame(loop);
+      };
+      barcodeRaf = requestAnimationFrame(loop);
+    }
+
+    document.getElementById('barcodeStartBtn').onclick = startBarcodeScan;
+    document.getElementById('barcodeStopBtn').onclick = stopBarcodeScan;
+    document.getElementById('barcodeFetchBtn').onclick = () => {
+      fetchBarcodeProduct(document.getElementById('barcodeEanInput').value);
+    };
+    document.getElementById('barcodeEanInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') fetchBarcodeProduct(e.target.value);
+    });
 
     // ========= 10. RENDER: RECIPES VIEW (ROTATING DAILY + PINNED + AI FRIDGE) =========
     function hashString(str) {
@@ -2986,7 +3297,7 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
       const pinned = state.customRecipes.filter(r => r.cat === currentRecipeCat);
       const pinBox = document.getElementById('pinnedRecipesList');
       if (!pinned.length) {
-        pinBox.innerHTML = '<div class="empty-state" style="padding:12px 6px;">Brak stałych przepisów w tej kategorii. Dodaj własny albo przypnij ⭐ dowolny z bazy / AI!</div>';
+        pinBox.innerHTML = `<div class="empty-state" style="padding:12px 6px;">${EMPTY_ART.plate}Brak stałych przepisów w tej kategorii. Dodaj własny albo przypnij ⭐ dowolny z bazy / AI!</div>`;
       } else {
         pinBox.innerHTML = pinned.map(r => renderRecipeCardHTML(r, true)).join('');
       }
@@ -3259,7 +3570,7 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
 
       const histEl = document.getElementById('workoutHistoryList');
       if (!state.workouts.length) {
-        histEl.innerHTML = '<div class="empty-state">Jeszcze brak zapisanych treningów. Czas na pierwszy Trening A! 💪</div>';
+        histEl.innerHTML = `<div class="empty-state">${EMPTY_ART.dumbbell}Jeszcze brak zapisanych treningów. Czas na pierwszy Trening A! 💪</div>`;
       } else {
         const rev = [...state.workouts].reverse().slice(0, 12);
         histEl.innerHTML = rev.map(w => {
@@ -3413,10 +3724,11 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
 
       drawWeightChart(weights);
       drawMeasureChart(sorted);
+      renderWeeklySummary();
 
       const hist = document.getElementById('measHistoryList');
       if (!sorted.length) {
-        hist.innerHTML = '<div class="empty-state">Brak zapisanych pomiarów.</div>';
+        hist.innerHTML = `<div class="empty-state">${EMPTY_ART.scale}Brak zapisanych pomiarów.</div>`;
       } else {
         hist.innerHTML = [...sorted].reverse().map(m => `
           <div class="meal-row list-mode">
@@ -3441,10 +3753,47 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       }
     }
 
+    // v2: podsumowanie ostatnich 7 dni
+    function renderWeeklySummary() {
+      const todayStr = getTodayStr();
+      const dates = [];
+      for (let i = 6; i >= 0; i--) dates.push(shiftDate(todayStr, -i));
+      let kcalSum = 0, proSum = 0, loggedDays = 0;
+      dates.forEach(ds => {
+        const day = state.days[ds];
+        if (day && day.meals && day.meals.length) {
+          loggedDays++;
+          day.meals.forEach(m => {
+            kcalSum += Number(m.kcal) || 0;
+            proSum += Number(m.pro) || 0;
+          });
+        }
+      });
+      const sortedW = [...state.measurements]
+        .filter(m => m.weight != null && m.date >= dates[0] && m.date <= todayStr)
+        .sort((a, b) => a.date.localeCompare(b.date));
+      const avgW = sortedW.length ? sortedW.reduce((s, x) => s + Number(x.weight), 0) / sortedW.length : null;
+      const wChange = sortedW.length >= 2 ? Number(sortedW[sortedW.length - 1].weight) - Number(sortedW[0].weight) : null;
+
+      document.getElementById('weekRangeLabel').textContent = `${formatDatePL(dates[0])} – ${formatDatePL(todayStr)}`;
+      document.getElementById('weekLoggedBadge').textContent = `${loggedDays}/7 dni z jedzeniem`;
+      document.getElementById('weekAvgKcal').textContent = loggedDays ? `${Math.round(kcalSum / loggedDays).toLocaleString('pl-PL')} kcal` : '—';
+      document.getElementById('weekAvgPro').textContent = loggedDays ? `${Math.round(proSum / loggedDays)} g` : '—';
+      document.getElementById('weekAvgWeight').textContent = avgW ? `${avgW.toFixed(1)} kg` : '—';
+      const chEl = document.getElementById('weekWeightChange');
+      if (wChange == null) {
+        chEl.textContent = '—';
+        chEl.style.color = '';
+      } else {
+        chEl.textContent = `${wChange > 0 ? '+' : ''}${wChange.toFixed(1)} kg`;
+        chEl.style.color = wChange <= 0 ? 'var(--accent)' : 'var(--amber)';
+      }
+    }
+
     function drawWeightChart(weights) {
       const box = document.getElementById('weightChartBox');
       if (weights.length < 2) {
-        box.innerHTML = '<div class="empty-state">Dodaj co najmniej 2 pomiary wagi, aby zobaczyć wykres trendu.</div>';
+        box.innerHTML = `<div class="empty-state">${EMPTY_ART.scale}Dodaj co najmniej 2 pomiary wagi, aby zobaczyć wykres trendu.</div>`;
         return;
       }
       const W = 440, H = 170, padL = 40, padR = 14, padT = 16, padB = 26;
@@ -3495,7 +3844,7 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       const box = document.getElementById('measureChartBox');
       const items = sorted.filter(m => m.waist != null || m.chest != null);
       if (items.length < 2) {
-        box.innerHTML = '<div class="empty-state">Dodaj co najmniej 2 pomiary pasa lub klatki, aby zobaczyć wykres.</div>';
+        box.innerHTML = `<div class="empty-state">${EMPTY_ART.scale}Dodaj co najmniej 2 pomiary pasa lub klatki, aby zobaczyć wykres.</div>`;
         return;
       }
       const W = 440, H = 160, padL = 40, padR = 14, padT = 16, padB = 26;
@@ -3575,6 +3924,15 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
         ? '✅ Klucz jest zapisany — działają wszystkie funkcje AI i skaner etykiet.'
         : 'Brak klucza — działa kalkulator offline.';
 
+      // v2: status automatycznej kopii
+      const bak = readBackup();
+      document.getElementById('autoBackupStatus').textContent = bak
+        ? `Ostatnia automatyczna kopia: ${formatBackupDate(bak.savedAt)}`
+        : 'Ostatnia automatyczna kopia: brak';
+      document.getElementById('autoBackupBtn').textContent = state.autoBackup !== false
+        ? '🔄 Automatyczna kopia: włączona'
+        : '🔄 Automatyczna kopia: wyłączona';
+
       const mList = document.getElementById('manageQuickList');
       mList.innerHTML = state.quickMeals.map(q => `
         <div class="meal-row list-mode">
@@ -3634,9 +3992,10 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       b.onclick = () => {
         const tab = b.dataset.addtab;
         document.querySelectorAll('[data-addtab]').forEach(x => x.classList.toggle('active', x.dataset.addtab === tab));
-        ['ai', 'scan', 'quick', 'manual'].forEach(p => {
+        ['ai', 'scan', 'barcode', 'quick', 'manual'].forEach(p => {
           document.getElementById('addPanel-' + p).style.display = p === tab ? 'block' : 'none';
         });
+        if (tab !== 'barcode') stopBarcodeScan();
       };
     });
 
@@ -3762,6 +4121,15 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       state.apiKey = ''; saveState(); renderAll();
       showToast('Usunięto klucz API');
     };
+
+    // v2: automatyczna kopia — włącz/wyłącz i przywracanie
+    document.getElementById('autoBackupBtn').onclick = () => {
+      state.autoBackup = state.autoBackup === false ? true : false;
+      saveState();
+      renderBase();
+      showToast(state.autoBackup ? 'Automatyczna kopia włączona 🔄' : 'Automatyczna kopia wyłączona');
+    };
+    document.getElementById('restoreBackupBtn').onclick = () => restoreFromBackup();
 
     // Backup export / import
     document.getElementById('exportDataBtn').onclick = () => {
