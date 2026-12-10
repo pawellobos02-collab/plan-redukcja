@@ -1,5 +1,5 @@
 {
-  "background_color": "#F7F8F4",
+  "background_color": "#14161A",
   "description": "Plan Redukcja — liczenie kalorii, przepisy, treningi i postępy.",
   "display": "standalone",
   "icons": [
@@ -15,5 +15,5 @@
   "scope": ".",
   "short_name": "Redukcja",
   "start_url": ".",
-  "theme_color": "#F7F8F4"
+  "theme_color": "#14161A"
 }

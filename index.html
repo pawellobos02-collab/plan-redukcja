@@ -4,38 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Plan Redukcja" />
-  <meta name="theme-color" content="#F7F8F4" />
+  <meta name="theme-color" content="#14161A" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Plan Redukcja — Centrum Dowodzenia</title>
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
-  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%234C9A5B'/%3E%3Cpath d='M104 30C66 22 38 50 34 92c44-4 74-30 70-62z' fill='%23ffffff'/%3E%3Cpath d='M38 88L100 34' stroke='%234C9A5B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231D2026'/%3E%3Cpath d='M104 30C66 22 38 50 34 92c44-4 74-30 70-62z' fill='%237FA98C'/%3E%3Cpath d='M38 88L100 34' stroke='%231D2026' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root {
-      color-scheme: light;
-      --bg: #F7F8F4;
-      --bg-card: #FFFFFF;
-      --bg-card-2: #EFF1E8;
-      --bg-input: #FFFFFF;
-      --border: rgba(45, 42, 38, 0.10);
-      --border-strong: rgba(45, 42, 38, 0.18);
-      --text: #2D2A26;
-      --text-muted: #7A756C;
-      --text-dim: #A8A29A;
-      --accent: #4C9A5B;
-      --accent-2: #7CB87A;
-      --accent-soft: rgba(76, 154, 91, 0.12);
-      --amber: #E8833A;
-      --danger: #D64545;
-      --blue: #4A90D9;
-      --purple: #9B7ED9;
-      --kcal: #E8833A;
-      --protein: #4A90D9;
-      --carbs: #E9B949;
-      --fat: #9B7ED9;
-      --shadow: 0 6px 18px rgba(45, 42, 38, 0.06);
-      --radius: 20px;
+      color-scheme: dark;
+      --bg: #14161A;
+      --bg-card: #1D2026;
+      --bg-card-2: #262A31;
+      --bg-input: #23272E;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #EDEDE8;
+      --text-muted: #9C9A94;
+      --text-dim: #6E6C66;
+      --accent: #7FA98C;
+      --accent-2: #8FB89C;
+      --accent-soft: rgba(127, 169, 140, 0.12);
+      --amber: #D08A4E;
+      --danger: #D4786A;
+      --blue: #6FA8C9;
+      --purple: #9A86C8;
+      --kcal: #D08A4E;
+      --protein: #6FA8C9;
+      --carbs: #C9B458;
+      --fat: #9A86C8;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --radius: 16px;
       --radius-sm: 12px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -88,11 +88,10 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: var(--accent);
+      background: #5E8F6E;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(76, 154, 91, 0.25);
       flex-shrink: 0;
     }
 
@@ -128,13 +127,13 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: #FFF7E6;
+      background: rgba(201, 162, 94, 0.12);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 7px 13px;
       font-size: 13px;
       font-weight: 600;
-      color: #B7791F;
+      color: #C9A25E;
     }
 
     /* Cards & Layout */
@@ -157,7 +156,7 @@
     .section-kicker {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
@@ -174,9 +173,9 @@
     }
 
     .btn-pill {
-      background: rgba(76, 154, 91, 0.14);
-      color: #3D7A4E;
-      border: 1px solid rgba(76, 154, 91, 0.28);
+      background: rgba(127, 169, 140, 0.14);
+      color: #8FB89C;
+      border: 1px solid rgba(127, 169, 140, 0.28);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 12px;
@@ -188,9 +187,9 @@
     .btn-pill:active { transform: scale(0.97); }
 
     .btn-pill-blue {
-      background: rgba(74, 144, 217, 0.14);
-      color: #2F6FB2;
-      border: 1px solid rgba(74, 144, 217, 0.3);
+      background: rgba(111, 168, 201, 0.14);
+      color: #8FB8D4;
+      border: 1px solid rgba(111, 168, 201, 0.3);
       border-radius: 999px;
       padding: 5px 11px;
       font-size: 12px;
@@ -227,7 +226,7 @@
       cursor: pointer;
     }
 
-    .date-btn:active { background: #E4E8DC; }
+    .date-btn:active { background: #2E333B; }
 
     .date-center { text-align: center; cursor: pointer; }
     .date-label { font-size: 15px; font-weight: 700; }
@@ -242,7 +241,7 @@
     }
 
     .macro-box {
-      background: #F4F6EF;
+      background: #23272E;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
@@ -261,12 +260,12 @@
     .macro-pct { font-weight: 700; color: var(--accent); }
     .macro-pct.over { color: var(--danger); }
 
-    .macro-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .macro-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .macro-val span { font-size: 13px; font-weight: 500; color: var(--text-muted); }
 
     .progress-track {
       height: 6px;
-      background: rgba(45, 42, 38, 0.10);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 9px;
@@ -278,11 +277,11 @@
       background: var(--accent);
       transition: width 0.3s ease;
     }
-    #kcalBar { background: #E8833A; }
+    #kcalBar { background: #D08A4E; }
 
-    .progress-fill.protein { background: #4A90D9; }
-    .progress-fill.carbs { background: #E9B949; }
-    .progress-fill.fat { background: #9B7ED9; }
+    .progress-fill.protein { background: #6FA8C9; }
+    .progress-fill.carbs { background: #C9B458; }
+    .progress-fill.fat { background: #9A86C8; }
     .progress-fill.over { background: var(--danger); }
 
     .mini-macros {
@@ -307,7 +306,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      background: #EFF1E8;
+      background: #262A31;
       border: 1px solid var(--border);
       padding: 4px;
       border-radius: 13px;
@@ -331,10 +330,9 @@
     }
 
     .seg-btn.active {
-      background: var(--accent);
+      background: #5E8F6E;
       color: #FFFFFF;
       font-weight: 700;
-      box-shadow: 0 2px 8px rgba(76, 154, 91, 0.25);
     }
 
     /* Horizontal scroll pills for meal slots */
@@ -352,7 +350,7 @@
     .slot-pill {
       flex-shrink: 0;
       border: 1px solid var(--border-strong);
-      background: #F4F6EF;
+      background: #23272E;
       color: var(--text-muted);
       border-radius: 999px;
       padding: 6px 11px;
@@ -363,9 +361,9 @@
     }
 
     .slot-pill.active {
-      background: rgba(76, 154, 91, 0.18);
+      background: rgba(127, 169, 140, 0.18);
       border-color: var(--accent);
-      color: #3D7A4E;
+      color: #8FB89C;
     }
 
     /* Inputs & Buttons */
@@ -384,6 +382,7 @@
       transition: border-color 0.2s;
       -webkit-appearance: none;
       appearance: none;
+      color-scheme: dark;
     }
 
     input[type="date"] {
@@ -393,7 +392,7 @@
     }
 
     select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237A756C' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239C9A94' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
       padding-right: 34px;
@@ -407,7 +406,7 @@
       border: none;
       border-radius: 13px;
       padding: 13px 16px;
-      background: var(--accent);
+      background: #5E8F6E;
       color: #FFFFFF;
       font-size: 15px;
       font-weight: 700;
@@ -417,7 +416,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 6px 16px rgba(76, 154, 91, 0.22);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
     .btn-primary:active { transform: scale(0.985); }
@@ -438,13 +437,13 @@
       gap: 6px;
     }
 
-    .btn-secondary:active { background: #E4E8DC; }
+    .btn-secondary:active { background: #2E333B; }
 
     .btn-yt {
       width: 100%;
-      border: 1px solid rgba(214, 69, 69, 0.4);
-      background: rgba(214, 69, 69, 0.14);
-      color: #C0392B;
+      border: 1px solid rgba(212, 120, 106, 0.4);
+      background: rgba(212, 120, 106, 0.14);
+      color: #D4786A;
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 14px;
@@ -467,12 +466,12 @@
       border-radius: 8px;
     }
 
-    .btn-danger-ghost:active { color: var(--danger); background: rgba(214, 69, 69,0.1); }
+    .btn-danger-ghost:active { color: var(--danger); background: rgba(212, 120, 106,0.1); }
 
     /* Scan box */
     .scan-drop {
-      border: 1.5px dashed rgba(76, 154, 91, 0.45);
-      background: rgba(76, 154, 91, 0.06);
+      border: 1.5px dashed rgba(127, 169, 140, 0.45);
+      background: rgba(127, 169, 140, 0.06);
       border-radius: 14px;
       padding: 20px 14px;
       text-align: center;
@@ -480,7 +479,7 @@
       transition: background 0.2s;
     }
 
-    .scan-drop:active { background: rgba(76, 154, 91, 0.14); }
+    .scan-drop:active { background: rgba(127, 169, 140, 0.14); }
     .scan-icon { font-size: 32px; margin-bottom: 6px; }
     .scan-title { font-size: 14px; font-weight: 700; color: var(--text); }
     .scan-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
@@ -505,7 +504,7 @@
     }
 
     .quick-item {
-      background: #F4F6EF;
+      background: #23272E;
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 10px 11px;
@@ -521,13 +520,13 @@
 
     .quick-item:active {
       border-color: var(--accent);
-      background: rgba(76, 154, 91, 0.08);
+      background: rgba(127, 169, 140, 0.08);
       transform: scale(0.98);
     }
 
     .quick-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
     .quick-meta { font-size: 11px; color: var(--text-muted); }
-    .quick-meta span { color: #2F6FB2; font-weight: 600; }
+    .quick-meta span { color: #8FB8D4; font-weight: 600; }
 
     /* Form grids */
     .form-grid-2 {
@@ -588,12 +587,16 @@
     }
 
     .habit-card.done {
-      border-color: rgba(76, 154, 91, 0.45);
-      background: #EAF3EA;
+      border-color: rgba(127, 169, 140, 0.45);
+      background: rgba(127, 169, 140, 0.12);
     }
 
     .habit-info { min-width: 0; }
     .habit-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .habit-ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .slot-ico { font-size: 13px; opacity: 0.7; }
+    .kicker-ico { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; margin-right: 5px; }
+    .flame-ico { width: 13px; height: 13px; fill: #C9A25E; flex-shrink: 0; }
     .habit-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
     .habit-check {
@@ -678,9 +681,9 @@
       width: 34px;
       height: 34px;
       border-radius: 11px;
-      border: 1px solid rgba(76, 154, 91, 0.4);
-      background: rgba(76, 154, 91, 0.15);
-      color: #3D7A4E;
+      border: 1px solid rgba(127, 169, 140, 0.4);
+      background: rgba(127, 169, 140, 0.15);
+      color: #8FB89C;
       font-size: 20px;
       font-weight: 700;
       line-height: 1;
@@ -694,7 +697,7 @@
 
     .slot-add-mini:active {
       transform: scale(0.92);
-      background: rgba(76, 154, 91, 0.28);
+      background: rgba(127, 169, 140, 0.28);
     }
 
     .meal-row {
@@ -727,7 +730,7 @@
 
     /* Recipes Cards */
     .recipe-card {
-      background: #F4F6EF;
+      background: #23272E;
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 13px 14px;
@@ -739,8 +742,8 @@
     .recipe-card:active { border-color: var(--accent); }
 
     .recipe-card.pinned {
-      border-color: rgba(232, 131, 58, 0.35);
-      background: #FFF8EC;
+      border-color: rgba(208, 138, 78, 0.35);
+      background: rgba(208, 138, 78, 0.08);
     }
 
     .recipe-top {
@@ -768,15 +771,15 @@
       font-weight: 600;
     }
 
-    .r-tag.kcal { color: #3D7A4E; background: rgba(76, 154, 91, 0.12); }
-    .r-tag.pro { color: #2F6FB2; background: rgba(74, 144, 217, 0.12); }
-    .r-tag.prep { color: #B7791F; background: rgba(232, 131, 58, 0.14); }
+    .r-tag.kcal { color: #8FB89C; background: rgba(127, 169, 140, 0.12); }
+    .r-tag.pro { color: #8FB8D4; background: rgba(111, 168, 201, 0.12); }
+    .r-tag.prep { color: #C9A25E; background: rgba(208, 138, 78, 0.14); }
 
     .recipe-list-ul {
       padding-left: 18px;
       margin: 8px 0 12px;
       font-size: 13.5px;
-      color: #5C564E;
+      color: #B9B6AF;
     }
 
     .recipe-list-ul li { margin-bottom: 5px; }
@@ -811,9 +814,9 @@
 
     .ex-last {
       font-size: 11px;
-      color: #2F6FB2;
-      background: rgba(74, 144, 217, 0.12);
-      border: 1px solid rgba(74, 144, 217, 0.25);
+      color: #8FB8D4;
+      background: rgba(111, 168, 201, 0.12);
+      border: 1px solid rgba(111, 168, 201, 0.25);
       padding: 3px 8px;
       border-radius: 8px;
       white-space: nowrap;
@@ -881,17 +884,17 @@
       bottom: calc(var(--safe-bottom) + 74px);
       width: calc(100% - 28px);
       max-width: 492px;
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(29, 32, 38, 0.97);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(76, 154, 91, 0.5);
+      border: 1px solid rgba(127, 169, 140, 0.5);
       border-radius: 16px;
       padding: 10px 14px;
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 10px 30px rgba(45, 42, 38, 0.18);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.14);
       z-index: 90;
     }
 
@@ -913,14 +916,14 @@
     }
 
     .stat-card {
-      background: #F4F6EF;
+      background: #23272E;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
     }
 
     .stat-label { font-size: 11px; color: var(--text-muted); }
-    .stat-num { font-size: 21px; font-weight: 800; margin-top: 3px; }
+    .stat-num { font-size: 21px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
     .chart-wrap { width: 100%; margin-top: 8px; }
     .chart-svg { width: 100%; height: 180px; display: block; }
 
@@ -949,7 +952,7 @@
     .check-item.checked span { text-decoration: line-through; color: var(--text-dim); }
 
     .tip-pill {
-      background: #F4F6EF;
+      background: #23272E;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -957,8 +960,8 @@
       font-size: 13px;
     }
 
-    .tip-pill strong { color: #3D7A4E; display: block; margin-bottom: 2px; }
-    .tip-pill.warn strong { color: #B7791F; }
+    .tip-pill strong { color: #8FB89C; display: block; margin-bottom: 2px; }
+    .tip-pill.warn strong { color: #C9A25E; }
 
     /* Bottom Navigation (5 tabs) */
     .bottom-nav {
@@ -966,11 +969,11 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(29, 32, 38, 0.96);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      box-shadow: 0 -4px 16px rgba(45, 42, 38, 0.06);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
       padding-bottom: var(--safe-bottom);
       z-index: 100;
     }
@@ -1017,7 +1020,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(45, 42, 38, 0.45);
+      background: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
@@ -1039,7 +1042,7 @@
       padding: 18px;
       max-height: 86vh;
       overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(45, 42, 38, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     .modal-title {
@@ -1065,13 +1068,14 @@
       top: calc(var(--safe-top) + 14px);
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
-      background: #4C9A5B;
-      color: #FFFFFF;
+      background: #23272E;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #EDEDE8;
       font-size: 13px;
       font-weight: 700;
       padding: 10px 16px;
       border-radius: 999px;
-      box-shadow: 0 10px 25px rgba(45, 42, 38, 0.15);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
@@ -1083,10 +1087,10 @@
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .toast.error { background: var(--danger); color: #fff; }
+    .toast.error { background: #3D2220; border-color: rgba(212, 120, 106, 0.45); color: #EFB4A6; }
 
     .hint-text { font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.4; }
-    .hint-text a { color: #3D7A4E; text-decoration: underline; cursor: pointer; }
+    .hint-text a { color: #8FB89C; text-decoration: underline; cursor: pointer; }
 
     .badge-info {
       display: inline-block;
@@ -1094,13 +1098,13 @@
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(76, 154, 91, 0.14);
-      color: #3D7A4E;
+      background: rgba(127, 169, 140, 0.14);
+      color: #8FB89C;
     }
 
     .live-calc-box {
-      background: #F4F6EF;
-      border: 1px solid rgba(76, 154, 91, 0.35);
+      background: #23272E;
+      border: 1px solid rgba(127, 169, 140, 0.35);
       border-radius: 14px;
       padding: 12px;
       margin: 10px 0;
@@ -1111,26 +1115,26 @@
     }
 
     .live-calc-box div span { display: block; font-size: 11px; color: var(--text-muted); }
-    .live-calc-box div strong { font-size: 16px; color: var(--text); }
+    .live-calc-box div strong { font-size: 16px; color: var(--text); font-variant-numeric: tabular-nums; }
 
     /* ===== v2: hero, animacje, skaner kodów, podsumowanie tygodnia ===== */
     .hero-banner {
       position: relative;
       overflow: hidden;
-      background: #E9F2E4;
-      border: 1px solid rgba(76, 154, 91, 0.18);
-      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 18px 16px;
       margin-bottom: 12px;
-      box-shadow: 0 6px 18px rgba(45, 42, 38, 0.06);
+      box-shadow: var(--shadow);
     }
     .hero-inner { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
     .hero-art { flex-shrink: 0; width: 74px; height: 74px; }
-    .hero-title { font-size: 20px; font-weight: 800; color: #2D2A26; letter-spacing: -0.02em; }
-    .hero-sub { font-size: 13px; color: rgba(45, 42, 38, 0.7); font-weight: 600; margin-top: 2px; line-height: 1.35; }
+    .hero-title { font-size: 20px; font-weight: 800; color: #EDEDE8; letter-spacing: -0.02em; }
+    .hero-sub { font-size: 13px; color: rgba(237, 237, 232, 0.7); font-weight: 600; margin-top: 2px; line-height: 1.35; }
     .view.active { animation: viewFade 0.25s ease; }
     @keyframes viewFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .card, .meal-slot-card { box-shadow: 0 6px 18px rgba(45, 42, 38, 0.06); }
+    .card, .meal-slot-card { box-shadow: var(--shadow); }
     .empty-state svg { display: block; margin: 0 auto 8px; opacity: 0.55; }
     .seg-control.five-col { grid-template-columns: repeat(5, 1fr); }
     .seg-control.five-col .seg-btn { font-size: 11px; padding: 9px 2px; }
@@ -1150,7 +1154,7 @@
     <header class="top-bar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M21 4C12.5 4 5 10.5 5 19c0 .5.4.9.9.9C14 19.9 21 12.5 21 4z" fill="#fff"/><path d="M7 19L18 8" stroke="#4C9A5B" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M21 4C12.5 4 5 10.5 5 19c0 .5.4.9.9.9C14 19.9 21 12.5 21 4z" fill="#fff"/><path d="M7 19L18 8" stroke="#5E8F6E" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
         </div>
         <div>
           <div class="brand-title">Plan Redukcja</div>
@@ -1158,7 +1162,7 @@
         </div>
       </div>
       <div class="streak-pill" title="Seria aktywnych dni">
-        <span>🔥</span><span id="streakCount">0 dni</span>
+        <svg class="flame-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a6 6 0 0 0 6-6c0-2.5-1.5-4-2.5-5.5-.4 1.2-1 2-2 2.5.3-2.5-.5-5-2.5-7-1 1.8-3 4.3-3 7.5A6 6 0 0 0 12 22z"/></svg><span id="streakCount">0 dni</span>
       </div>
     </header>
 
@@ -1166,18 +1170,18 @@
     <div class="hero-banner">
       <div class="hero-inner">
         <svg class="hero-art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <circle cx="48" cy="52" r="36" fill="#FFFFFF"/>
-          <circle cx="48" cy="52" r="36" fill="none" stroke="#4C9A5B" stroke-width="3" opacity="0.3"/>
-          <circle cx="48" cy="52" r="26" fill="#EAF3EA"/>
-          <ellipse cx="40" cy="48" rx="8" ry="11" fill="#7CB87A" transform="rotate(-18 40 48)"/>
-          <circle cx="40" cy="48" r="3.5" fill="#E8833A"/>
-          <circle cx="58" cy="58" r="8" fill="#E8833A"/>
-          <circle cx="58" cy="58" r="3.5" fill="#F6C453"/>
-          <path d="M62 30c8-8 18-6 20 2-6 6-16 4-20-2z" fill="#4C9A5B"/>
-          <path d="M30 62c-6 4-12 2-14-2 4-4 12-2 14 2z" fill="#7CB87A"/>
+          <circle cx="48" cy="52" r="36" fill="#262A31"/>
+          <circle cx="48" cy="52" r="36" fill="none" stroke="#7FA98C" stroke-width="3" opacity="0.3"/>
+          <circle cx="48" cy="52" r="26" fill="rgba(127, 169, 140, 0.12)"/>
+          <ellipse cx="40" cy="48" rx="8" ry="11" fill="#8FB89C" transform="rotate(-18 40 48)"/>
+          <circle cx="40" cy="48" r="3.5" fill="#D08A4E"/>
+          <circle cx="58" cy="58" r="8" fill="#D08A4E"/>
+          <circle cx="58" cy="58" r="3.5" fill="#C9B458"/>
+          <path d="M62 30c8-8 18-6 20 2-6 6-16 4-20-2z" fill="#7FA98C"/>
+          <path d="M30 62c-6 4-12 2-14-2 4-4 12-2 14 2z" fill="#8FB89C"/>
         </svg>
         <div>
-          <div class="hero-title">Plan Redukcja 🥗</div>
+          <div class="hero-title">Plan Redukcja</div>
           <div class="hero-sub">Małe kroki, codziennie. Zapisuj posiłki, trenuj i patrz, jak waga spada.</div>
         </div>
       </div>
@@ -1219,7 +1223,7 @@
               <span>Kalorie</span>
               <span class="macro-pct" id="kcalPct">0%</span>
             </div>
-            <div class="macro-val"><span id="kcalCur" style="font-size:22px;color:#2D2A26;font-weight:800;">0</span> <span id="kcalGoal">/ 2200</span></div>
+            <div class="macro-val"><span id="kcalCur" style="font-size:22px;color:#EDEDE8;font-weight:800;">0</span> <span id="kcalGoal">/ 2200</span></div>
             <div class="progress-track"><div class="progress-fill" id="kcalBar" style="width:0%"></div></div>
           </div>
           <div class="macro-box">
@@ -1227,7 +1231,7 @@
               <span>Białko</span>
               <span class="macro-pct" id="proPct">0%</span>
             </div>
-            <div class="macro-val"><span id="proCur" style="font-size:22px;color:#2D2A26;font-weight:800;">0</span> <span id="proGoal">/ 150 g</span></div>
+            <div class="macro-val"><span id="proCur" style="font-size:22px;color:#EDEDE8;font-weight:800;">0</span> <span id="proGoal">/ 150 g</span></div>
             <div class="progress-track"><div class="progress-fill protein" id="proBar" style="width:0%"></div></div>
           </div>
         </div>
@@ -1250,7 +1254,7 @@
         <div class="habits-grid">
           <div class="habit-card" id="habitTreadmill">
             <div class="habit-info">
-              <div class="habit-title">🏃 Mini bieżnia</div>
+              <div class="habit-title"><svg class="habit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Mini bieżnia</div>
               <div class="habit-sub">30–40 min marszu</div>
             </div>
             <div class="habit-check">✓</div>
@@ -1258,7 +1262,7 @@
 
           <div class="habit-card" id="habitWater">
             <div class="habit-info">
-              <div class="habit-title">💧 Woda</div>
+              <div class="habit-title"><svg class="habit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4 6 6.8 6 10a6 6 0 1 1-12 0c0-3.2 2.5-6 6-10z"/></svg>Woda</div>
               <div class="habit-sub" id="waterSub">0.0 / 2.5 L (+0.25)</div>
             </div>
             <button class="water-reset" id="waterResetBtn" title="Resetuj wodę">↺</button>
@@ -1266,7 +1270,7 @@
 
           <div class="habit-card" id="habitProtein">
             <div class="habit-info">
-              <div class="habit-title">🥩 Białko OK</div>
+              <div class="habit-title"><svg class="habit-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="8"/><circle cx="12" cy="13" r="2.5"/></svg>Białko OK</div>
               <div class="habit-sub" id="habitProSub">Auto przy 150 g</div>
             </div>
             <div class="habit-check">✓</div>
@@ -1274,7 +1278,7 @@
 
           <div class="habit-card" id="habitWorkout">
             <div class="habit-info">
-              <div class="habit-title">🏋️ Siłownia</div>
+              <div class="habit-title"><svg class="habit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/></svg>Siłownia</div>
               <div class="habit-sub">Plan A lub B</div>
             </div>
             <div class="habit-check">✓</div>
@@ -1284,7 +1288,7 @@
         <div class="card" style="margin-top:10px; padding:12px 14px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="font-size:13px; font-weight:700;">👟 Kroki dzisiaj</div>
+              <div style="font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px;"><svg class="habit-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="8.5" cy="7" rx="2.8" ry="4.2" transform="rotate(-12 8.5 7)"/><ellipse cx="15.5" cy="16.5" rx="2.8" ry="4.2" transform="rotate(-12 15.5 16.5)"/></svg>Kroki dzisiaj</div>
               <div style="font-size:12px; color:var(--text-muted);" id="stepsSub">0 / 7 500 kroków</div>
             </div>
             <div class="steps-btns">
@@ -1302,7 +1306,7 @@
     <section id="view-recipes" class="view">
       <!-- AI Szef Kuchni -->
       <div class="card">
-        <div class="section-kicker" style="margin-bottom:6px;">🤖 Wyszukiwarka AI — Co masz w lodówce?</div>
+        <div class="section-kicker" style="margin-bottom:6px;"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Wyszukiwarka AI — Co masz w lodówce?</div>
         <textarea id="aiRecipeInput" placeholder="Np. mam pierś z kurczaka, paprykę, ryż i koncentrat... albo: mam ochotę na coś słodkiego z dużą ilością białka"></textarea>
         <div class="form-grid-2" style="align-items:center;">
           <div>
@@ -1469,7 +1473,7 @@
       <div class="card">
         <div class="card-header" style="margin-bottom:4px;">
           <div class="section-kicker">Wykres wagi (kg)</div>
-          <span style="font-size:11px; color:#2F6FB2;">— średnia 7 dni</span>
+          <span style="font-size:11px; color:#8FB8D4;">— średnia 7 dni</span>
         </div>
         <div class="chart-wrap" id="weightChartBox"></div>
       </div>
@@ -1478,7 +1482,7 @@
       <div class="card">
         <div class="card-header" style="margin-bottom:4px;">
           <div class="section-kicker">Obwody: Pas & Klatka (cm)</div>
-          <span style="font-size:11px; color:var(--text-muted);"><span style="color:#E8833A;">● Pas</span> &nbsp;<span style="color:#9B7ED9;">● Klatka</span></span>
+          <span style="font-size:11px; color:var(--text-muted);"><span style="color:#D08A4E;">● Pas</span> &nbsp;<span style="color:#9A86C8;">● Klatka</span></span>
         </div>
         <div class="chart-wrap" id="measureChartBox"></div>
       </div>
@@ -1494,7 +1498,7 @@
     <section id="view-base" class="view">
       <!-- Gemini API Key -->
       <div class="card">
-        <div class="section-kicker" style="margin-bottom:6px;">✨ Klucz Gemini API</div>
+        <div class="section-kicker" style="margin-bottom:6px;"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Klucz Gemini API</div>
         <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
           Obsługuje <strong>AI Wpis</strong>, <strong>📷 Skaner etykiet</strong> oraz <strong>🤖 Generator przepisów z lodówki</strong>.
         </p>
@@ -1508,7 +1512,7 @@
 
       <!-- Kopia zapasowa -->
       <div class="card">
-        <div class="section-kicker" style="margin-bottom:6px;">💾 Kopia zapasowa danych</div>
+        <div class="section-kicker" style="margin-bottom:6px;"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Kopia zapasowa danych</div>
         <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
           Wszystkie dane zapisują się w pamięci telefonu. Pobierz raz na jakiś czas kopię zapasową JSON.
         </p>
@@ -1524,10 +1528,25 @@
         <div class="hint-text" id="autoBackupStatus">Ostatnia automatyczna kopia: brak</div>
       </div>
 
-      <!-- Wersja aplikacji (v2.1) -->
+
+      <!-- Kroki z Apple Watcha (v2.3) -->
       <div class="card">
-        <div class="section-kicker" style="margin-bottom:6px;">ℹ️ Wersja aplikacji</div>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="appVersionText">Wersja 2.1 • 10.12.2026</p>
+        <div class="section-kicker" style="margin-bottom:6px;"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M12 10v2l1.5 1"/><path d="M9.5 7L9 3h6l-.5 4M9.5 17L9 21h6l-.5-4"/></svg>Kroki z Apple Watcha</div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+          Strona internetowa nie może sama odczytywać danych ze Zdrowia Apple, ale Skrót iOS może przekazać kroki linkiem. Po otwarciu takiego linku kroki zapisują się same w apce.
+        </p>
+        <ol class="recipe-list-ul" style="color:var(--text-muted);">
+          <li>W aplikacji Skróty utwórz skrót: „Pobierz próbki zdrowotne” (typ: Kroki, dzisiejsze) → „Otwórz adresy URL”.</li>
+          <li>Jako adres wpisz: <span style="color:var(--text); word-break:break-all;">https://pawellobos02-collab.github.io/plan-redukcja/?steps=[Kroki]</span> — w miejscu [Kroki] wstaw zmienną z kroku „Pobierz próbki zdrowotne”.</li>
+          <li>Dodaj automatyzację (np. codziennie o 20:00), która uruchamia ten skrót. Po otwarciu linku kroki zapiszą się same.</li>
+        </ol>
+        <div class="hint-text">Kroki z linku nadpisują dzisiejszą liczbę tylko wtedy, gdy są większe od zapisanej — w ciągu dnia kroki tylko rosną.</div>
+      </div>
+
+      <!-- Wersja aplikacji (v2.3) -->
+      <div class="card">
+        <div class="section-kicker" style="margin-bottom:6px;"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Wersja aplikacji</div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="appVersionText">Wersja 2.3 • 10.12.2026</p>
         <button class="btn-secondary" id="checkUpdateBtn" style="width:100%;">🔄 Sprawdź aktualizacje</button>
         <div class="hint-text">Jeśli strona była dodana do ekranu głównego dawno temu, iPhone może trzymać starą wersję — po aktualizacji usuń ikonę z ekranu głównego i dodaj ją ponownie z tego samego linku.</div>
       </div>
@@ -1535,7 +1554,7 @@
       <!-- Ulubione posiłki (1-klik) -->
       <div class="card">
         <div class="card-header" style="margin-bottom:8px;">
-          <div class="section-kicker">⚡ Moje posiłki (1-klik)</div>
+          <div class="section-kicker"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>Moje posiłki (1-klik)</div>
           <button class="btn-pill" id="openNewQuickBtn">+ Nowy</button>
         </div>
         <div id="manageQuickList"></div>
@@ -1551,7 +1570,7 @@
 
       <!-- Checklista badań krwi -->
       <div class="card">
-        <div class="section-kicker" style="margin-bottom:6px;">🩺 Checklista badań krwi (na czczo)</div>
+        <div class="section-kicker" style="margin-bottom:6px;"><svg class="kicker-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Checklista badań krwi (na czczo)</div>
         <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Warto wykonać dla pewności, jeśli po 3-dniowym audycie waga będzie stała mimo niskich kalorii:</p>
         <div id="bloodTestsList"></div>
       </div>
@@ -1567,7 +1586,7 @@
     <div style="display:flex; gap:6px;">
       <button class="chip-btn" id="restAdd15">+15s</button>
       <button class="chip-btn" id="restSet120">2:00</button>
-      <button class="chip-btn" id="restStop" style="color:#D64545;">Stop</button>
+      <button class="chip-btn" id="restStop" style="color:#D4786A;">Stop</button>
     </div>
   </div>
 
@@ -1745,14 +1764,14 @@
       </div>
 
       <div style="margin-top:12px;">
-        <label class="field-label" style="color:#3D7A4E;">Ile gramów / ml zjadłeś?</label>
+        <label class="field-label" style="color:#8FB89C;">Ile gramów / ml zjadłeś?</label>
         <input type="number" step="1" inputmode="numeric" id="lblGrams" value="100" />
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;" id="lblQuickGrams"></div>
       </div>
 
       <div class="live-calc-box">
-        <div><span>Kalorie</span><strong id="lblOutKcal" style="color:#3D7A4E;">0</strong></div>
-        <div><span>Białko</span><strong id="lblOutPro" style="color:#2F6FB2;">0g</strong></div>
+        <div><span>Kalorie</span><strong id="lblOutKcal" style="color:#8FB89C;">0</strong></div>
+        <div><span>Białko</span><strong id="lblOutPro" style="color:#8FB8D4;">0g</strong></div>
         <div><span>Węgle</span><strong id="lblOutCarb">0g</strong></div>
         <div><span>Tłuszcz</span><strong id="lblOutFat">0g</strong></div>
       </div>
@@ -1869,19 +1888,16 @@
         const c = document.createElement('canvas');
         c.width = 180; c.height = 180;
         const ctx = c.getContext('2d');
-        const g = ctx.createLinearGradient(0, 0, 180, 180);
-        g.addColorStop(0, '#4C9A5B');
-        g.addColorStop(1, '#7CB87A');
-        ctx.fillStyle = g;
+        ctx.fillStyle = '#1D2026';
         ctx.fillRect(0, 0, 180, 180);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#7FA98C';
         ctx.beginPath();
         ctx.moveTo(140, 42);
         ctx.bezierCurveTo(88, 30, 46, 72, 50, 128);
         ctx.bezierCurveTo(104, 122, 146, 88, 140, 42);
         ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = '#4C9A5B';
+        ctx.strokeStyle = '#1D2026';
         ctx.lineWidth = 7;
         ctx.lineCap = 'round';
         ctx.beginPath();
@@ -1893,7 +1909,7 @@
     })();
 
     // ========= 2. CONSTANTS, MEAL SLOTS & PLANS =========
-    const APP_VERSION = '2.2';
+    const APP_VERSION = '2.3';
     const APP_VERSION_DATE = '10.12.2026';
     const STORAGE_KEY = 'plan_redukcja_v1';
     const BACKUP_KEY = 'plan_redukcja_v1_backup';
@@ -2558,9 +2574,9 @@
 
     // v2: małe ilustracje SVG do pustych stanów (inline, działają offline)
     const EMPTY_ART = {
-      plate: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="26" stroke="#A8A29A" stroke-width="2.5"/><circle cx="32" cy="32" r="16" stroke="#A8A29A" stroke-width="2"/><path d="M14 14l6 6M50 14l-6 6" stroke="#A8A29A" stroke-width="2.5" stroke-linecap="round"/></svg>',
-      dumbbell: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><rect x="10" y="26" width="8" height="12" rx="2" fill="#A8A29A"/><rect x="20" y="22" width="7" height="20" rx="2" fill="#A8A29A"/><rect x="37" y="22" width="7" height="20" rx="2" fill="#A8A29A"/><rect x="46" y="26" width="8" height="12" rx="2" fill="#A8A29A"/><rect x="27" y="29" width="10" height="6" fill="#A8A29A"/></svg>',
-      scale: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><rect x="10" y="40" width="44" height="8" rx="4" fill="#A8A29A"/><rect x="26" y="18" width="12" height="22" rx="3" fill="#A8A29A"/><circle cx="32" cy="14" r="4" fill="#A8A29A"/></svg>'
+      plate: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="26" stroke="#6E6C66" stroke-width="2.5"/><circle cx="32" cy="32" r="16" stroke="#6E6C66" stroke-width="2"/><path d="M14 14l6 6M50 14l-6 6" stroke="#6E6C66" stroke-width="2.5" stroke-linecap="round"/></svg>',
+      dumbbell: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><rect x="10" y="26" width="8" height="12" rx="2" fill="#6E6C66"/><rect x="20" y="22" width="7" height="20" rx="2" fill="#6E6C66"/><rect x="37" y="22" width="7" height="20" rx="2" fill="#6E6C66"/><rect x="46" y="26" width="8" height="12" rx="2" fill="#6E6C66"/><rect x="27" y="29" width="10" height="6" fill="#6E6C66"/></svg>',
+      scale: '<svg width="52" height="52" viewBox="0 0 64 64" fill="none"><rect x="10" y="40" width="44" height="8" rx="4" fill="#6E6C66"/><rect x="26" y="18" width="12" height="22" rx="3" fill="#6E6C66"/><circle cx="32" cy="14" r="4" fill="#6E6C66"/></svg>'
     };
 
     function escapeHtml(s) {
@@ -2617,7 +2633,7 @@
 
       const slotBar = document.getElementById('adderSlotBar');
       slotBar.innerHTML = MEAL_SLOTS.map(s => `
-        <button class="slot-pill ${s.id === currentSlot ? 'active' : ''}" data-pickslot="${s.id}">${s.icon} ${s.label}</button>
+        <button class="slot-pill ${s.id === currentSlot ? 'active' : ''}" data-pickslot="${s.id}"><span class="slot-ico">${s.icon}</span> ${s.label}</button>
       `).join('');
       slotBar.querySelectorAll('[data-pickslot]').forEach(b => {
         b.onclick = () => {
@@ -2691,7 +2707,7 @@
           <div class="meal-slot-card">
             <div class="meal-slot-head" data-openslot="${slot.id}">
               <div>
-                <div class="meal-slot-title">${slot.icon} ${slot.label}</div>
+                <div class="meal-slot-title"><span class="slot-ico">${slot.icon}</span> ${slot.label}</div>
                 <div class="meal-slot-sum">${indexedMeals.length ? `<strong>${Math.round(sKcal)} kcal</strong> • ${Math.round(sPro)}g białka` : 'Brak pozycji'}</div>
               </div>
               <button class="slot-add-mini" data-openslot="${slot.id}" aria-label="Dodaj do ${slot.label}">+</button>
@@ -2774,7 +2790,7 @@
       // AI mode hint inside modal
       const hint = document.getElementById('aiModeHint');
       if (state.apiKey) {
-        hint.innerHTML = 'Tryb: <strong style="color:#3D7A4E;">Gemini AI aktywne</strong> (wpis tekstowy + skaner etykiet + przepisy).';
+        hint.innerHTML = 'Tryb: <strong style="color:#8FB89C;">Gemini AI aktywne</strong> (wpis tekstowy + skaner etykiet + przepisy).';
       } else {
         hint.innerHTML = 'Tryb: <strong>Kalkulator offline</strong>. Wklej darmowy klucz w zakładce <a id="goToApiLink">Baza</a>, aby odblokować pełne AI i skaner zdjęć.';
         const lnk = document.getElementById('goToApiLink');
@@ -3003,7 +3019,7 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
         const presets = [50, 100, 150, 200];
         let html = presets.map(v => `<button type="button" class="chip-btn" data-setg="${v}">${v} g</button>`).join('');
         if (pkg && !presets.includes(pkg)) {
-          html = `<button type="button" class="chip-btn" style="border-color:var(--accent); color:#3D7A4E;" data-setg="${pkg}">Całe (${pkg} g)</button>` + html;
+          html = `<button type="button" class="chip-btn" style="border-color:var(--accent); color:#8FB89C;" data-setg="${pkg}">Całe (${pkg} g)</button>` + html;
         }
         qgBox.innerHTML = html;
         qgBox.querySelectorAll('[data-setg]').forEach(b => {
@@ -3266,14 +3282,14 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
 
       body.innerHTML = `
         <div class="recipe-tags" style="margin-top:0; margin-bottom:12px;">
-          <span class="r-tag">${slotMeta.icon} ${slotMeta.label}</span>
+          <span class="r-tag"><span class="slot-ico">${slotMeta.icon}</span> ${slotMeta.label}</span>
           ${recipe.servings > 1 ? `<span class="r-tag prep">🍲 Przepis na ${recipe.servings} porcji (do gara)</span>` : '<span class="r-tag">1 porcja</span>'}
           ${recipe.time ? `<span class="r-tag">⏱ ${escapeHtml(recipe.time)}</span>` : ''}
         </div>
 
         <div class="live-calc-box">
-          <div><span>Kcal / porcja</span><strong style="color:#3D7A4E;">${recipe.kcal}</strong></div>
-          <div><span>Białko</span><strong style="color:#2F6FB2;">${recipe.pro}g</strong></div>
+          <div><span>Kcal / porcja</span><strong style="color:#8FB89C;">${recipe.kcal}</strong></div>
+          <div><span>Białko</span><strong style="color:#8FB8D4;">${recipe.pro}g</strong></div>
           <div><span>Węgle</span><strong>${recipe.carb}g</strong></div>
           <div><span>Tłuszcz</span><strong>${recipe.fat}g</strong></div>
         </div>
@@ -3288,11 +3304,11 @@ Jeśli waga opakowania nie jest widoczna, ustaw packageGrams na null. Jeśli na 
           ${(recipe.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
         </ol>
 
-        <button class="btn-primary" id="rdAddTodayBtn">+ Dodaj 1 porcję do: ${slotMeta.icon} ${slotMeta.label}</button>
+        <button class="btn-primary" id="rdAddTodayBtn">+ Dodaj 1 porcję do: <span class="slot-ico">${slotMeta.icon}</span> ${slotMeta.label}</button>
         <div style="display:flex; gap:8px; margin-top:8px;">
           ${isAlreadyPinned
-            ? `<button class="btn-secondary" id="rdUnpinBtn" style="flex:1; color:#D64545;">🗑 Usuń z moich stałych</button>`
-            : `<button class="btn-secondary" id="rdPinBtn" style="flex:1; color:#B7791F;">⭐ Zapisz w moich stałych</button>`
+            ? `<button class="btn-secondary" id="rdUnpinBtn" style="flex:1; color:#D4786A;">🗑 Usuń z moich stałych</button>`
+            : `<button class="btn-secondary" id="rdPinBtn" style="flex:1; color:#C9A25E;">⭐ Zapisz w moich stałych</button>`
           }
         </div>
       `;
@@ -3865,24 +3881,23 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       const gridLines = [0, 0.5, 1].map(t => {
         const y = padT + t * (H - padT - padB);
         const val = (maxV - t * span).toFixed(1);
-        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(45, 42, 38, 0.10)" stroke-dasharray="3 3"/>
-                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#A8A29A" font-size="10">${val}</text>`;
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255, 255, 255, 0.07)" stroke-dasharray="3 3"/>
+                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#6E6C66" font-size="10">${val}</text>`;
       }).join('');
 
-      const circles = weights.map((w, i) => `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(w.weight)).toFixed(1)}" r="3.5" fill="#4C9A5B" stroke="#FFFFFF" stroke-width="1.5"/>`).join('');
+      const circles = weights.map((w, i) => `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(w.weight)).toFixed(1)}" r="3.5" fill="#7FA98C" stroke="#1D2026" stroke-width="1.5"/>`).join('');
       const firstLbl = weights[0].date.slice(5).split('-').reverse().join('.');
       const lastLbl = weights[weights.length - 1].date.slice(5).split('-').reverse().join('.');
 
       box.innerHTML = `
         <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
-          <defs><linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4C9A5B" stop-opacity="0.32"/><stop offset="100%" stop-color="#4C9A5B" stop-opacity="0.0"/></linearGradient></defs>
           ${gridLines}
-          <polygon points="${areaPts}" fill="url(#wGrad)"/>
-          <polyline points="${pts}" fill="none" stroke="#4C9A5B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="${avgPts}" fill="none" stroke="#4A90D9" stroke-width="1.8" stroke-dasharray="4 3" stroke-linejoin="round"/>
+          <polygon points="${areaPts}" fill="#7FA98C" fill-opacity="0.10"/>
+          <polyline points="${pts}" fill="none" stroke="#7FA98C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="${avgPts}" fill="none" stroke="#6FA8C9" stroke-width="1.8" stroke-dasharray="4 3" stroke-linejoin="round"/>
           ${circles}
-          <text x="${padL}" y="${H - 6}" fill="#A8A29A" font-size="10">${firstLbl}</text>
-          <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#A8A29A" font-size="10">${lastLbl}</text>
+          <text x="${padL}" y="${H - 6}" fill="#6E6C66" font-size="10">${firstLbl}</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#6E6C66" font-size="10">${lastLbl}</text>
         </svg>
       `;
     }
@@ -3910,14 +3925,14 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       const gridLines = [0, 0.5, 1].map(t => {
         const y = padT + t * (H - padT - padB);
         const val = Math.round(maxV - t * span);
-        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(45, 42, 38, 0.10)" stroke-dasharray="3 3"/>
-                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#A8A29A" font-size="10">${val}</text>`;
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255, 255, 255, 0.07)" stroke-dasharray="3 3"/>
+                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#6E6C66" font-size="10">${val}</text>`;
       }).join('');
 
       const dots = items.map((m, i) => {
         let s = '';
-        if (m.waist != null) s += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(m.waist)).toFixed(1)}" r="3.5" fill="#E8833A"/>`;
-        if (m.chest != null) s += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(m.chest)).toFixed(1)}" r="3.5" fill="#9B7ED9"/>`;
+        if (m.waist != null) s += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(m.waist)).toFixed(1)}" r="3.5" fill="#D08A4E"/>`;
+        if (m.chest != null) s += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(Number(m.chest)).toFixed(1)}" r="3.5" fill="#9A86C8"/>`;
         return s;
       }).join('');
 
@@ -3927,11 +3942,11 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       box.innerHTML = `
         <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
           ${gridLines}
-          ${waistPts ? `<polyline points="${waistPts}" fill="none" stroke="#E8833A" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
-          ${chestPts ? `<polyline points="${chestPts}" fill="none" stroke="#9B7ED9" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
+          ${waistPts ? `<polyline points="${waistPts}" fill="none" stroke="#D08A4E" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
+          ${chestPts ? `<polyline points="${chestPts}" fill="none" stroke="#9A86C8" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
           ${dots}
-          <text x="${padL}" y="${H - 6}" fill="#A8A29A" font-size="10">${firstLbl}</text>
-          <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#A8A29A" font-size="10">${lastLbl}</text>
+          <text x="${padL}" y="${H - 6}" fill="#6E6C66" font-size="10">${firstLbl}</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#6E6C66" font-size="10">${lastLbl}</text>
         </svg>
       `;
     }
@@ -4239,6 +4254,28 @@ Zwróć WYŁĄCZNIE poprawny JSON w formacie:
       renderProgress();
       renderBase();
     }
+
+
+    // v2.3: synchronizacja kroków z Apple Watcha przez parametr ?steps=N w URL.
+    // (Strona nie ma dostępu do HealthKit — Skrót iOS przekazuje kroki linkiem.)
+    (function syncStepsFromURL() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get('steps');
+        if (!raw) return;
+        const n = parseInt(raw, 10);
+        if (!Number.isInteger(n) || n <= 0) return;
+        const day = getDayData(getTodayStr());
+        if (n > (Number(day.steps) || 0)) {
+          day.steps = n;
+          saveState();
+          showToast('Zsynchronizowano kroki z Apple Watcha: ' + n);
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.delete('steps');
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) { /* cicha porażka — kroki można wpisać ręcznie */ }
+    })();
 
     // Boot
     const appVerEl = document.getElementById('appVersionText');
